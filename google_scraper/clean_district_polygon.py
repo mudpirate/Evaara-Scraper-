@@ -35,6 +35,7 @@ from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.utils import get_column_letter
 
 from grid import load_polygon_geojson
+from merge_maharashtra_districts import norm, place_id, richness
 from scrape import is_chain_match
 
 ROOT = Path(__file__).resolve().parent
@@ -147,6 +148,7 @@ def clean_one(slug: str, apply: bool, out_override: Path | None) -> None:
     polygons = load_polygon_geojson(polygon_file)
     shop_header, shops = read_table(src, 'shops')
     filt_header, filtered = read_table(src, 'filtered_out')
+    _out_header, existing_outside = read_table(src, 'outside_district')
     if not shop_header:
         print(f'! no shops sheet in {src.name}')
         return
@@ -156,18 +158,46 @@ def clean_one(slug: str, apply: bool, out_override: Path | None) -> None:
     shops_in, shops_out, no_coords = split_rows(shops, polygons)
     filt_in, filt_out, _ = split_rows(filtered, polygons)
 
-    for row in shops_out:
-        row['sourceSheet'] = 'shops'
+    def row_key(row: dict) -> str:
+        return place_id(row) or 'text:' + '|'.join(
+            (norm(row.get('title')), norm(row.get('street')),
+             norm(row.get('city')))
+        )
 
-    ka = sum(1 for r in shops_out
+    # Never merge outside rows into shops; inside wins if a place appears in
+    # both. Carry forward rows that were already outside in the source file,
+    # so a repeated clean does not silently drop them.
+    inside_keys = {row_key(r) for r in shops_in} | {row_key(r) for r in filt_in}
+    outside_by_key: dict[str, dict] = {}
+    for row in existing_outside:
+        key = row_key(row)
+        if key in inside_keys:
+            continue
+        row.setdefault('sourceSheet', 'outside_district')
+        prev = outside_by_key.get(key)
+        if prev is None or richness(row) > richness(prev):
+            outside_by_key[key] = row
+    for row in shops_out:
+        key = row_key(row)
+        if key in inside_keys:
+            continue
+        row['sourceSheet'] = 'shops'
+        prev = outside_by_key.get(key)
+        if prev is None or richness(row) > richness(prev):
+            outside_by_key[key] = row
+    outside = list(outside_by_key.values())
+
+    ka = sum(1 for r in outside
              if str(r.get('countryCode') or '').upper() == 'KA')
-    ma = sum(1 for r in shops_out
+    ma = sum(1 for r in outside
              if str(r.get('countryCode') or '').upper() == 'MA')
 
     print(f'\n{record["name"]}:')
     print(f'  shops total       : {len(shops)}')
     print(f'  inside district   : {len(shops_in)}')
-    print(f'  outside district  : {len(shops_out)}  (KA {ka} / MA {ma})')
+    print(f'  outside district  : {len(outside)}  (KA {ka} / MA {ma})')
+    print(f'  outside carried   : {len(existing_outside)} existing + '
+          f'{len(shops_out)} new -> {len(outside)} after dedupe')
     print(f'  no coordinates    : {no_coords} (kept)')
     print(f'  filtered total    : {len(filtered)}  '
           f'(inside {len(filt_in)} / outside {len(filt_out)})')
@@ -184,9 +214,9 @@ def clean_one(slug: str, apply: bool, out_override: Path | None) -> None:
     ws.title = 'shops'
     write_table(ws, shop_header, shops_in)
 
-    if shops_out:
+    if outside:
         write_table(wb.create_sheet('outside_district'), shop_header,
-                    shops_out, extra=('sourceSheet',))
+                    outside, extra=('sourceSheet',))
 
     ws3 = wb.create_sheet('filtered_out')
     write_table(ws3, filt_header, filt_in)
@@ -200,7 +230,9 @@ def clean_one(slug: str, apply: bool, out_override: Path | None) -> None:
         ('district', record['name']),
         ('rows in shops sheet (original)', len(shops)),
         ('shops inside district', len(shops_in)),
-        ('shops outside district', len(shops_out)),
+        ('outside_district rows (total)', len(outside)),
+        ('outside rows carried forward', len(existing_outside)),
+        ('outside rows newly moved from shops', len(shops_out)),
         ('outside with KA state code', ka),
         ('outside with MA state code', ma),
         ('shops with no coordinates (kept)', no_coords),

@@ -5,9 +5,14 @@
 """Merge all Solapur taluka / area workbooks into one deduplicated master.
 
 Reads every scrape output in google_scraper/solapur_talukas (taluka runs plus
-the North/South Solapur and Barshi masters), deduplicates on the Google place
-ID found in each row's Maps URL, keeps the richest copy of every shop, fills
-blank fields from the other copies, and highlights chain stores in green.
+the North/South Solapur and Barshi masters and the newer 3-keyword runs),
+deduplicates on the Google place ID found in each row's Maps URL, keeps the
+richest copy of every shop, fills blank fields from the other copies, and
+highlights chain stores in green.
+
+The previous final workbook is included as a source so its shops and its
+outside_district rows (border spill, incl. Karnataka) survive a re-merge.
+Outside rows are never merged into `shops`; they stay in `outside_district`.
 
 PhoneWale counts as a chain store (added to CHAIN_NAMES in scrape.py).
 
@@ -39,12 +44,20 @@ FILES: list[tuple[str, str]] = [
     ('Akkalkot',        'akkalkot_mobile_all.xlsx'),
     ('Madha',           'madha_mobile_all.xlsx'),
     ('Mohol',           'mohol_mobile_all.xlsx'),
-    ('Karmala',         'karmala_grid_all_3_keywords.xlsx'),
-    ('Karmala (part)',  'karmala_mobile_all_partial.xlsx'),
+    ('Karmala',         'karmala_mobile_all.xlsx'),
     ('Mangalwedha',     'mangalwedha_mobile_all.xlsx'),
     ('North Solapur',   'north_solapur_mobile_master.xlsx'),
     ('South Solapur',   'south_solapur_mobile_master.xlsx'),
     ('Barshi',          'barshi_mobile_master.xlsx'),
+    # New taluka/area runs (3 keywords, current settings). These supersede the
+    # older city masters above but are merged with them so nothing is lost.
+    ('Barshi (new)',        'barshi_mobile_all.xlsx'),
+    ('North Solapur (new)', 'north_solapur_mobile_all.xlsx'),
+    ('South Solapur (new)', 'south_solapur_mobile_all.xlsx'),
+    # Previous final workbook: keeps any rows the older sources dropped and,
+    # above all, its outside_district sheet (278 border rows, incl. KA).
+    ('Solapur final (previous)',
+     '../maharashtra_districts/solapur_mobile_all.xlsx'),
 ]
 
 STD_COLS = [
@@ -202,6 +215,7 @@ def main() -> None:
 
     all_rows: list[dict] = []
     all_filtered: list[dict] = []
+    all_outside: list[dict] = []
     per_file: dict[str, dict] = {}
 
     for label, name in FILES:
@@ -211,12 +225,14 @@ def main() -> None:
             continue
         shops = read_sheet(path, 'shops')
         bad = read_sheet(path, 'filtered_out')
-        for r in shops + bad:
+        outside = read_sheet(path, 'outside_district')
+        for r in shops + bad + outside:
             r['_source'] = label
             r['_file'] = name
             r['_pid'] = place_id(r)
         all_rows.extend(shops)
         all_filtered.extend(bad)
+        all_outside.extend(outside)
         per_file[label] = {'file': name, 'rows': len(shops), 'filtered': len(bad)}
         print(f'+ {label:15s} {name:42s} shops={len(shops):4d} filtered={len(bad):3d}')
 
@@ -248,12 +264,42 @@ def main() -> None:
         base['sourceCount'] = len(sources)
         filtered.append(base)
 
+    # Outside-district rows are carried forward, never merged into shops.
+    # If a place is inside (or filtered) in any source, inside/filtered wins.
+    inside_keys = set(kept_ids) | {
+        r['_pid'] or 'text:' + '|'.join(
+            (norm(r.get('title')), norm(r.get('street')), norm(r.get('city')))
+        )
+        for r in filtered
+    }
+    ogroups: 'OrderedDict[str, list[dict]]' = OrderedDict()
+    for r in all_outside:
+        key = r['_pid'] or 'text:' + '|'.join(
+            (norm(r.get('title')), norm(r.get('street')), norm(r.get('city')))
+        )
+        if key in inside_keys:
+            continue
+        ogroups.setdefault(key, []).append(r)
+    outside: list[dict] = []
+    for key, group in ogroups.items():
+        group.sort(key=richness, reverse=True)
+        base = dict(group[0])
+        base['chainStore'] = 'Yes' if is_chain_match(base.get('title', '')) else ''
+        sources = []
+        for row in group:
+            if row['_source'] not in sources:
+                sources.append(row['_source'])
+        base['foundIn'] = '; '.join(sources)
+        base['sourceCount'] = len(sources)
+        outside.append(base)
+
     # Summary numbers.
     ids = {r['_pid'] for r in all_rows if r['_pid']}
     print(f'unique places = {len(ids)}')
     print(f'duplicate rows removed = {len(dupes)} '
           f'({len(dupes) / max(len(all_rows), 1) * 100:.1f}%)')
     print(f'filtered_out (deduped, extras) = {len(filtered)}')
+    print(f'outside_district (carried forward, deduped) = {len(outside)}')
 
     wb = Workbook()
     ws = wb.active
@@ -290,6 +336,10 @@ def main() -> None:
         ws3 = wb.create_sheet('filtered_out')
         write_sheet(ws3, STD_COLS, filtered, EXTRA_COLS)
 
+    if outside:
+        ws_out = wb.create_sheet('outside_district')
+        write_sheet(ws_out, STD_COLS, outside, EXTRA_COLS)
+
     # Summary sheet.
     ws4 = wb.create_sheet('summary')
     ws4.append(['source', 'file', 'shops rows', 'filtered rows',
@@ -325,6 +375,8 @@ def main() -> None:
     ws4.append(['duplicate rows removed', len(dupes)])
     ws4.append(['duplicate rate', f'{len(dupes) / max(len(all_rows), 1) * 100:.1f}%'])
     ws4.append(['unique shops in merged file', len(shops)])
+    ws4.append(['outside_district rows (carried forward)', len(outside)])
+    ws4.append(['filtered_out rows (deduped)', len(filtered)])
     ws4.append(['PhoneWale rows in input', phonewale_in])
     ws4.append(['PhoneWale shops after dedupe', phonewale_out])
     ws4.append(['chain-store rows marked (green)', sum(

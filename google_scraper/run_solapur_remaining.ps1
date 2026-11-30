@@ -1,7 +1,7 @@
-# Solapur remaining talukas - sequential Google Maps grid runs
-# Fresh full run: all 3 keywords per taluka, one taluka after another.
-# Restart-safe: skips talukas whose final file already exists.
-# Network-resilient: a failed taluka is retried up to 3 times (seeded from its
+# Solapur remaining units - sequential Google Maps grid runs
+# Fresh full run: all 3 keywords per taluka/area, one unit after another.
+# Restart-safe: skips units whose final file already exists.
+# Network-resilient: a failed unit is retried up to 3 times (seeded from its
 # checkpoint on retries) before moving on.
 
 $ErrorActionPreference = 'Continue'
@@ -12,6 +12,7 @@ if (-not (Test-Path $python)) { $python = 'python' }
 
 $outDir = Join-Path $root 'solapur_talukas'
 $logDir = Join-Path $outDir '_logs'
+$polygon = Join-Path $root 'maharashtra\polygons\solapur.geojson'
 New-Item -ItemType Directory -Force -Path $outDir, $logDir | Out-Null
 $statusFile = Join-Path $logDir 'status.txt'
 
@@ -29,7 +30,7 @@ $env:PYTHONUNBUFFERED  = '1'
 
 $keywords = 'cell phone store, smartphone accessories, mobile phone repair shop'
 $step     = '0.05'
-$minStep  = '0.01'
+$minStep  = '0.00125'
 
 # bboxes from OpenStreetMap administrative boundaries (south,west,north,east)
 $talukas = @(
@@ -42,11 +43,19 @@ $talukas = @(
     @{ Name = 'Madha';       Slug = 'madha';       Bbox = '17.8793089,75.0204634,18.2632616,75.7041263' },
     @{ Name = 'Mohol';       Slug = 'mohol';       Bbox = '17.5299461,75.3573703,18.0112227,75.8230376' },
     @{ Name = 'Karmala';     Slug = 'karmala';     Bbox = '18.0878108,74.7958660,18.5537936,75.4035178' },
-    @{ Name = 'Mangalwedha'; Slug = 'mangalwedha'; Bbox = '17.1865101,75.2798652,17.6169466,75.6571769' }
+    @{ Name = 'Mangalwedha'; Slug = 'mangalwedha'; Bbox = '17.1865101,75.2798652,17.6169466,75.6571769' },
+    # The three units missing from the original 8-taluka run. Seeded from the
+    # current final workbook so known place pages are skipped, not re-scraped.
+    @{ Name = 'Barshi';        Slug = 'barshi';        Bbox = '17.9281910,75.5419708,18.4399309,76.0186716';
+       Seed = '..\maharashtra_districts\solapur_mobile_all.xlsx' },
+    @{ Name = 'North Solapur'; Slug = 'north_solapur'; Bbox = '17.5604920,75.7321071,17.9921215,75.9655761';
+       Seed = '..\maharashtra_districts\solapur_mobile_all.xlsx' },
+    @{ Name = 'South Solapur'; Slug = 'south_solapur'; Bbox = '17.3682532,75.6253767,17.8435888,76.1746312';
+       Seed = '..\maharashtra_districts\solapur_mobile_all.xlsx' }
 )
 
 $total = $talukas.Count
-Log "RUNNER START pid=$PID talukas=$total step=$step (full 3-keyword runs)"
+Log "RUNNER START pid=$PID units=$total step=$step (full 3-keyword runs)"
 
 $index = 0
 $consecutiveFail = 0
@@ -66,21 +75,31 @@ foreach ($t in $talukas) {
     for ($attempt = 1; $attempt -le 3; $attempt++) {
         $kw = if ($t.ContainsKey('Keywords')) { $t.Keywords } else { $keywords }
         $seedArgs = @()
-        $seedPath = Join-Path $outDir ($t.Slug + '_mobile_all_partial.xlsx')
-        if ($t.ContainsKey('Seed')) {
+        $checkpointPath = Join-Path $outDir ($t.Slug + '_mobile_all_partial.xlsx')
+        $seedPath = $checkpointPath
+        # A checkpoint from a failed attempt is richer than the named seed, so
+        # prefer it; fall back to the configured seed on the first attempt.
+        if (-not (Test-Path $seedPath) -and $t.ContainsKey('Seed')) {
             $namedSeed = Join-Path $outDir $t.Seed
             if (Test-Path $namedSeed) { $seedPath = $namedSeed }
         }
         if (Test-Path $seedPath) {
             $seedArgs = @('--seed', $seedPath)
-            Log "[$index/$total] RESUMING $($t.Name) from checkpoint (attempt $attempt)"
+            $seedKind = if (Test-Path $checkpointPath) {
+                'RESUMING from checkpoint'
+            } else {
+                'SEEDED from existing workbook'
+            }
+            Log "[$index/$total] $seedKind $($t.Name) (attempt $attempt)"
         } else {
             Log "[$index/$total] START $($t.Name) attempt $attempt bbox=$($t.Bbox)"
         }
 
         $sw = [System.Diagnostics.Stopwatch]::StartNew()
         $scrape = Join-Path $root 'scrape.py'
-        & $python $scrape $kw --bbox $t.Bbox --step $step --min-step $minStep --yes --out $out @seedArgs 2>&1 | Tee-Object -FilePath $logFile -Append
+        & $python $scrape $kw --bbox $t.Bbox --step $step --min-step $minStep `
+            --max-zoom 15 --zero-yield-window 50 --zero-yield-max 1 `
+            --polygon $polygon --yes --out $out @seedArgs 2>&1 | Tee-Object -FilePath $logFile -Append
         $code = $LASTEXITCODE
         $sw.Stop()
         $elapsed = $sw.Elapsed.ToString('hh\:mm\:ss')
@@ -111,7 +130,7 @@ foreach ($t in $talukas) {
         $failedTalukas += $t.Name
         Log "[$index/$total] FAILED $($t.Name) after 3 attempts"
         if ($consecutiveFail -ge 2) {
-            Log "2 talukas in a row failed - network looks down. Stopping queue."
+            Log "2 units in a row failed - network looks down. Stopping queue."
             Log "RUNNER FINISHED (network)"
             return
         }
@@ -119,4 +138,4 @@ foreach ($t in $talukas) {
 }
 
 $failedList = if ($failedTalukas.Count) { $failedTalukas -join ', ' } else { 'none' }
-Log "RUNNER FINISHED - failed talukas: $failedList"
+Log "RUNNER FINISHED - failed units: $failedList"
