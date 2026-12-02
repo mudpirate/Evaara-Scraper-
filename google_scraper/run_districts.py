@@ -60,13 +60,16 @@ if sys.platform == 'win32':
     os.environ.setdefault('PYTHONUTF8', '1')
     os.environ.setdefault('PYTHONIOENCODING', 'utf-8')
 
-# Fixed keywords — only these 3 run per district city.
+# Fixed keywords — 5 run per district city: the 3 English base queries plus
+# the 2 Marathi queries that produced the best yield in the Solapur test.
 # Specific phrases are intentional: plain "mobile" also matches addresses
 # ("Mobile Avenue") and reviews ("they insured my mobile phone").
 KEYWORDS = [
     "cell phone store",
     "smartphone accessories",
     "mobile phone repair shop",
+    "मोबाईल दुकान",
+    "मोबाईल रिपेयरिंग",
 ]
 
 # State is hardcoded so every query stays within Karnataka.

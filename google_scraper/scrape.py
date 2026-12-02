@@ -264,6 +264,8 @@ CATEGORY_TERMS = {
     'mobile':      MOBILE_CATEGORY_TERMS,
     'phone':       MOBILE_CATEGORY_TERMS,
     'telecom':     MOBILE_CATEGORY_TERMS,
+    'मोबाईल':      MOBILE_CATEGORY_TERMS,
+    'मोबाइल':      MOBILE_CATEGORY_TERMS,
     'electronic':  ELECTRONICS_CATEGORY_TERMS,
     'electronics': ELECTRONICS_CATEGORY_TERMS,
     'laptop':      ['computer', 'laptop', 'electronics'],

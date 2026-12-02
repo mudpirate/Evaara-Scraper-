@@ -8,6 +8,22 @@ Only needs Python 3.11+. Everything else (patchright, rich, openpyxl,
 Chromium browser) is installed automatically on first run.
 
 
+RECOMMENDED QUERY SET (5)
+-------------------------
+The standard 3 English queries plus the 2 Marathi queries that gave the best
+yield in the Solapur test (मोबाईल दुकान produced 82 unique shops, मोबाईल
+रिपेयरिंग 23, versus 34 for the broad "mobile shop"):
+
+    cell phone store
+    smartphone accessories
+    mobile phone repair shop
+    मोबाईल दुकान
+    मोबाईल रिपेयरिंग
+
+`mobile shop` was tested and is not part of the set (dense-city gap-filler
+only). मोबाईल अॅक्सेसरीज was also tested and skipped (lowest yield).
+
+
 HOW TO RUN
 ----------
 

@@ -67,7 +67,7 @@ if (-not (Test-Path $planPath)) {
     exit 1
 }
 
-$plan = Get-Content $planPath -Raw | ConvertFrom-Json
+$plan = Get-Content $planPath -Raw -Encoding UTF8 | ConvertFrom-Json
 $districts = @($plan.districts)
 
 if ($Only) {

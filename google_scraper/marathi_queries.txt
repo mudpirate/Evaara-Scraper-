@@ -1,0 +1,38 @@
+﻿﻿Marathi queries used in the current Solapur run
+================================================
+Saved: 2026-12-02
+Encoding: UTF-8 with BOM (open with Notepad, VS Code, or Excel)
+
+The 2 Marathi queries
+---------------------
+मोबाईल दुकान
+मोबाईल रिपेयरिंग
+
+Meanings
+--------
+मोबाईल दुकान        mobile shop
+मोबाईल रिपेयरिंग    mobile repairing
+
+Full 5-query set running now (3 English + 2 Marathi)
+-----------------------------------------------------
+cell phone store
+smartphone accessories
+mobile phone repair shop
+मोबाईल दुकान
+मोबाईल रिपेयरिंग
+
+Copy-paste block (one query per line)
+-------------------------------------
+cell phone store
+smartphone accessories
+mobile phone repair shop
+मोबाईल दुकान
+मोबाईल रिपेयरिंग
+
+Notes
+-----
+- These are the exact strings passed to Google Maps in
+  run_solapur_talukas_5q.py (Solapur, 6 talukas, 4 workers).
+- Best yield in the Solapur test: मोबाईल दुकान (82 unique shops).
+  मोबाईल रिपेयरिंग produced 23.
+- The scraper's mobile category filter understands मोबाईल / मोबाइल.

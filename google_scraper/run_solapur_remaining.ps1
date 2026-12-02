@@ -1,4 +1,4 @@
-# Solapur remaining units - sequential Google Maps grid runs
+﻿# Solapur remaining units - sequential Google Maps grid runs
 # Fresh full run: all 3 keywords per taluka/area, one unit after another.
 # Restart-safe: skips units whose final file already exists.
 # Network-resilient: a failed unit is retried up to 3 times (seeded from its
@@ -28,7 +28,7 @@ $env:PYTHONUTF8        = '1'
 $env:PYTHONIOENCODING  = 'utf-8'
 $env:PYTHONUNBUFFERED  = '1'
 
-$keywords = 'cell phone store, smartphone accessories, mobile phone repair shop'
+$keywords = 'cell phone store, smartphone accessories, mobile phone repair shop, मोबाईल दुकान, मोबाईल रिपेयरिंग'
 $step     = '0.05'
 $minStep  = '0.00125'
 
@@ -108,6 +108,15 @@ foreach ($t in $talukas) {
             Log "[$index/$total] CAPTCHA $($t.Name) - queue stopped. Solve in a visible browser, then rerun."
             Log "RUNNER FINISHED (captcha)"
             return
+        }
+
+        # Exit 3 = zero-yield guard stopped refinement early. Base cells always
+        # finish and results are saved, so this is a successful coverage stop.
+        if ($code -eq 3 -and (Test-Path $out)) {
+            Log "[$index/$total] DONE (zero-yield stop) $($t.Name) in $elapsed -> $out"
+            $done = $true
+            $consecutiveFail = 0
+            break
         }
 
         if ($code -eq 0 -and (Test-Path $out)) {
