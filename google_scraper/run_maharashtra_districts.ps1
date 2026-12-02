@@ -124,7 +124,11 @@ if ($AccessoriesOnly) {
         Write-Error "-AccessoriesKeyword requires -AccessoriesOnly."
         exit 1
     }
-    $keywords = ($plan.keywords -join ', ')
+    $keywords = if ($plan.queries) {
+        ($plan.queries -join ', ')
+    } else {
+        ($plan.keywords -join ', ')
+    }
     if ($IncludeAccessories) {
         $keywords = "$keywords, $($plan.optional_keyword)"
     }

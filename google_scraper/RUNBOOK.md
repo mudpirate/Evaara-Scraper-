@@ -1,0 +1,422 @@
+# Mobile Shop Scraper — Runbook
+
+Everything needed to run the Google Maps mobile-shop scraper for Maharashtra:
+district runs, taluka-wise runs with the 5 queries, overnight jobs, merging,
+junk cleanup, and adding a new district (Kolhapur is set up and ready).
+
+Repo root: `C:\Users\Nom\Evaara-Scraper-\google_scraper`
+Python: `C:\Users\Nom\AppData\Local\Programs\Python\Python313\python.exe`
+
+---
+
+## 1. TL;DR
+
+| Task | Command |
+|---|---|
+| Scrape one district, taluka by taluka (5 queries) | `python run_talukas_5q.py --district kolhapur --workers 4` |
+| Preview the exact commands, no scraping | `python run_talukas_5q.py --district kolhapur --dry-run` |
+| Scrape all 36 districts, one workbook each | `.\run_maharashtra_districts.ps1` |
+| Scrape Solapur with the older taluka runner | `python run_solapur_talukas_5q.py --all --workers 4` |
+| Merge taluka workbooks into one district file | `python merge_taluka_runs.py --dir kolhapur_talukas_20261202 --out kolhapur_mobile_all.xlsx` |
+| Merge per-query files (district method) | `python merge_keyword_runs.py <files> --out <file> --polygon maharashtra/polygons/kolhapur.geojson` |
+| Audit non-mobile rows | `python clean_solapur_master.py --in <master> --out <clean>` |
+| Live progress table | `python progress_report.py kolhapur_talukas_20261202` |
+
+---
+
+## 2. Method (what the scraper does)
+
+The **normal method** is the one used for the district runs:
+
+1. Take a bounding box (`--bbox lat1,lon1,lat2,lon2`) for the area.
+2. Lay a grid of cells over it (`--step 0.05` ≈ 5.5 km).
+3. Search every cell for each of the 5 queries.
+4. Any cell that returns Google's 120-result cap is split into 4 smaller cells,
+   down to `--min-step 0.00125` / `--max-zoom 15`.
+5. A zero-yield guard stops refinement after 50 split cells add 0–1 new shops
+   (exit code 3). Base cells always finish.
+6. Rows are filtered to mobile/electronics categories (see `MOBILE_CATEGORY_TERMS`
+   in `scrape.py`) and deduplicated on the Google place ID.
+7. Each run writes `shops` (clean) + `filtered_out` sheets to one workbook.
+
+**Taluka-wise variant:** one bbox per taluka, and the **district** polygon is
+passed with `--polygon` so shops outside the district are dropped. The taluka
+bboxes overlap their neighbours, so a border shop can appear in two taluka
+files; the merge step deduplicates it.
+
+> **Polygon method removed.** Taluka polygons are no longer used for clipping.
+> Only `maharashtra/polygons/<district>.geojson` is passed to `--polygon`.
+> The old `south_solapur_5q` taluka-polygon runner was deleted.
+
+### The 5 queries
+
+```
+cell phone store
+smartphone accessories
+mobile phone repair shop
+मोबाईल दुकान
+मोबाईल रिपेयरिंग
+```
+
+They are defined in `run_talukas_5q.py`, `run_solapur_talukas_5q.py`,
+`run_districts.py`, `maharashtra/districts.json` (`queries`), and
+`marathi_queries.txt`.
+
+---
+
+## 3. One-time setup
+
+1. **Python 3.11+** on PATH. The scripts auto-install `patchright`, `rich`,
+   `openpyxl` and Chromium on first run.
+2. **Chromium** for Patchright: installed automatically by `scrape.py`
+   (`ensure_chromium()`), or manually:
+   ```powershell
+   python -m patchright install chromium
+   ```
+3. **UTF-8**: files are UTF-8; the Windows console (cp1252) may show Devanagari
+   as `??????`. That is display-only — logs and workbooks are correct.
+4. **Google session**: the scraper uses a persistent Chrome profile under
+   `~/.cache/maps-scraper/profile_*`. First run may ask for consent/cookies;
+   run once with `HEADLESS=0` if needed.
+
+---
+
+## 4. Taluka-wise run (recommended for a district)
+
+### 4.1 Kolhapur (ready to go)
+
+Everything for Kolhapur is already fetched and verified:
+
+| Item | Value |
+|---|---|
+| District polygon | `maharashtra/polygons/kolhapur.geojson` |
+| District bbox | `15.743546,73.687277,17.181344,74.700079` |
+| Area / clipped cells | 7,730.7 km² / 341 cells |
+| Taluka bboxes | `maharashtra/talukas/kolhapur.json` (12 talukas) |
+| Runner | `run_talukas_5q.py` |
+| Launcher | `run_kolhapur_talukas.cmd` |
+| Output folder | `kolhapur_talukas_20261202\` |
+
+12 talukas: Karvir, Kagal, Bhudargad, Ajara, Chandgad, Gadhinglaj,
+Hatkanangle, Shirol, Panhala, Radhanagari, Shahuwadi, Bavda (Gaganbavda).
+
+Preview:
+
+```powershell
+cd C:\Users\Nom\Evaara-Scraper-\google_scraper
+python run_talukas_5q.py --district kolhapur --dry-run
+```
+
+Run:
+
+```powershell
+python run_talukas_5q.py --district kolhapur --workers 4
+```
+
+Options:
+
+| Flag | Meaning |
+|---|---|
+| `--workers N` | parallel talukas (default 4; each gets its own Chrome profile) |
+| `--limit N` | only the first N talukas |
+| `--only karvir,kagal` | specific taluka slugs |
+| `--out-dir PATH` | override output folder |
+| `--step / --min-step / --max-zoom` | grid tuning (defaults 0.05 / 0.00125 / 15) |
+| `--dry-run` | print commands only |
+
+Expected time: **6–9 hours** for 12 talukas with 4 workers (≈540 base cells
+× 5 queries, plus splits).
+
+### 4.2 Solapur (existing runner)
+
+`run_solapur_talukas_5q.py` is the original Solapur-specific runner. Same
+behaviour, hardcoded taluka list and output folder
+`solapur_talukas_20261202\`.
+
+```powershell
+python run_solapur_talukas_5q.py --all --workers 4
+python run_solapur_talukas_5q.py --limit 6 --workers 4
+python run_solapur_talukas_5q.py --only karmala,barshi
+```
+
+### 4.3 Outputs
+
+```
+<out-dir>\
+  _logs\status.txt                 queue log (START/DONE/SKIP/FAIL)
+  _logs\<taluka>.log               full scraper output for that taluka
+  <taluka>_mobile_all.xlsx         final workbook (shops + filtered_out)
+  <taluka>_mobile_all_partial.xlsx crash checkpoint (safe to delete)
+  <taluka>_mobile_all.progress.jsonl  one JSON line per cell search
+```
+
+Resumable: finished finals are skipped; a crashed taluka restarts from its
+`_partial.xlsx` via `--seed`.
+
+---
+
+## 5. Overnight / detached runs
+
+A plain `Start-Process` dies when the calling shell exits. Use Task Scheduler.
+
+### 5.1 Create and start the Kolhapur job
+
+```powershell
+cd C:\Users\Nom\Evaara-Scraper-\google_scraper
+$tr = 'cmd /c "C:\Users\Nom\Evaara-Scraper-\google_scraper\run_kolhapur_talukas.cmd"'
+schtasks /Create /TN "EvaaraKolhapurTalukas" /TR $tr /SC ONCE /ST 23:59 /F
+schtasks /Run /TN "EvaaraKolhapurTalukas"
+```
+
+Check / stop:
+
+```powershell
+schtasks /Query /TN "EvaaraKolhapurTalukas" /FO LIST | Select-String Status
+schtasks /End   /TN "EvaaraKolhapurTalukas"
+```
+
+To resume after stopping, run the task again (or run the `.cmd` directly).
+Already-finished talukas are skipped.
+
+### 5.2 Generic template for any district
+
+```powershell
+$district = "kolhapur"
+$root = "C:\Users\Nom\Evaara-Scraper-\google_scraper"
+New-Item -ItemType Directory -Force "$root\${district}_talukas\_logs" | Out-Null
+
+$cmdPath = "$root\run_${district}_talukas.cmd"
+@"
+@echo off
+cd /d "$root"
+"C:\Users\Nom\AppData\Local\Programs\Python\Python313\python.exe" run_talukas_5q.py --district $district --workers 4 --out-dir "$root\${district}_talukas" >> "$root\${district}_talukas\_logs\runner.log" 2>&1
+"@ | Set-Content -Path $cmdPath -Encoding ASCII
+
+$tr = "cmd /c `"$cmdPath`""
+schtasks /Create /TN "Evaara_$district" /TR $tr /SC ONCE /ST 23:59 /F
+schtasks /Run /TN "Evaara_$district"
+```
+
+### 5.3 District-level overnight run (all 36)
+
+```powershell
+cd C:\Users\Nom\Evaara-Scraper-\google_scraper
+.\run_maharashtra_districts.ps1 -Only kolhapur -DryRun      # preview
+.\run_maharashtra_districts.ps1 -Only kolhapur               # one district
+.\run_maharashtra_districts.ps1                              # all 36, biggest first
+```
+
+Useful switches: `-Limit N`, `-Only a,b`, `-Force`, `-Order name`,
+`-PauseSeconds 60`, `-MaxZoom 16`, `-ZeroYieldWindow 50`.
+
+Output: `maharashtra_districts\<slug>_mobile_all.xlsx`,
+logs in `maharashtra_districts\_logs\`.
+
+> `run_districts.py` is the older Karnataka runner — `STATE` is hardcoded to
+> `karnataka` in that file. Do not use it for Maharashtra.
+
+---
+
+## 6. Monitoring
+
+Live queue:
+
+```powershell
+Get-Content 'kolhapur_talukas_20261202\_logs\status.txt' -Tail 20
+```
+
+How many workers are actually scraping:
+
+```powershell
+(Get-CimInstance Win32_Process -Filter "Name = 'python.exe'" |
+  Where-Object { $_.CommandLine -match 'scrape\.py' } | Measure-Object).Count
+```
+
+Progress table (searches vs base cells, splits, rows, state):
+
+```powershell
+cd C:\Users\Nom\Evaara-Scraper-\google_scraper
+python progress_report.py kolhapur_talukas_20261202
+python progress_report.py kolhapur_talukas_20261202 --watch 60
+```
+
+Finished taluka workbooks:
+
+```powershell
+Get-ChildItem 'kolhapur_talukas_20261202' -Filter '*_mobile_all.xlsx' |
+  Select-Object Name, @{n='KB';e={[math]::Round($_.Length/1KB,1)}}, LastWriteTime
+```
+
+---
+
+## 7. Stopping, resuming, failure codes
+
+| Exit code | Meaning | Action |
+|---|---|---|
+| 0 | finished | nothing |
+| 2 | CAPTCHA | queue stops; solve in a visible browser (`HEADLESS=0`) or wait, then re-run |
+| 3 | zero-yield guard | workbook saved; refinement stopped early. Re-run later with `--seed <file>` if you want more, or accept |
+| other | crash / network | runner retries once, then gives up |
+
+Stop:
+
+```powershell
+schtasks /End /TN "EvaaraKolhapurTalukas"
+# plus, if orphan processes remain:
+Get-CimInstance Win32_Process -Filter "Name = 'python.exe'" |
+  Where-Object { $_.CommandLine -match 'scrape\.py' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force }
+```
+
+Resume: run the same command again. Finals are skipped, partials are seeded.
+
+---
+
+## 8. Merging results
+
+### 8.1 Taluka workbooks → one district file
+
+```powershell
+cd C:\Users\Nom\Evaara-Scraper-\google_scraper
+python merge_taluka_runs.py --dir kolhapur_talukas_20261202 --out kolhapur_mobile_all.xlsx
+```
+
+- dedupes on Google place ID
+- keeps the richest copy, fills blanks from duplicates
+- adds `foundIn` (which talukas) and `sourceCount`
+- writes `shops`, `duplicates`, `summary`
+- `--only Karvir Kagal` to merge a subset
+
+### 8.2 Per-query files → one area file (district method)
+
+```powershell
+python merge_keyword_runs.py cell.xlsx accessories.xlsx repair.xlsx `
+  --out area_mobile_all.xlsx `
+  --polygon maharashtra/polygons/kolhapur.geojson `
+  --label "cell phone store" --label "smartphone accessories" --label "mobile phone repair shop"
+```
+
+### 8.3 District masters → state master
+
+`merge_solapur_master.py` is the template for multi-workbook dedupe with taluka
+attribution. For the state, point `--folder` at a folder of district masters:
+
+```powershell
+python merge_solapur_master.py --folder "maharashtra_masters" --out "maharashtra_master_all.xlsx"
+```
+
+(It also assigns each shop to a taluka polygon when the polygons exist; that is
+reporting only, not clipping.)
+
+### 8.4 Junk audit
+
+```powershell
+python clean_solapur_master.py --in "solapur final excel\solapur_master_all.xlsx" `
+                               --out "solapur final excel\solapur_master_clean.xlsx"
+```
+
+Writes `shops` (confirmed mobile), `review` (electronics category, no phone word
+in the name), `junk_removed` (other trade in the name), `summary`.
+
+---
+
+## 9. Adding a new district (checklist)
+
+1. **District polygon** — fetch and cache:
+   ```powershell
+   python fetch_maharashtra_districts.py --only <district_slug>
+   ```
+   Writes `maharashtra/polygons/<slug>.geojson` and updates
+   `maharashtra/districts.json`. All 36 districts are already fetched.
+
+2. **Taluka list** — add the district's talukas to `TALUKAS` in
+   `fetch_talukas.py`, then:
+   ```powershell
+   python fetch_talukas.py --district "<District>"
+   ```
+   Writes `maharashtra/talukas/<slug>.json` with one bbox per taluka.
+   Include spelling aliases (Nominatim often uses the local spelling, e.g.
+   `Ajra` for Ajara, `Gaganbavda` for Bavda).
+
+3. **Verify** the union of taluka bboxes matches the district bbox:
+   ```powershell
+   python -c "import json; d=json.load(open('maharashtra/talukas/<slug>.json')); b=[list(map(float,t['bbox'].split(','))) for t in d['talukas']]; print(min(x[0] for x in b),min(x[1] for x in b),max(x[2] for x in b),max(x[3] for x in b))"
+   ```
+
+4. **Dry-run** then run:
+   ```powershell
+   python run_talukas_5q.py --district <slug> --dry-run
+   python run_talukas_5q.py --district <slug> --workers 4
+   ```
+
+5. **Launcher** — copy `run_kolhapur_talukas.cmd`, change district + log path.
+
+---
+
+## 10. State-wide plan
+
+- 36 districts, 13,284 clipped cells, ×5 queries = **66,420 base searches**
+  (plus cap splits).
+- Order: `run_maharashtra_districts.ps1` sorts by cell count, biggest first.
+- Recommended: finish one district completely (scrape → merge → audit) before
+  starting the next, so a CAPTCHA only costs one district.
+- Suggested taluka-wise order by workload (cells): Pune, Nashik, Nagpur,
+  Thane, Ahmednagar/Ahilyanagar, Solapur, Kolhapur, …
+- Disk: a taluka workbook is 100–300 KB; a district master 0.3–1 MB. The whole
+  state is well under 1 GB.
+- Keep one Chrome profile per worker per district
+  (`profile_<district>_w0…w3`) so Google sees stable sessions.
+- Run overnight; expect a CAPTCHA every few thousand searches. Re-run the same
+  command to resume — nothing is lost.
+
+---
+
+## 11. Troubleshooting
+
+| Symptom | Cause / fix |
+|---|---|
+| `??????` in console | cp1252 console. Files are UTF-8; open logs in an editor |
+| `code=2` | CAPTCHA. Stop, wait, or run `HEADLESS=0` and solve once |
+| `code=3` | zero-yield guard. Workbook saved; rerun with `--seed` to continue |
+| `0` searches / instant finish | all cells yielded nothing new, or profile is logged out |
+| Chrome processes piling up | kill the profile's chrome.exe, then re-run |
+| `PermissionError` on xlsx | file open in Excel — close it |
+| Task says `Ready` but nothing ran | check `_logs\runner.log`; the `.cmd` path must be absolute |
+| Nominatim 503 | retry; the fetch scripts already retry 3× with backoff |
+| Taluka missing from JSON | add the local spelling alias and re-run `--force` |
+
+---
+
+## 12. File map
+
+| File | Purpose |
+|---|---|
+| `scrape.py` | the scraper (grid, splits, filters, Excel writer) |
+| `grid.py` | cell generation, polygon clipping, geometry helpers |
+| `run_talukas_5q.py` | **generic** district → talukas → 5 queries runner |
+| `run_solapur_talukas_5q.py` | Solapur-specific version of the same |
+| `run_kolhapur_talukas.cmd` | detached launcher for Kolhapur |
+| `run_maharashtra_districts.ps1` | all-36 district queue |
+| `fetch_maharashtra_districts.py` | district polygons + `districts.json` |
+| `fetch_talukas.py` | taluka bboxes → `maharashtra/talukas/<district>.json` |
+| `merge_keyword_runs.py` | merge per-query files for one area |
+| `merge_taluka_runs.py` | merge taluka workbooks → district file (`--dir`) |
+| `merge_solapur_master.py` | merge multiple masters → state file |
+| `clean_solapur_master.py` | junk audit / clean master |
+| `marathi_queries.txt` | the 2 Marathi queries + full 5-query set |
+| `maharashtra/districts.json` | 36 districts, bboxes, cells, `queries` |
+| `maharashtra/polygons/*.geojson` | district boundaries (clipping) |
+| `maharashtra/talukas/*.json` | taluka bboxes per district |
+
+---
+
+## 13. Known limits
+
+- **Zero-yield guard is global per run**, not per query. On a dense taluka it
+  can stop queries 3–5 after query 2 (Akkalkot, Solapur run: 2/5 queries).
+  Workaround: re-run that taluka with `--seed <taluka>_mobile_all.xlsx`, or
+  raise `--zero-yield-window`. A per-query guard is a pending improvement.
+- **Devanagari in inline PowerShell** gets mangled to `??????`. Always keep
+  query strings in the `.py` files / `marathi_queries.txt` and load them.
+- **Taluka bboxes overlap**, so district-clipped taluka runs double-count
+  border shops. Dedupe with `merge_taluka_runs.py`.
+- **CAPTCHA risk** grows with parallel workers; 4 is the tested sweet spot.
