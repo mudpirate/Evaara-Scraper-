@@ -13,7 +13,7 @@ Python: `C:\Users\Nom\AppData\Local\Programs\Python\Python313\python.exe`
 
 | Task | Command |
 |---|---|
-| Scrape one district, taluka by taluka (5 queries) | `python run_talukas_5q.py --district kolhapur --workers 4` |
+| Scrape one district, taluka by taluka (5 queries) | `python run_talukas_5q.py --district kolhapur --workers 4` (or `--district sangli`) |
 | Preview the exact commands, no scraping | `python run_talukas_5q.py --district kolhapur --dry-run` |
 | Scrape all 36 districts, one workbook each | `.\run_maharashtra_districts.ps1` |
 | Scrape Solapur with the older taluka runner | `python run_solapur_talukas_5q.py --all --workers 4` |
@@ -83,34 +83,41 @@ They are defined in `run_talukas_5q.py`, `run_solapur_talukas_5q.py`,
 
 ## 4. Taluka-wise run (recommended for a district)
 
-### 4.1 Kolhapur (ready to go)
+### 4.1 Ready districts
 
-Everything for Kolhapur is already fetched and verified:
+Both are fetched, verified, and have a detached launcher. Same runner, same
+flags, same 5 queries.
 
-| Item | Value |
-|---|---|
-| District polygon | `maharashtra/polygons/kolhapur.geojson` |
-| District bbox | `15.743546,73.687277,17.181344,74.700079` |
-| Area / clipped cells | 7,730.7 km² / 341 cells |
-| Taluka bboxes | `maharashtra/talukas/kolhapur.json` (12 talukas) |
-| Runner | `run_talukas_5q.py` |
-| Launcher | `run_kolhapur_talukas.cmd` |
-| Output folder | `kolhapur_talukas_20261202\` |
+| Item | Kolhapur | Sangli |
+|---|---|---|
+| Talukas | 12 | 10 |
+| District polygon | `maharashtra/polygons/kolhapur.geojson` | `maharashtra/polygons/sangli.geojson` |
+| District bbox | `15.743546,73.687277,17.181344,74.700079` | `16.716439,73.691483,17.629053,75.678349` |
+| Area / clipped cells | 7,730.7 km² / 341 | 8,654.4 km² / 388 |
+| Taluka bboxes | `maharashtra/talukas/kolhapur.json` | `maharashtra/talukas/sangli.json` |
+| Launcher | `run_kolhapur_talukas.cmd` | `run_sangli_talukas.cmd` |
+| Output folder | `kolhapur_talukas_20261202\` | `sangli_talukas_20261202\` |
+| Taluka bbox cells (×5 searches) | ~540 × 5 | 553 × 5 = 2,765 |
+| Expected with 4 workers | 6–9 h | 6–8 h |
 
-12 talukas: Karvir, Kagal, Bhudargad, Ajara, Chandgad, Gadhinglaj,
-Hatkanangle, Shirol, Panhala, Radhanagari, Shahuwadi, Bavda (Gaganbavda).
+- **Kolhapur:** Karvir, Kagal, Bhudargad, Ajara, Chandgad, Gadhinglaj,
+  Hatkanangle, Shirol, Panhala, Radhanagari, Shahuwadi, Bavda (Gaganbavda).
+- **Sangli:** Miraj, Tasgaon, Khanapur, Atpadi, Jat, Kavathe Mahankal,
+  Kadegaon, Palus, Shirala, Walwa.
 
 Preview:
 
 ```powershell
 cd C:\Users\Nom\Evaara-Scraper-\google_scraper
 python run_talukas_5q.py --district kolhapur --dry-run
+python run_talukas_5q.py --district sangli --dry-run
 ```
 
 Run:
 
 ```powershell
 python run_talukas_5q.py --district kolhapur --workers 4
+python run_talukas_5q.py --district sangli --workers 4
 ```
 
 Options:
@@ -123,9 +130,6 @@ Options:
 | `--out-dir PATH` | override output folder |
 | `--step / --min-step / --max-zoom` | grid tuning (defaults 0.05 / 0.00125 / 15) |
 | `--dry-run` | print commands only |
-
-Expected time: **6–9 hours** for 12 talukas with 4 workers (≈540 base cells
-× 5 queries, plus splits).
 
 ### 4.2 Solapur (existing runner)
 
@@ -159,7 +163,9 @@ Resumable: finished finals are skipped; a crashed taluka restarts from its
 
 A plain `Start-Process` dies when the calling shell exits. Use Task Scheduler.
 
-### 5.1 Create and start the Kolhapur job
+### 5.1 Create and start a ready-district job
+
+Kolhapur:
 
 ```powershell
 cd C:\Users\Nom\Evaara-Scraper-\google_scraper
@@ -168,11 +174,20 @@ schtasks /Create /TN "EvaaraKolhapurTalukas" /TR $tr /SC ONCE /ST 23:59 /F
 schtasks /Run /TN "EvaaraKolhapurTalukas"
 ```
 
-Check / stop:
+Sangli:
 
 ```powershell
-schtasks /Query /TN "EvaaraKolhapurTalukas" /FO LIST | Select-String Status
-schtasks /End   /TN "EvaaraKolhapurTalukas"
+cd C:\Users\Nom\Evaara-Scraper-\google_scraper
+$tr = 'cmd /c "C:\Users\Nom\Evaara-Scraper-\google_scraper\run_sangli_talukas.cmd"'
+schtasks /Create /TN "EvaaraSangliTalukas" /TR $tr /SC ONCE /ST 23:59 /F
+schtasks /Run /TN "EvaaraSangliTalukas"
+```
+
+Check / stop (swap the task name for the district):
+
+```powershell
+schtasks /Query /TN "EvaaraSangliTalukas" /FO LIST | Select-String Status
+schtasks /End   /TN "EvaaraSangliTalukas"
 ```
 
 To resume after stopping, run the task again (or run the `.cmd` directly).
@@ -395,6 +410,7 @@ in the name), `junk_removed` (other trade in the name), `summary`.
 | `run_talukas_5q.py` | **generic** district → talukas → 5 queries runner |
 | `run_solapur_talukas_5q.py` | Solapur-specific version of the same |
 | `run_kolhapur_talukas.cmd` | detached launcher for Kolhapur |
+| `run_sangli_talukas.cmd` | detached launcher for Sangli |
 | `run_maharashtra_districts.ps1` | all-36 district queue |
 | `fetch_maharashtra_districts.py` | district polygons + `districts.json` |
 | `fetch_talukas.py` | taluka bboxes → `maharashtra/talukas/<district>.json` |

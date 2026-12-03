@@ -1,0 +1,46 @@
+=====================================================================
+HOW TO SOLVE THE WALWA CAPTCHA
+=====================================================================
+
+The Walwa taluka scraper hit a Google CAPTCHA while running headless.
+You must re-run it with HEADLESS=0 so a visible Chrome window opens
+using the correct profile (profile_sangli_w1), then solve the CAPTCHA.
+
+=====================================================================
+POWERSHELL COMMAND (copy and paste this whole block):
+=====================================================================
+
+$env:HEADLESS = '0'
+$env:PROFILE_DIR = "$HOME\.cache\maps-scraper\profile_sangli_w1"
+python scrape.py "cell phone store, smartphone accessories, mobile phone repair shop, मोबाईल दुकान, मोबाईल रिपेयरिंग" --bbox 16.853266,74.132251,17.186100,74.48344 --step 0.05 --min-step 0.00125 --max-zoom 15 --zero-yield-window 50 --zero-yield-max 1 --polygon "C:\Users\Nom\Evaara-Scraper-\google_scraper\maharashtra\polygons\sangli.geojson" --yes --out "C:\Users\Nom\Evaara-Scraper-\google_scraper\sangli_talukas_20261202\walwa_mobile_all.xlsx"
+
+=====================================================================
+STEPS:
+=====================================================================
+1. Open PowerShell in the google_scraper folder:
+   cd C:\Users\Nom\Evaara-Scraper-\google_scraper
+
+2. Paste the command block above and press Enter.
+
+3. A visible Chrome window will open with profile_sangli_w1.
+
+4. Solve the CAPTCHA (click checkbox / complete the puzzle).
+
+5. The scraper will resume Walwa from cell 21 of query #3
+   ("mobile phone repair shop") at ~527 shops collected,
+   then finish the remaining 2 queries.
+
+6. After Walwa finishes, turn headless back on:
+   Remove-Item Env:HEADLESS
+
+=====================================================================
+STATUS BEFORE CAPTCHA:
+=====================================================================
+- Talukas complete: 9 of 10 (90%)
+- Only Walwa remains
+- Walwa shops collected: ~527
+- Walwa current query: #3 "mobile phone repair shop"
+- Walwa current cell: 21 of 56 base cells (+ splits)
+- Remaining queries after this one: मोबाईल दुकान, मोबाईल रिपेयरिंग
+
+=====================================================================

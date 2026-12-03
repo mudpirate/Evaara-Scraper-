@@ -25,6 +25,7 @@ from pathlib import Path
 from openpyxl import load_workbook
 
 CELLS = re.compile(r'Cells: (\d+) x (\d+) = (\d+) of (\d+)')
+CELL_PROGRESS = re.compile(r'cell (\d+): .*?\| (\d+) queued')
 
 
 def row_count(path: Path) -> int:
@@ -48,15 +49,17 @@ def report(folder: Path) -> None:
         for line in lines[-4:]:
             print(f'  {line}')
 
-    print(f'\n{"taluka":18s} {"searches":>8s} {"base":>5s} {"done":>6s} '
+    print(f'\n{"taluka":18s} {"searches":>8s} {"terms":>5s} {"term%":>6s} '
           f'{"splits":>6s} {"rows":>6s}  state')
-    print('-' * 72)
+    print('-' * 76)
 
-    total_searches = total_base = total_done = 0
     finals = 0
     slugs = set()
     for p in folder.glob('*.progress.jsonl'):
-        slugs.add(p.name[:-len('.progress.jsonl')])
+        slug = p.name[:-len('.progress.jsonl')]
+        if slug.endswith('_mobile_all'):
+            slug = slug[:-len('_mobile_all')]
+        slugs.add(slug)
     for p in folder.glob('*_mobile_all.xlsx'):
         slugs.add(p.name[:-len('_mobile_all.xlsx')])
     for p in folder.glob('*_mobile_all_partial.xlsx'):
@@ -70,7 +73,9 @@ def report(folder: Path) -> None:
                 slugs.add(p.stem)
 
     for slug in sorted(slugs):
-        prog = folder / f'{slug}.progress.jsonl'
+        prog = folder / f'{slug}_mobile_all.progress.jsonl'
+        if not prog.exists():
+            prog = folder / f'{slug}.progress.jsonl'
         events = []
         if prog.exists():
             events = [json.loads(l) for l in
@@ -78,13 +83,22 @@ def report(folder: Path) -> None:
         searches = len(events)
         splits = sum(1 for e in events if e.get('split'))
 
+        terms: list[str] = []
+        for e in events:
+            term = str(e.get('term') or '')
+            if not terms or terms[-1] != term:
+                terms.append(term)
+
         log = logs / f'{slug}.log'
-        base = 0
+        term_pct = 0.0
         if log.exists():
             text = log.read_text(encoding='utf-8', errors='replace')
-            found = CELLS.findall(text)
-            if found:
-                base = int(found[-1][2])
+            cells = CELL_PROGRESS.findall(text)
+            if cells:
+                done, queued = int(cells[-1][0]), int(cells[-1][1])
+                total = done + queued
+                if total:
+                    term_pct = done / total * 100
 
         final = folder / f'{slug}_mobile_all.xlsx'
         partial = folder / f'{slug}_mobile_all_partial.xlsx'
@@ -92,20 +106,10 @@ def report(folder: Path) -> None:
         state = 'FINAL' if final.exists() else 'running'
         finals += 1 if final.exists() else 0
 
-        if base:
-            pct = 100.0 if final.exists() else min(100.0, searches / base * 100)
-        else:
-            pct = 100.0 if final.exists() else 0.0
-        total_searches += searches
-        total_base += base
-        total_done += base if final.exists() else searches
-        print(f'{slug:18s} {searches:8d} {base:5d} {pct:5.0f}% '
+        show_pct = 100.0 if final.exists() else term_pct
+        print(f'{slug:18s} {searches:8d} {len(terms):5d} {show_pct:5.0f}% '
               f'{splits:6d} {rows:6d}  {state}')
 
-    if total_base:
-        print('-' * 72)
-        print(f'{"TOTAL":18s} {total_searches:8d} {total_base:5d} '
-              f'{total_done / total_base * 100:5.0f}%')
     print(f'\nfinals written: {finals}')
 
 

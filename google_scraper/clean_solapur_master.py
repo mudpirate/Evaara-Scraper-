@@ -142,7 +142,10 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument('--in', dest='src', type=Path, default=DEFAULT_IN)
     ap.add_argument('--out', dest='dst', type=Path, default=DEFAULT_OUT)
+    ap.add_argument('--title', default='',
+                    help='summary heading (default: from the input filename)')
     args = ap.parse_args()
+    heading = args.title or f'{args.src.stem} - mobile relevance audit'
 
     header, rows = read_rows(args.src)
     header = header + ['relevance'] if 'relevance' not in header else header
@@ -198,7 +201,7 @@ def main() -> int:
                 [dict(r) for r in review], widths)
 
     summary = wb.create_sheet('summary')
-    summary.append(['Solapur master - mobile relevance audit'])
+    summary.append([heading])
     summary['A1'].font = Font(bold=True, size=14)
     summary.append(['generated', datetime.now().strftime('%Y-%m-%d %H:%M:%S')])
     summary.append(['source', str(args.src)])
