@@ -103,7 +103,12 @@ def report(folder: Path) -> None:
         final = folder / f'{slug}_mobile_all.xlsx'
         partial = folder / f'{slug}_mobile_all_partial.xlsx'
         rows = row_count(final) if final.exists() else row_count(partial)
-        state = 'FINAL' if final.exists() else 'running'
+        if final.exists():
+            state = 'FINAL'
+        else:
+            stamp = prog if prog.exists() else partial
+            idle = time.time() - stamp.stat().st_mtime if stamp.exists() else 1e9
+            state = 'paused' if idle > 600 else 'running'
         finals += 1 if final.exists() else 0
 
         show_pct = 100.0 if final.exists() else term_pct
