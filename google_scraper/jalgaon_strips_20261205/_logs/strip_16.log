@@ -1,0 +1,22 @@
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ GPS grid search                                                             │
+│ Area: custom bounding box                                                   │
+│ BBox: S 21.01660  W 74.76023  N 21.06637  E 76.39882                        │
+│ (5.5 km tall x 170.2 km wide)                                               │
+│ Cells: 1 x 33 = 32 of 33 (polygon-clipped, jalgaon.geojson) (step 0.05° ≈   │
+│ 5.6 km)                                                                     │
+│ Zoom: auto → 14z                                                            │
+│ Searches: 32 cells x 5 keywords = 160                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+Cells that hit Google's 120-result cap are split into 4 smaller cells 
+automatically (down to --min-step 0.00125° or --max-zoom 18, whichever comes 
+first).
+Zero-yield guard: stop refinement after 50 split cells with at most 1 new 
+shop(s). Base cells always finish.
+profile: C:\Users\Nom\.cache\maps-scraper\profile_jalgaon_strip_w0
+→ cell phone store @ 21.0415,74.8347 z14
+  ↳ 77 result(s) outside the grid area skipped
+  ↳ 3 result(s) outside the district boundary skipped
+  no places inside the selected area
+  cell 1: +0 new | total 0 | 31 queued
+→ cell phone store @ 21.0415,74.8844 z14

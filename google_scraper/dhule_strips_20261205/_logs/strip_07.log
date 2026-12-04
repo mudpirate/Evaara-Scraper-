@@ -1,0 +1,22 @@
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ GPS grid search                                                             │
+│ Area: custom bounding box                                                   │
+│ BBox: S 20.91510  W 73.85074  N 20.96306  E 75.20656                        │
+│ (5.3 km tall x 141.0 km wide)                                               │
+│ Cells: 1 x 28 = 23 of 28 (polygon-clipped, dhule.geojson) (step 0.05° ≈ 5.6 │
+│ km)                                                                         │
+│ Zoom: auto → 14z                                                            │
+│ Searches: 23 cells x 5 keywords = 115                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+Cells that hit Google's 120-result cap are split into 4 smaller cells 
+automatically (down to --min-step 0.00125° or --max-zoom 18, whichever comes 
+first).
+Zero-yield guard: stop refinement after 50 split cells with at most 1 new 
+shop(s). Base cells always finish.
+profile: C:\Users\Nom\.cache\maps-scraper\profile_dhule_strip_w2
+→ cell phone store @ 20.9391,73.8750 z14
+  ↳ 84 result(s) outside the grid area skipped
+✓ 10 unique places (from 94 cards)
+  VADYA KK MOBILE AND ELECTRONIC ------------------------- 100% 0:00:21 0:00:00
+  cell 1: +10 new | total 10 | 22 queued
+→ cell phone store @ 20.9391,73.9234 z14

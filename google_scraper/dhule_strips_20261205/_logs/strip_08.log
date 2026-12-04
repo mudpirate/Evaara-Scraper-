@@ -1,0 +1,22 @@
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ GPS grid search                                                             │
+│ Area: custom bounding box                                                   │
+│ BBox: S 20.96306  W 73.85074  N 21.01102  E 75.20656                        │
+│ (5.3 km tall x 140.9 km wide)                                               │
+│ Cells: 1 x 28 = 23 of 28 (polygon-clipped, dhule.geojson) (step 0.05° ≈ 5.6 │
+│ km)                                                                         │
+│ Zoom: auto → 14z                                                            │
+│ Searches: 23 cells x 5 keywords = 115                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+Cells that hit Google's 120-result cap are split into 4 smaller cells 
+automatically (down to --min-step 0.00125° or --max-zoom 18, whichever comes 
+first).
+Zero-yield guard: stop refinement after 50 split cells with at most 1 new 
+shop(s). Base cells always finish.
+profile: C:\Users\Nom\.cache\maps-scraper\profile_dhule_strip_w3
+→ cell phone store @ 20.9870,73.8750 z14
+  ↳ 107 result(s) outside the grid area skipped
+✓ 7 unique places (from 114 cards)
+  MILAN MOBILE SHOP -------------------------------------- 100% 0:00:18 0:00:00
+  cell 1: +7 new | total 7 | 22 queued
+→ cell phone store @ 20.9870,73.9234 z14

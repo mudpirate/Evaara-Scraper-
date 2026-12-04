@@ -1,0 +1,33 @@
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ GPS grid search                                                             │
+│ Area: custom bounding box                                                   │
+│ BBox: S 20.81919  W 73.85074  N 20.86715  E 75.20656                        │
+│ (5.3 km tall x 141.1 km wide)                                               │
+│ Cells: 1 x 28 = 23 of 28 (polygon-clipped, dhule.geojson) (step 0.05° ≈ 5.6 │
+│ km)                                                                         │
+│ Zoom: auto → 14z                                                            │
+│ Searches: 23 cells x 5 keywords = 115                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+Cells that hit Google's 120-result cap are split into 4 smaller cells 
+automatically (down to --min-step 0.00125° or --max-zoom 18, whichever comes 
+first).
+Zero-yield guard: stop refinement after 50 split cells with at most 1 new 
+shop(s). Base cells always finish.
+profile: C:\Users\Nom\.cache\maps-scraper\profile_dhule_strip_w0
+→ cell phone store @ 20.8432,73.9234 z14
+  ↳ 119 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 1 unique places (from 120 cards)
+  Mahima Mobile Repairing and mobile acc ----------------- 100% 0:00:03 0:00:00
+  cell 1: +1 new | total 1 | 22 queued
+  ↳ cap had only 1 in-band (1 in-district) result(s); not splitting this cell
+→ cell phone store @ 20.8432,73.9718 z14
+  ↳ 119 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 1 unique places (from 120 cards) · 1 already collected
+  no new places in this cell
+  cell 2: +0 new | total 1 | 21 queued
+  ↳ cap had only 1 in-band (4 in-district) result(s); not splitting this cell
+→ cell phone store @ 20.8432,74.0202 z14
