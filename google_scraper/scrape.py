@@ -30,6 +30,13 @@ GPS grid mode (full coverage of a city/taluka/district):
   refinement after 50 split cells produce 0-1 new shops (exit code 3);
   base cells are never cut short. Tune with --zero-yield-window / --zero-yield-max
   or disable with --no-zero-yield.
+  --bounds-margin DEG overrides the default result-box margin (default is
+  max(0.02, step)); strip runs use 0.005 so a band does not keep the
+  neighbouring band's shops.
+  --cap-split-source bounds|district decides what counts toward the 120-result
+  split trigger: results inside the grid bbox (default) or anywhere inside
+  --polygon. Strip runs use district because a one-row band's z14 viewport is
+  taller than the band, so most capped results fall outside it.
 
 Environment variables:
   HEADLESS=1      run Chromium without a window
@@ -750,23 +757,30 @@ async def scrape_query(page: Page, query: str, ctx=None,
     )
     seen_local: set[str] = set()
     hrefs: list[str] = []
+    district_ids: set[str] = set()
     outside = 0
     outside_area = 0
     for h in raw_hrefs:
         coords = coords_from_href(h)
+        pid = place_id_from_href(h) or h
+        area_ok = True
         if coords:
+            if area is not None:
+                area_ok = area(coords[0], coords[1])
+                if area_ok:
+                    district_ids.add(pid)
             if bounds and not in_bounds(coords[0], coords[1], bounds):
                 outside += 1
                 continue
-            if area is not None and not area(coords[0], coords[1]):
+            if not area_ok:
                 outside_area += 1
                 continue
-        pid = place_id_from_href(h) or h
         if pid not in seen_local:
             seen_local.add(pid)
             hrefs.append(h)
     if stats is not None:
         stats['unique'] = len(hrefs)
+        stats['district_unique'] = len(district_ids)
         stats['outside'] = outside
         stats['outside_area'] = outside_area
     if outside:
@@ -1289,6 +1303,9 @@ class GridPlan:
     zero_yield_window: int = 50
     zero_yield_max: int = 1
     zero_yield_on: bool = True
+    bounds_margin: float | None = None
+    cap_split_min: int = CAP_SPLIT_MIN
+    cap_split_source: str = 'bounds'
 
     def keep_cell(self, cell: GridCell) -> bool:
         """Polygon clipping for the initial grid and every cap split."""
@@ -1316,8 +1333,14 @@ class GridPlan:
         browser's default city when a cell has few local shops. That fallback
         can be hundreds of kilometres away, so every result is checked
         against this box before it is kept.
+
+        Strip mode sets `--bounds-margin` to a small value so a horizontal
+        band keeps only shops inside its own row band (plus a safety margin);
+        the neighbouring band owns shops on the other side of the seam.
         """
-        margin = max(0.02, self.step)
+        margin = (max(0.0, self.bounds_margin)
+                  if self.bounds_margin is not None
+                  else max(0.02, self.step))
         lat_min, lon_min, lat_max, lon_max = self.bbox
         return (lat_min - margin, lon_min - margin,
                 lat_max + margin, lon_max + margin)
@@ -1362,6 +1385,9 @@ def parse_grid_args(args: list[str]) -> tuple[str, Path, GridPlan]:
     zero_yield_window = 50
     zero_yield_max = 1
     zero_yield_on = True
+    bounds_margin = None
+    cap_split_min = CAP_SPLIT_MIN
+    cap_split_source = 'bounds'
     yes = dry_run = False
 
     def take_value(i: int, name: str) -> tuple[str, int]:
@@ -1407,6 +1433,15 @@ def parse_grid_args(args: list[str]) -> tuple[str, Path, GridPlan]:
             elif name == '--no-zero-yield':
                 zero_yield_on = False
                 i += 1
+            elif name == '--bounds-margin':
+                value, i = take_value(i, '--bounds-margin')
+                bounds_margin = float(value)
+            elif name == '--cap-split-min':
+                value, i = take_value(i, '--cap-split-min')
+                cap_split_min = int(value)
+            elif name == '--cap-split-source':
+                value, i = take_value(i, '--cap-split-source')
+                cap_split_source = value.strip().lower()
             elif name == '--out':
                 value, i = take_value(i, '--out')
                 out = Path(value)
@@ -1449,6 +1484,13 @@ def parse_grid_args(args: list[str]) -> tuple[str, Path, GridPlan]:
         fail('--zero-yield-window must be at least 2.')
     if zero_yield_max < 0:
         fail('--zero-yield-max cannot be negative.')
+    if bounds_margin is not None and (
+            not math.isfinite(bounds_margin) or bounds_margin < 0):
+        fail('--bounds-margin must be a finite number greater than or equal to 0.')
+    if cap_split_min < 0:
+        fail('--cap-split-min cannot be negative.')
+    if cap_split_source not in ('bounds', 'district'):
+        fail('--cap-split-source must be "bounds" or "district".')
 
     area_name = None
     if area:
@@ -1497,6 +1539,9 @@ def parse_grid_args(args: list[str]) -> tuple[str, Path, GridPlan]:
         zero_yield_window=zero_yield_window,
         zero_yield_max=zero_yield_max,
         zero_yield_on=zero_yield_on,
+        bounds_margin=bounds_margin,
+        cap_split_min=cap_split_min,
+        cap_split_source=cap_split_source,
     )
 
     lat_min, lon_min, lat_max, lon_max = bbox
@@ -1623,7 +1668,7 @@ async def main():
         query_errors = 0
         seen_ids: set[str] = set()
         splits = 0
-        stopped_early = False
+        guard_hits = 0
 
         if grid and grid.seed:
             seed_path = Path(grid.seed)
@@ -1712,7 +1757,12 @@ async def main():
                     )
                     split_cell = False
                     in_area = stats.get('unique', 0)
-                    if stats.get('capped') and in_area >= CAP_SPLIT_MIN:
+                    in_district = stats.get('district_unique', in_area)
+                    split_basis = (in_district
+                                   if grid.cap_split_source == 'district'
+                                   else in_area)
+                    if (stats.get('capped')
+                            and split_basis >= grid.cap_split_min):
                         if cell.can_split(grid.min_step, grid.max_zoom):
                             children = [c for c in cell.split()
                                         if grid.keep_cell(c)]
@@ -1726,7 +1776,8 @@ async def main():
                                 splits += 1
                                 console.print(
                                     f"[yellow]  ↳ 120-result cap "
-                                    f"({in_area} in-area): splitting into "
+                                    f"({in_area} in-band, {in_district} "
+                                    f"in-district): splitting into "
                                     f"{len(children)} sub-cells at zoom "
                                     f"{children[0].zoom}[/]"
                                 )
@@ -1739,7 +1790,8 @@ async def main():
                             )
                     elif stats.get('capped'):
                         console.print(
-                            f"[dim]  ↳ cap had only {in_area} in-area result(s); "
+                            f"[dim]  ↳ cap had only {in_area} in-band "
+                            f"({in_district} in-district) result(s); "
                             "not splitting this cell[/]"
                         )
                     done_cells[cell_key] = split_cell
@@ -1756,13 +1808,11 @@ async def main():
                             console.print(
                                 f"[yellow]  ↳ {grid.zero_yield_window} split cells "
                                 f"produced {sum(recent_new)} new shop(s); "
-                                "stopping this district early "
-                                "(zero-yield rule).[/]"
+                                "stopping refinement for this keyword "
+                                "(zero-yield rule); base cells already done.[/]"
                             )
-                            stopped_early = True
+                            guard_hits += 1
                             break
-                if stopped_early:
-                    break
         else:
             for q in queries:
                 try:
@@ -1849,15 +1899,11 @@ async def main():
             f"| [yellow]{n_no_phone} rows with NO phone highlighted yellow[/]"
         )
 
-    if stopped_early:
-        # Exit 3 = normal early stop; the runner counts the district as done
-        # and moves to the next one. Do not recreate the deleted checkpoint.
-        _partial_out = None
+    if guard_hits:
         console.print(
-            "[yellow]Coverage stopped early by the zero-yield rule; "
-            "results saved so far.[/]"
+            f"[yellow]Zero-yield rule stopped refinement for {guard_hits} "
+            "keyword(s); every keyword's base cells were still searched.[/]"
         )
-        raise SystemExit(3)
 
 
 _partial_rows: list[dict] = []

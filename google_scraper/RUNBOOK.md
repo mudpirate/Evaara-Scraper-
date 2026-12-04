@@ -13,36 +13,48 @@ Python: `C:\Users\Nom\AppData\Local\Programs\Python\Python313\python.exe`
 
 | Task | Command |
 |---|---|
-| Scrape one district, taluka by taluka (5 queries) | `python run_talukas_5q.py --district kolhapur --workers 4` (or `--district sangli`) |
+| **Scrape a district (strips, default)** | `python run_talukas_5q.py --district kolhapur --workers 8` |
+| Same, one-command launcher | `run_district_strips.cmd kolhapur 8` |
+| Scrape taluka by taluka (legacy/compare) | `python run_talukas_5q.py --district kolhapur --talukas --workers 4` |
+| Pin the number of strips | `python run_talukas_5q.py --district nashik --strips 26 --workers 8` |
 | Preview the exact commands, no scraping | `python run_talukas_5q.py --district kolhapur --dry-run` |
 | Scrape all 36 districts, one workbook each | `.\run_maharashtra_districts.ps1` |
 | Scrape Solapur with the older taluka runner | `python run_solapur_talukas_5q.py --all --workers 4` |
-| Merge taluka workbooks into one district file | `python merge_taluka_runs.py --dir kolhapur_talukas_20261202 --out kolhapur_mobile_all.xlsx` |
+| Merge strip/taluka workbooks into one district file | `python merge_taluka_runs.py --dir kolhapur_strips_20261204 --out kolhapur_mobile_all.xlsx` |
+| Union two masters (keep shops only one run found) | `python merge_masters.py today.xlsx last_night.xlsx --out union.xlsx` |
+| Compare taluka vs strip run | `python compare_runs.py --taluka-dir nashik_talukas_20261203 --strip-dir nashik_strips_20261204 --out nashik_method_comparison.xlsx` |
 | Merge per-query files (district method) | `python merge_keyword_runs.py <files> --out <file> --polygon maharashtra/polygons/kolhapur.geojson` |
 | Audit non-mobile rows | `python clean_solapur_master.py --in <master> --out <clean>` |
-| Live progress table | `python progress_report.py kolhapur_talukas_20261202` |
+| Live progress table | `python progress_report.py kolhapur_strips_20261204` |
 
 ---
 
 ## 2. Method (what the scraper does)
 
-The **normal method** is the one used for the district runs:
+The **normal method** is now **district strips**:
 
-1. Take a bounding box (`--bbox lat1,lon1,lat2,lon2`) for the area.
-2. Lay a grid of cells over it (`--step 0.05` ≈ 5.5 km).
-3. Search every cell for each of the 5 queries.
-4. Any cell that returns Google's 120-result cap is split into 4 smaller cells,
-   down to `--min-step 0.00125` / `--max-zoom 15`.
-5. A zero-yield guard stops refinement after 50 split cells add 0–1 new shops
+1. Take the district bbox from `maharashtra/districts.json`.
+2. Lay a grid of cells over it (`--step 0.05` ≈ 5.5 km) and clip it to
+   `maharashtra/polygons/<district>.geojson`.
+3. Cut the clipped grid into horizontal row bands: **one band per grid row**
+   by default (`--strips N` merges rows into N balanced bands). Bands tile the
+   district, so no base cell is searched twice.
+4. Run the 5 queries over every cell in each band, one process per band, one
+   workbook per band.
+5. Any cell that returns Google's 120-result cap is split into 4 smaller cells,
+   down to `--min-step 0.00125` / `--max-zoom 18` (strip default; 15 for
+   `--talukas`).
+6. A zero-yield guard stops refinement after 50 split cells add 0–1 new shops
    (exit code 3). Base cells always finish.
-6. Rows are filtered to mobile/electronics categories (see `MOBILE_CATEGORY_TERMS`
+7. Rows are filtered to mobile/electronics categories (see `MOBILE_CATEGORY_TERMS`
    in `scrape.py`) and deduplicated on the Google place ID.
-7. Each run writes `shops` (clean) + `filtered_out` sheets to one workbook.
+8. Each run writes `shops` (clean) + `filtered_out` sheets to one workbook.
 
-**Taluka-wise variant:** one bbox per taluka, and the **district** polygon is
-passed with `--polygon` so shops outside the district are dropped. The taluka
-bboxes overlap their neighbours, so a border shop can appear in two taluka
-files; the merge step deduplicates it.
+**Legacy taluka variant (`--talukas`):** one bbox per taluka, and the
+**district** polygon is passed with `--polygon` so shops outside the district
+are dropped. Taluka bboxes overlap their neighbours, so a border shop can
+appear in two taluka files; the merge step deduplicates it. Use this only to
+reproduce an old run or to compare methods.
 
 > **Polygon method removed.** Taluka polygons are no longer used for clipping.
 > Only `maharashtra/polygons/<district>.geojson` is passed to `--polygon`.
@@ -85,25 +97,29 @@ They are defined in `run_talukas_5q.py`, `run_solapur_talukas_5q.py`,
 
 ### 4.1 Ready districts
 
-Both are fetched, verified, and have a detached launcher. Same runner, same
-flags, same 5 queries.
+All three are fetched, verified, and have a detached launcher. Same runner,
+same flags, same 5 queries.
 
-| Item | Kolhapur | Sangli |
-|---|---|---|
-| Talukas | 12 | 10 |
-| District polygon | `maharashtra/polygons/kolhapur.geojson` | `maharashtra/polygons/sangli.geojson` |
-| District bbox | `15.743546,73.687277,17.181344,74.700079` | `16.716439,73.691483,17.629053,75.678349` |
-| Area / clipped cells | 7,730.7 km² / 341 | 8,654.4 km² / 388 |
-| Taluka bboxes | `maharashtra/talukas/kolhapur.json` | `maharashtra/talukas/sangli.json` |
-| Launcher | `run_kolhapur_talukas.cmd` | `run_sangli_talukas.cmd` |
-| Output folder | `kolhapur_talukas_20261202\` | `sangli_talukas_20261202\` |
-| Taluka bbox cells (×5 searches) | ~540 × 5 | 553 × 5 = 2,765 |
-| Expected with 4 workers | 6–9 h | 6–8 h |
+| Item | Kolhapur | Sangli | Nashik |
+|---|---|---|---|
+| Talukas | 12 | 10 | 15 |
+| District polygon | `maharashtra/polygons/kolhapur.geojson` | `maharashtra/polygons/sangli.geojson` | `maharashtra/polygons/nashik.geojson` |
+| District bbox | `15.743546,73.687277,17.181344,74.700079` | `16.716439,73.691483,17.629053,75.678349` | `19.585891,73.248269,20.864927,74.935126` |
+| Area / clipped cells | 7,730.7 km² / 341 | 8,654.4 km² / 388 | 15,621.2 km² / 621 |
+| Taluka bboxes | `maharashtra/talukas/kolhapur.json` | `maharashtra/talukas/sangli.json` | `maharashtra/talukas/nashik.json` |
+| Launcher | `run_kolhapur_talukas.cmd` | `run_sangli_talukas.cmd` | `run_nashik_talukas.cmd` |
+| Output folder | `kolhapur_talukas_20261202\` | `sangli_talukas_20261202\` | `nashik_talukas_20261203\` |
+| Taluka bbox cells (×5 searches) | ~540 × 5 | 553 × 5 = 2,765 | ~700 × 5 |
+| Expected with 4 workers | 6–9 h | 6–8 h | 10–15 h |
 
 - **Kolhapur:** Karvir, Kagal, Bhudargad, Ajara, Chandgad, Gadhinglaj,
   Hatkanangle, Shirol, Panhala, Radhanagari, Shahuwadi, Bavda (Gaganbavda).
 - **Sangli:** Miraj, Tasgaon, Khanapur, Atpadi, Jat, Kavathe Mahankal,
   Kadegaon, Palus, Shirala, Walwa.
+- **Nashik:** Nashik, Igatpuri, Trimbakeshwar, Dindori, Peth (Peint), Kalwan,
+  Surgana, Chandwad, Deola, Baglan (Satana), Malegaon, Nandgaon, Yeola,
+  Niphad, Sinnar. Launcher uses `--max-zoom 18 --zero-yield-window 50`
+  because the Nashik city taluka is dense (Pune City needed the same).
 
 Preview:
 
@@ -111,6 +127,7 @@ Preview:
 cd C:\Users\Nom\Evaara-Scraper-\google_scraper
 python run_talukas_5q.py --district kolhapur --dry-run
 python run_talukas_5q.py --district sangli --dry-run
+python run_talukas_5q.py --district nashik --dry-run --max-zoom 18 --zero-yield-window 50
 ```
 
 Run:
@@ -118,17 +135,21 @@ Run:
 ```powershell
 python run_talukas_5q.py --district kolhapur --workers 4
 python run_talukas_5q.py --district sangli --workers 4
+python run_talukas_5q.py --district nashik --workers 4 --max-zoom 18 --zero-yield-window 50
 ```
 
 Options:
 
 | Flag | Meaning |
 |---|---|
-| `--workers N` | parallel talukas (default 4; each gets its own Chrome profile) |
-| `--limit N` | only the first N talukas |
-| `--only karvir,kagal` | specific taluka slugs |
+| `--workers N` | parallel talukas/strips (default 4; each worker gets its own Chrome profile) |
+| `--strips N` | strip mode: split the district grid into N horizontal row bands instead of taluka bboxes |
+| `--limit N` | only the first N talukas/strips |
+| `--only karvir,kagal` | specific taluka/strip slugs |
 | `--out-dir PATH` | override output folder |
 | `--step / --min-step / --max-zoom` | grid tuning (defaults 0.05 / 0.00125 / 15) |
+| `--bounds-margin DEG` | override `scrape.py` bounds margin; strips default to 0.005 |
+| `--cap-split-source SRC` | `bounds` (default) or `district`; `district` splits on any in-polygon result and over-splits thin bands, so keep the default |
 | `--dry-run` | print commands only |
 
 ### 4.2 Solapur (existing runner)
@@ -157,6 +178,76 @@ python run_solapur_talukas_5q.py --only karmala,barshi
 Resumable: finished finals are skipped; a crashed taluka restarts from its
 `_partial.xlsx` via `--seed`.
 
+### 4.4 District strip mode (no cross-taluka overlap)
+
+Taluka bboxes overlap at their borders. On the Nashik run, the 15 taluka
+workbooks held 3,880 rows for 2,193 unique shops — **1,687 duplicate rows
+(43.5%)**, all paid for as extra searches. Strip mode removes the cause:
+
+1. Take the district bbox and lay the same `--step 0.05` grid over it.
+2. Clip the grid once to `maharashtra/polygons/<district>.geojson`.
+3. Cut the clipped grid into N horizontal row bands. The bands tile the
+   district, so every base grid cell is searched **exactly once**.
+4. Run one `scrape.py` process per band, all 5 queries, deduped into one
+   workbook per band. Bands are disjoint; only a shop within a few hundred
+   metres of a seam can appear in two bands.
+5. Merge the band workbooks with the normal merge step.
+
+```powershell
+# plan only
+python run_talukas_5q.py --district nashik --strips 26 --workers 8 `
+  --max-zoom 18 --zero-yield-window 50 --dry-run
+
+# real run (detached launcher: run_nashik_strips.cmd)
+python run_talukas_5q.py --district nashik --strips 26 --workers 8 `
+  --step 0.05 --min-step 0.00125 --max-zoom 18 --zero-yield-window 50 `
+  --bounds-margin 0.005 --profile-prefix profile_nashik_strip_w `
+  --out-dir nashik_strips_20261204
+```
+
+Why `--strips 26`: the district grid is 26 rows tall. One band per row gives
+26 independent work units; with 8 workers the heavy rows start first, so the
+dense Nashik-city rows do not leave one worker as a long tail.
+
+Why `--bounds-margin 0.005`: at step 0.05 the base cells search at z14, whose
+viewport is taller than one row. The default bounds margin (`max(0.02, step)` =
+0.05° ≈ 5.5 km) would let a band keep shops from the neighbouring band. A small
+margin keeps each band's rows and drops the neighbour's shops; that is safe
+because the owning band searches them.
+
+Why the 120-cap test stays on in-bounds results: on a one-row band the z14
+viewport reaches into the rows above and below, so many capped results sit
+outside the band. Counting them (`--cap-split-source district`) makes every
+capped cell look dense and splits it all the way to z18 even where the band
+itself has no shops — the pilot burned ~50 low-yield split searches per query
+in one empty cell. The default (`bounds`) splits a cell only when at least
+`--cap-split-min` (40) of its results are in the band, which is true in the
+dense Nashik-city rows and false in the empty rural rows. `district` remains
+available for diagnosing a suspected blind spot on a thick multi-row area,
+but it should not be used for one-row strips.
+
+Output: `nashik_strips_20261204\strip_01_mobile_all.xlsx` … `strip_26_mobile_all.xlsx`.
+Merge:
+
+```powershell
+python merge_taluka_runs.py --dir nashik_strips_20261204 --out nashik_strips_merged.xlsx
+```
+
+The merge `summary` sheet reports rows, unique shops, duplicates dropped and
+the `sourceCount` distribution, so the taluka and strip runs can be compared
+directly.
+
+Direct side-by-side comparison (rows, unique shops, duplicate rate, searches,
+wall clock):
+
+```powershell
+python compare_runs.py `
+  --taluka-dir nashik_talukas_20261203 `
+  --strip-dir nashik_strips_20261204 `
+  --out nashik_method_comparison.xlsx
+```
+
+
 ---
 
 ## 5. Overnight / detached runs
@@ -181,6 +272,15 @@ cd C:\Users\Nom\Evaara-Scraper-\google_scraper
 $tr = 'cmd /c "C:\Users\Nom\Evaara-Scraper-\google_scraper\run_sangli_talukas.cmd"'
 schtasks /Create /TN "EvaaraSangliTalukas" /TR $tr /SC ONCE /ST 23:59 /F
 schtasks /Run /TN "EvaaraSangliTalukas"
+```
+
+Nashik:
+
+```powershell
+cd C:\Users\Nom\Evaara-Scraper-\google_scraper
+$tr = 'cmd /c "C:\Users\Nom\Evaara-Scraper-\google_scraper\run_nashik_talukas.cmd"'
+schtasks /Create /TN "EvaaraNashikTalukas" /TR $tr /SC ONCE /ST 23:59 /F
+schtasks /Run /TN "EvaaraNashikTalukas"
 ```
 
 Check / stop (swap the task name for the district):

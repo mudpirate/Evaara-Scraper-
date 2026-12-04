@@ -24,6 +24,13 @@ from pathlib import Path
 
 from openpyxl import load_workbook
 
+if sys.platform == 'win32':
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding='utf-8', errors='replace')
+        except Exception:
+            pass
+
 CELLS = re.compile(r'Cells: (\d+) x (\d+) = (\d+) of (\d+)')
 CELL_PROGRESS = re.compile(r'cell (\d+): .*?\| (\d+) queued')
 

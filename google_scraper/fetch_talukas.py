@@ -116,6 +116,24 @@ TALUKAS: dict[str, list[tuple[str, list[str]]]] = {
         ('Bhor', ['Bhor', 'Bhor Taluka']),
         ('Velhe', ['Velhe', 'Velhe Taluka', 'Rajgad']),
     ],
+    'Nashik': [
+        ('Nashik', ['Nashik Subdistrict', 'Nashik Taluka', 'Nashik']),
+        ('Igatpuri', ['Igatpuri Subdistrict', 'Igatpuri Taluka', 'Igatpuri']),
+        ('Trimbakeshwar', ['Trimbakeshwar Subdistrict', 'Trimbakeshwar Taluka',
+                           'Trimbak Taluka', 'Trimbak']),
+        ('Dindori', ['Dindori Taluka', 'Dindori']),
+        ('Peth', ['Peth Taluka', 'Peint Taluka', 'Peint', 'Peth']),
+        ('Kalwan', ['Kalwan Taluka', 'Kalwan']),
+        ('Surgana', ['Surgana Taluka', 'Surgana']),
+        ('Chandwad', ['Chandwad Taluka', 'Chandwad']),
+        ('Deola', ['Deola Taluka', 'Deola']),
+        ('Baglan', ['Baglan Taluka', 'Satana Taluka', 'Baglan', 'Satana']),
+        ('Malegaon', ['Malegaon Taluka', 'Malegaon']),
+        ('Nandgaon', ['Nandgaon Taluka', 'Nandgaon']),
+        ('Yeola', ['Yeola Taluka', 'Yeola', 'Yevla']),
+        ('Niphad', ['Niphad Taluka', 'Niphad']),
+        ('Sinnar', ['Sinnar Taluka', 'Sinnar']),
+    ],
 }
 
 

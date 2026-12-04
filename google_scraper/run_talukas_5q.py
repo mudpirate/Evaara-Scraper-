@@ -2,37 +2,52 @@
 # requires-python = ">=3.11"
 # dependencies = []
 # ///
-"""Run the 5-query taluka scrape for any Maharashtra district.
+"""Run the 5-query district scrape using disjoint grid strips (default).
 
-Normal method (the one used for the district runs):
+Default method - strip mode:
+
+    * one bbox for the whole district, cut into horizontal row bands
+    * one band per grid row by default (`--strips N` merges rows into N bands)
+    * every band uses the same district polygon and grid row boundaries
+    * bands are disjoint, so no base grid cell is searched twice
+    * 5 queries per band, one workbook per band
+
+   Only the seams between bands can still return a border shop twice, and a
+   small `--bounds-margin 0.005` keeps that to a minimum. Bands are balanced
+   by clipped-cell count and heavy bands start first.
+
+Taluka mode (`--talukas`) is the original method, kept for comparison and
+for districts where an administrative split is wanted:
 
     * one bbox per taluka  -> targets that taluka's area
     * one district polygon -> drops shops outside the district
     * 5 queries per taluka, deduped into one workbook per taluka
 
-No taluka polygons are involved. A cell that touches the taluka bbox but sits
-in a neighbouring taluka still returns shops; the district polygon keeps the
-result inside the district and the per-taluka merge/report step attributes
-each shop to its taluka by coordinates.
+   Taluka bboxes overlap at borders, so border shops are searched (and
+   extracted) two or more times. The overlap is removed only at merge time.
+
+No taluka polygons are involved in either method.
 
 Inputs (must exist):
-    maharashtra/talukas/<district>.json      taluka bboxes
     maharashtra/polygons/<district>.geojson  district boundary
+    maharashtra/districts.json               district bbox (strip mode)
+    maharashtra/talukas/<district>.json      taluka bboxes (taluka mode only)
 
 Output:
-    <out-dir>/<taluka>_mobile_all.xlsx           final, one per taluka
-    <out-dir>/<taluka>_mobile_all_partial.xlsx   crash checkpoint
-    <out-dir>/_logs/status.txt                   queue log
-    <out-dir>/_logs/<taluka>.log                 scraper output
+    <out-dir>/<slug>_mobile_all.xlsx           final, one per strip/taluka
+    <out-dir>/<slug>_mobile_all_partial.xlsx   crash checkpoint
+    <out-dir>/_logs/status.txt                 queue log
+    <out-dir>/_logs/<slug>.log                 scraper output
 
 Resumable: existing finals are skipped; crashed runs continue from their
 _partial.xlsx. Safe to stop and re-run at any time.
 
 Usage:
     python run_talukas_5q.py --district kolhapur --dry-run
-    python run_talukas_5q.py --district kolhapur --workers 4
-    python run_talukas_5q.py --district kolhapur --only karvir,kagal
-    python run_talukas_5q.py --district solapur --limit 6 --workers 4
+    python run_talukas_5q.py --district kolhapur --workers 8
+    python run_talukas_5q.py --district nashik --strips 26 --workers 8
+    python run_talukas_5q.py --district kolhapur --only strip_10,strip_11
+    python run_talukas_5q.py --district kolhapur --talukas --workers 4
 """
 
 from __future__ import annotations
@@ -47,6 +62,9 @@ import threading
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from pathlib import Path
+
+from grid import (cell_touches_polygons, grid_shape, load_polygon_geojson,
+                  make_cells)
 
 if sys.platform == 'win32':
     for stream in (sys.stdout, sys.stderr):
@@ -84,6 +102,8 @@ class Settings:
     max_zoom: str
     zero_window: str
     zero_max: str
+    bounds_margin: str
+    cap_split_source: str
 
 
 S = Settings()
@@ -112,6 +132,10 @@ def command_for(taluka: dict, out: Path, seed: Path | None) -> list[str]:
         '--polygon', str(S.polygon),
         '--yes', '--out', str(out),
     ]
+    if S.bounds_margin:
+        cmd += ['--bounds-margin', S.bounds_margin]
+    if S.cap_split_source:
+        cmd += ['--cap-split-source', S.cap_split_source]
     if seed is not None:
         cmd += ['--seed', str(seed)]
     return cmd
@@ -184,64 +208,213 @@ def load_talukas(district: str) -> tuple[dict, list[dict]]:
     return data, talukas
 
 
+def district_bbox(slug: str, polygons) -> tuple[float, float, float, float]:
+    """District bbox from districts.json, falling back to the polygon bbox."""
+    plan_path = ROOT / 'maharashtra' / 'districts.json'
+    if plan_path.exists():
+        try:
+            plan = json.loads(plan_path.read_text(encoding='utf-8'))
+            for entry in plan.get('districts') or []:
+                if entry.get('slug') == slug and entry.get('bbox'):
+                    return tuple(float(v) for v in entry['bbox'])  # type: ignore[return-value]
+        except (OSError, ValueError, TypeError):
+            pass
+    lats = [p.bbox[0] for p in polygons] + [p.bbox[2] for p in polygons]
+    lons = [p.bbox[1] for p in polygons] + [p.bbox[3] for p in polygons]
+    return min(lats), min(lons), max(lats), max(lons)
+
+
+def partition_rows(weights: list[int], groups: int) -> list[tuple[int, int]]:
+    """Split a contiguous list of row weights into `groups` contiguous bands.
+
+    Minimises the heaviest band's total weight (dynamic programming, so the
+    result is optimal for the supplied weights). Returns half-open index
+    ranges into `weights`.
+    """
+    n = len(weights)
+    groups = max(1, min(groups, n))
+    prefix = [0]
+    for weight in weights:
+        prefix.append(prefix[-1] + weight)
+
+    inf = float('inf')
+    best = [[inf] * (n + 1) for _ in range(groups + 1)]
+    cut = [[0] * (n + 1) for _ in range(groups + 1)]
+    best[0][0] = 0
+    for g in range(1, groups + 1):
+        for end in range(1, n + 1):
+            for start in range(g - 1, end):
+                value = max(best[g - 1][start], prefix[end] - prefix[start])
+                if value < best[g][end]:
+                    best[g][end] = value
+                    cut[g][end] = start
+
+    bands: list[tuple[int, int]] = []
+    end = n
+    for g in range(groups, 0, -1):
+        start = cut[g][end]
+        bands.append((start, end))
+        end = start
+    bands.reverse()
+    return bands
+
+
+def build_strips(slug: str, count: int, step: str) -> list[dict]:
+    """Cut the district grid into horizontal bands.
+
+    `count` = 0 means auto: one band per clipped grid row (the finest split).
+    """
+    polygons = load_polygon_geojson(S.polygon)
+    bbox = district_bbox(slug, polygons)
+    lat_min, lon_min, lat_max, lon_max = bbox
+    rows, _cols = grid_shape(bbox, float(step))
+    lat_size = (lat_max - lat_min) / rows
+
+    raw = make_cells(bbox, float(step))
+    clipped = [c for c in raw if cell_touches_polygons(c, polygons)]
+    row_counts = [0] * rows
+    for cell in clipped:
+        index = int(round((cell.south - lat_min) / lat_size))
+        row_counts[min(rows - 1, max(0, index))] += 1
+
+    present = [(index, cells) for index, cells in enumerate(row_counts) if cells]
+    if not present:
+        raise SystemExit('strip mode: polygon clipping removed every cell')
+    if count < 1:
+        count = len(present)
+    bands = partition_rows([cells for _index, cells in present], count)
+
+    strips: list[dict] = []
+    for number, (start, end) in enumerate(bands, start=1):
+        first_row = present[start][0]
+        last_row = present[end - 1][0]
+        south = lat_min + first_row * lat_size
+        north = lat_min + (last_row + 1) * lat_size
+        if last_row == rows - 1:
+            north = lat_max
+        strips.append({
+            'name': f'Strip {number:02d}',
+            'slug': f'strip_{number:02d}',
+            'bbox': f'{south:.6f},{lon_min:.6f},{north:.6f},{lon_max:.6f}',
+            'cells': sum(present[i][1] for i in range(start, end)),
+            'rows': f'{first_row + 1}-{last_row + 1}',
+        })
+    return strips
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--district', required=True,
                     help='district name or slug, e.g. kolhapur')
     ap.add_argument('--workers', type=int, default=4)
+    ap.add_argument('--strips', type=int, default=None,
+                    help='number of horizontal bands (default: one band per '
+                         'grid row). Strip mode is the default method.')
+    ap.add_argument('--talukas', action='store_true',
+                    help='use the legacy taluka-by-taluka method instead of '
+                         'the default district strips')
     ap.add_argument('--limit', type=int, default=0,
-                    help='only the first N talukas (0 = all)')
-    ap.add_argument('--only', default='', help='comma-separated taluka slugs')
+                    help='only the first N talukas/strips (0 = all)')
+    ap.add_argument('--only', default='',
+                    help='comma-separated taluka/strip slugs')
     ap.add_argument('--out-dir', type=Path, default=None)
+    ap.add_argument('--profile-prefix', default='',
+                    help='Chrome profile prefix (default profile_<slug>_w); '
+                         'set this when running a second lane for the same district')
     ap.add_argument('--step', default='0.05')
     ap.add_argument('--min-step', default='0.00125')
-    ap.add_argument('--max-zoom', default='15')
+    ap.add_argument('--max-zoom', default='',
+                    help='deepest split zoom (default 18 for strips, 15 for '
+                         'talukas)')
     ap.add_argument('--zero-yield-window', default='50')
     ap.add_argument('--zero-yield-max', default='1')
+    ap.add_argument('--bounds-margin', default='',
+                    help='override scrape.py bounds margin in degrees; strips '
+                         'default to 0.005 so neighbouring bands do not keep '
+                         'each other\'s border shops')
+    ap.add_argument('--cap-split-source', default='', choices=['', 'bounds', 'district'],
+                    help='decide 120-cap splits by in-bbox or in-polygon results '
+                         '(default bounds); district splits thin bands too '
+                         'aggressively, so it is for diagnosis only')
     ap.add_argument('--dry-run', action='store_true')
     args = ap.parse_args()
 
-    data, talukas = load_talukas(args.district)
-    district = data.get('district') or args.district
-    slug = district.strip().lower().replace(' ', '_')
-
+    slug = args.district.strip().lower().replace(' ', '_')
     S.polygon = POLY_DIR / f'{slug}.geojson'
     if not S.polygon.exists():
         raise SystemExit(
             f'missing district polygon: {S.polygon}\n'
             f'Run: python fetch_maharashtra_districts.py --only {slug}')
 
+    if args.talukas and args.strips is not None:
+        raise SystemExit('choose one: --talukas or --strips N')
+    use_strips = not args.talukas
+    strip_count = 0
+    if args.strips is not None:
+        if args.strips < 1:
+            raise SystemExit('--strips must be at least 1')
+        use_strips = True
+        strip_count = args.strips
+
+    if use_strips:
+        district = args.district
+        selected = build_strips(slug, strip_count, args.step)
+    else:
+        data, talukas = load_talukas(args.district)
+        district = data.get('district') or args.district
+        slug = district.strip().lower().replace(' ', '_')
+
+        if args.only:
+            wanted = {s.strip().lower() for s in args.only.split(',') if s.strip()}
+            selected = [t for t in talukas if t['slug'] in wanted]
+            missing = wanted - {t['slug'] for t in selected}
+            if missing:
+                raise SystemExit(f'unknown taluka slug(s): {", ".join(sorted(missing))}')
+        elif args.limit > 0:
+            selected = talukas[:args.limit]
+        else:
+            selected = talukas
+
+    if use_strips:
+        if args.only:
+            wanted = {s.strip().lower() for s in args.only.split(',') if s.strip()}
+            selected = [s for s in selected if s['slug'] in wanted]
+        if args.limit > 0:
+            selected = selected[:args.limit]
+        if not selected:
+            raise SystemExit('strip selection is empty')
+
+    kind = 'strips' if use_strips else 'talukas'
     S.out_dir = (args.out_dir or
-                 ROOT / f'{slug}_talukas_{datetime.now():%Y%m%d}').resolve()
+                 ROOT / f'{slug}_{kind}_{datetime.now():%Y%m%d}').resolve()
     S.log_dir = S.out_dir / '_logs'
-    S.profile_prefix = f'profile_{slug}_w'
+    if args.profile_prefix:
+        S.profile_prefix = args.profile_prefix
+    elif use_strips:
+        S.profile_prefix = f'profile_{slug}_strip_w'
+    else:
+        S.profile_prefix = f'profile_{slug}_w'
     S.step = args.step
     S.min_step = args.min_step
-    S.max_zoom = args.max_zoom
+    S.max_zoom = args.max_zoom or ('18' if use_strips else '15')
     S.zero_window = args.zero_yield_window
     S.zero_max = args.zero_yield_max
-
-    if args.only:
-        wanted = {s.strip().lower() for s in args.only.split(',') if s.strip()}
-        selected = [t for t in talukas if t['slug'] in wanted]
-        missing = wanted - {t['slug'] for t in selected}
-        if missing:
-            raise SystemExit(f'unknown taluka slug(s): {", ".join(sorted(missing))}')
-    elif args.limit > 0:
-        selected = talukas[:args.limit]
-    else:
-        selected = talukas
+    S.bounds_margin = (args.bounds_margin
+                       or ('0.005' if use_strips else ''))
+    S.cap_split_source = args.cap_split_source
 
     S.out_dir.mkdir(parents=True, exist_ok=True)
     S.log_dir.mkdir(parents=True, exist_ok=True)
 
     log('=' * 70)
-    log(f'RUN START district={district} workers={args.workers} '
-        f'talukas={len(selected)} queries={len(QUERIES)}')
+    log(f'RUN START district={district} method={kind} workers={args.workers} '
+        f'units={len(selected)} queries={len(QUERIES)}')
     log(f'polygon: {S.polygon}')
     log(f'out: {S.out_dir}')
     for t in selected:
-        log(f'  {t["name"]:16s} {t["bbox"]}')
+        suffix = (f' rows={t["rows"]} cells={t["cells"]}'
+                  if 'cells' in t else '')
+        log(f'  {t["name"]:16s} {t["bbox"]}{suffix}')
     log(f'queries: {" | ".join(QUERIES)}')
 
     if args.dry_run:
@@ -253,9 +426,14 @@ def main() -> int:
         log('DRY RUN - nothing launched')
         return 0
 
+    # Heaviest bands first: with more bands than workers this keeps every
+    # worker busy to the end instead of leaving one dense band as the tail.
+    run_order = (sorted(selected, key=lambda unit: unit.get('cells', 0),
+                        reverse=True)
+                 if use_strips else selected)
     with ThreadPoolExecutor(max_workers=max(1, args.workers),
                             initializer=init_worker) as pool:
-        futures = [pool.submit(run_taluka, t) for t in selected]
+        futures = [pool.submit(run_taluka, t) for t in run_order]
         for future in futures:
             future.result()
 
@@ -266,7 +444,7 @@ def main() -> int:
         state = 'OK' if out.exists() and out.stat().st_size > 5000 else 'MISSING'
         ok += state == 'OK'
         log(f'  {state:7s} {t["name"]}')
-    log(f'{ok}/{len(selected)} taluka workbooks written')
+    log(f'{ok}/{len(selected)} {kind[:-1]} workbooks written')
     return 0 if ok == len(selected) else 1
 
 
