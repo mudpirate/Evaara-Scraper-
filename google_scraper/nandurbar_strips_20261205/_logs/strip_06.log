@@ -1,0 +1,347 @@
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ GPS grid search                                                             │
+│ Area: custom bounding box                                                   │
+│ BBox: S 21.24390  W 73.57690  N 21.29304  E 74.77206                        │
+│ (5.5 km tall x 124.0 km wide)                                               │
+│ Cells: 1 x 24 = 14 of 24 (polygon-clipped, nandurbar.geojson) (step 0.05° ≈ │
+│ 5.6 km)                                                                     │
+│ Zoom: auto → 14z                                                            │
+│ Searches: 14 cells x 5 keywords = 70                                        │
+└─────────────────────────────────────────────────────────────────────────────┘
+Cells that hit Google's 120-result cap are split into 4 smaller cells 
+automatically (down to --min-step 0.00125° or --max-zoom 18, whichever comes 
+first).
+Zero-yield guard: stop refinement after 50 split cells with at most 1 new 
+shop(s). Base cells always finish.
+profile: C:\Users\nom\.cache\maps-scraper\profile_nandurbar_strip_w4
+→ cell phone store @ 21.2685,73.8508 z14
+✗ no results
+  cell 1: +0 new | total 0 | 13 queued
+→ cell phone store @ 21.2685,73.9006 z14
+  ↳ 52 result(s) outside the grid area skipped
+  ↳ 2 result(s) outside the district boundary skipped
+  no places inside the selected area
+  cell 2: +0 new | total 0 | 12 queued
+→ cell phone store @ 21.2685,73.9504 z14
+  ↳ 60 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 3: +0 new | total 0 | 11 queued
+→ cell phone store @ 21.2685,74.0002 z14
+  ↳ 80 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 4: +0 new | total 0 | 10 queued
+→ cell phone store @ 21.2685,74.0500 z14
+  ↳ 60 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 5: +0 new | total 0 | 9 queued
+→ cell phone store @ 21.2685,74.0998 z14
+✗ cell 6: Locator.evaluate: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator("div")
+    - locator resolved to visible <div role="feed" tabindex="-1" 
+aria-label="Results for cell phone store" class="m6QErb DxyBCb kA9KIf dS8AEf 
+XiKgde ecceSd">…</div>
+
+→ cell phone store @ 21.2685,74.1496 z14
+  ↳ 60 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 7: +0 new | total 0 | 7 queued
+→ cell phone store @ 21.2685,74.1994 z14
+  ↳ 59 result(s) outside the grid area skipped
+✓ 1 unique places (from 60 cards)
+  ROHAN MOBILE SHOP -------------------------------------- 100% 0:00:34 0:00:00
+  cell 8: +1 new | total 1 | 6 queued
+→ cell phone store @ 21.2685,74.2492 z14
+  ↳ 72 result(s) outside the grid area skipped
+✓ 2 unique places (from 74 cards) · 1 already collected
+  SEVA MOBILE ---------------------------------------- 100% 0:00:25 0:00:00
+  cell 9: +1 new | total 2 | 5 queued
+→ cell phone store @ 21.2685,74.2990 z14
+  ↳ 68 result(s) outside the grid area skipped
+✓ 4 unique places (from 74 cards) · 1 already collected
+! TimeoutError: Page.wait_for_selector: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator("h1.DUwDvf") to be visible
+    - locator resolved to visible <h1 class="DUwDvf lfPIob">…</h1>
+
+! TimeoutError: Page.wait_for_selector: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator("h1.DUwDvf") to be visible
+
+  Parth Mobile, Talwade Khurd Village -------------------- 100% 0:06:13 0:00:00
+  cell 10: +1 new | total 3 | 4 queued
+→ cell phone store @ 21.2685,74.3488 z14
+  ↳ 68 result(s) outside the grid area skipped
+✓ 5 unique places (from 74 cards) · 1 already collected
+! TimeoutError: Page.wait_for_selector: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator("h1.DUwDvf") to be visible
+
+  Savata Online service & Xerox Centre ------------------- 100% 0:07:58 0:00:00
+  cell 11: +3 new | total 6 | 3 queued
+→ cell phone store @ 21.2685,74.3986 z14
+  ↳ 58 result(s) outside the grid area skipped
+✓ 2 unique places (from 60 cards) · 2 already collected
+  no new places in this cell
+  cell 12: +0 new | total 6 | 2 queued
+→ cell phone store @ 21.2685,74.4484 z14
+  ↳ 20 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 13: +0 new | total 6 | 1 queued
+→ cell phone store @ 21.2685,74.4982 z14
+✗ no results
+  cell 14: +0 new | total 6 | 0 queued
+→ smartphone accessories @ 21.2685,73.8508 z14
+✗ no results
+  cell 1: +0 new | total 6 | 13 queued
+→ smartphone accessories @ 21.2685,73.9006 z14
+✗ no results
+  cell 2: +0 new | total 6 | 12 queued
+→ smartphone accessories @ 21.2685,73.9504 z14
+✗ no results
+  cell 3: +0 new | total 6 | 11 queued
+→ smartphone accessories @ 21.2685,74.0002 z14
+✗ no results
+  cell 4: +0 new | total 6 | 10 queued
+→ smartphone accessories @ 21.2685,74.0500 z14
+✗ no results
+  cell 5: +0 new | total 6 | 9 queued
+→ smartphone accessories @ 21.2685,74.0998 z14
+✗ no results
+  cell 6: +0 new | total 6 | 8 queued
+→ smartphone accessories @ 21.2685,74.1496 z14
+✗ no results
+  cell 7: +0 new | total 6 | 7 queued
+→ smartphone accessories @ 21.2685,74.1994 z14
+✗ no results
+  cell 8: +0 new | total 6 | 6 queued
+→ smartphone accessories @ 21.2685,74.2492 z14
+✗ no results
+  cell 9: +0 new | total 6 | 5 queued
+→ smartphone accessories @ 21.2685,74.2990 z14
+✗ no results
+  cell 10: +0 new | total 6 | 4 queued
+→ smartphone accessories @ 21.2685,74.3488 z14
+✗ no results
+  cell 11: +0 new | total 6 | 3 queued
+→ smartphone accessories @ 21.2685,74.3986 z14
+✗ no results
+  cell 12: +0 new | total 6 | 2 queued
+→ smartphone accessories @ 21.2685,74.4484 z14
+✗ no results
+  cell 13: +0 new | total 6 | 1 queued
+→ smartphone accessories @ 21.2685,74.4982 z14
+✗ no results
+  cell 14: +0 new | total 6 | 0 queued
+→ mobile phone repair shop @ 21.2685,73.8508 z14
+✗ no results
+  cell 1: +0 new | total 6 | 13 queued
+→ mobile phone repair shop @ 21.2685,73.9006 z14
+✗ no results
+  cell 2: +0 new | total 6 | 12 queued
+→ mobile phone repair shop @ 21.2685,73.9504 z14
+✗ no results
+  cell 3: +0 new | total 6 | 11 queued
+→ mobile phone repair shop @ 21.2685,74.0002 z14
+✗ no results
+  cell 4: +0 new | total 6 | 10 queued
+→ mobile phone repair shop @ 21.2685,74.0500 z14
+✗ no results
+  cell 5: +0 new | total 6 | 9 queued
+→ mobile phone repair shop @ 21.2685,74.0998 z14
+✗ no results
+  cell 6: +0 new | total 6 | 8 queued
+→ mobile phone repair shop @ 21.2685,74.1496 z14
+✗ no results
+  cell 7: +0 new | total 6 | 7 queued
+→ mobile phone repair shop @ 21.2685,74.1994 z14
+✗ no results
+  cell 8: +0 new | total 6 | 6 queued
+→ mobile phone repair shop @ 21.2685,74.2492 z14
+✗ no results
+  cell 9: +0 new | total 6 | 5 queued
+→ mobile phone repair shop @ 21.2685,74.2990 z14
+✗ no results
+  cell 10: +0 new | total 6 | 4 queued
+→ mobile phone repair shop @ 21.2685,74.3488 z14
+✗ no results
+  cell 11: +0 new | total 6 | 3 queued
+→ mobile phone repair shop @ 21.2685,74.3986 z14
+✗ no results
+  cell 12: +0 new | total 6 | 2 queued
+→ mobile phone repair shop @ 21.2685,74.4484 z14
+✗ no results
+  cell 13: +0 new | total 6 | 1 queued
+→ mobile phone repair shop @ 21.2685,74.4982 z14
+✗ no results
+  cell 14: +0 new | total 6 | 0 queued
+→ मोबाईल दुकान @ 21.2685,73.8508 z14
+✗ no results
+  cell 1: +0 new | total 6 | 13 queued
+→ मोबाईल दुकान @ 21.2685,73.9006 z14
+✗ no results
+  cell 2: +0 new | total 6 | 12 queued
+→ मोबाईल दुकान @ 21.2685,73.9504 z14
+✗ no results
+  cell 3: +0 new | total 6 | 11 queued
+→ मोबाईल दुकान @ 21.2685,74.0002 z14
+✗ no results
+  cell 4: +0 new | total 6 | 10 queued
+→ मोबाईल दुकान @ 21.2685,74.0500 z14
+✗ no results
+  cell 5: +0 new | total 6 | 9 queued
+→ मोबाईल दुकान @ 21.2685,74.0998 z14
+✗ no results
+  cell 6: +0 new | total 6 | 8 queued
+→ मोबाईल दुकान @ 21.2685,74.1496 z14
+✗ no results
+  cell 7: +0 new | total 6 | 7 queued
+→ मोबाईल दुकान @ 21.2685,74.1994 z14
+✗ no results
+  cell 8: +0 new | total 6 | 6 queued
+→ मोबाईल दुकान @ 21.2685,74.2492 z14
+✗ no results
+  cell 9: +0 new | total 6 | 5 queued
+→ मोबाईल दुकान @ 21.2685,74.2990 z14
+✗ no results
+  cell 10: +0 new | total 6 | 4 queued
+→ मोबाईल दुकान @ 21.2685,74.3488 z14
+✗ no results
+  cell 11: +0 new | total 6 | 3 queued
+→ मोबाईल दुकान @ 21.2685,74.3986 z14
+✗ no results
+  cell 12: +0 new | total 6 | 2 queued
+→ मोबाईल दुकान @ 21.2685,74.4484 z14
+✗ no results
+  cell 13: +0 new | total 6 | 1 queued
+→ मोबाईल दुकान @ 21.2685,74.4982 z14
+✗ no results
+  cell 14: +0 new | total 6 | 0 queued
+→ मोबाईल रिपेयरिंग @ 21.2685,73.8508 z14
+✗ no results
+  cell 1: +0 new | total 6 | 13 queued
+→ मोबाईल रिपेयरिंग @ 21.2685,73.9006 z14
+✗ no results
+  cell 2: +0 new | total 6 | 12 queued
+→ मोबाईल रिपेयरिंग @ 21.2685,73.9504 z14
+✗ no results
+  cell 3: +0 new | total 6 | 11 queued
+→ मोबाईल रिपेयरिंग @ 21.2685,74.0002 z14
+✗ no results
+  cell 4: +0 new | total 6 | 10 queued
+→ मोबाईल रिपेयरिंग @ 21.2685,74.0500 z14
+✗ no results
+  cell 5: +0 new | total 6 | 9 queued
+→ मोबाईल रिपेयरिंग @ 21.2685,74.0998 z14
+✗ no results
+  cell 6: +0 new | total 6 | 8 queued
+→ मोबाईल रिपेयरिंग @ 21.2685,74.1496 z14
+✗ no results
+  cell 7: +0 new | total 6 | 7 queued
+→ मोबाईल रिपेयरिंग @ 21.2685,74.1994 z14
+✗ no results
+  cell 8: +0 new | total 6 | 6 queued
+→ मोबाईल रिपेयरिंग @ 21.2685,74.2492 z14
+✗ no results
+  cell 9: +0 new | total 6 | 5 queued
+→ मोबाईल रिपेयरिंग @ 21.2685,74.2990 z14
+✗ no results
+  cell 10: +0 new | total 6 | 4 queued
+→ मोबाईल रिपेयरिंग @ 21.2685,74.3488 z14
+✗ no results
+  cell 11: +0 new | total 6 | 3 queued
+→ मोबाईल रिपेयरिंग @ 21.2685,74.3986 z14
+✗ no results
+  cell 12: +0 new | total 6 | 2 queued
+→ मोबाईल रिपेयरिंग @ 21.2685,74.4484 z14
+✗ no results
+  cell 13: +0 new | total 6 | 1 queued
+→ मोबाईल रिपेयरिंग @ 21.2685,74.4982 z14
+✗ no results
+  cell 14: +0 new | total 6 | 0 queued
+
+Total: 6 scraped → 6 unique (0 dupes removed)
+Grid: 14 initial cells, step 0.05°, 0 cap split(s)
+Filter: intent='mobile' → 3 kept, 3 filtered (category allowlist + junk 
+exclusion; KEEP_ALL=1 to disable)
+top filtered categories:
+  ✗ (none): 2
+  ✗ Overview: 1
+✓ saved 3 → 
+C:\Users\nom\Evaara-Scraper-\google_scraper\nandurbar_strips_20261205\strip_06_
+mobile_all.xlsx (shops + filtered_out)
+FILE_PATH: 
+C:\Users\nom\Evaara-Scraper-\google_scraper\nandurbar_strips_20261205\strip_06_
+mobile_all.xlsx
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ GPS grid search                                                             │
+│ Area: custom bounding box                                                   │
+│ BBox: S 21.24390  W 73.57690  N 21.29304  E 74.77206                        │
+│ (5.5 km tall x 124.0 km wide)                                               │
+│ Cells: 1 x 24 = 14 of 24 (polygon-clipped, nandurbar.geojson) (step 0.05° ≈ │
+│ 5.6 km)                                                                     │
+│ Zoom: auto → 14z                                                            │
+│ Searches: 14 cells x 5 keywords = 70                                        │
+└─────────────────────────────────────────────────────────────────────────────┘
+Cells that hit Google's 120-result cap are split into 4 smaller cells 
+automatically (down to --min-step 0.00125° or --max-zoom 18, whichever comes 
+first).
+Zero-yield guard: stop refinement after 50 split cells with at most 1 new 
+shop(s). Base cells always finish.
+Deep-split guard: at z17+, split only when at least 1 fresh in-band place(s) 
+are found.
+profile: C:\Users\nom\.cache\maps-scraper\profile_nandurbar_strip_w2
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ Browser network/DNS failure                                                 │
+│ Chromium could not resolve or reach Google Maps. This is not a              │
+│ keyword/filter issue.                                                       │
+│                                                                             │
+│ Try these on Windows:                                                       │
+│ 1. Open https://www.google.com/maps in Chrome/Edge.                         │
+│ 2. Run: ipconfig /flushdns                                                  │
+│ 3. Run: nslookup www.google.com                                             │
+│ 4. Disable VPN/proxy/firewall filtering temporarily, then retry.            │
+│ 5. Use Visible mode once to confirm the browser itself can load Google      │
+│ Maps.                                                                       │
+│                                                                             │
+│ Error: Page.goto: net::ERR_INTERNET_DISCONNECTED at https://www.google.com/ │
+│ Call log:                                                                   │
+│   - navigating to "https://www.google.com/", waiting until "commit"         │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ GPS grid search                                                             │
+│ Area: custom bounding box                                                   │
+│ BBox: S 21.24390  W 73.57690  N 21.29304  E 74.77206                        │
+│ (5.5 km tall x 124.0 km wide)                                               │
+│ Cells: 1 x 24 = 14 of 24 (polygon-clipped, nandurbar.geojson) (step 0.05° ≈ │
+│ 5.6 km)                                                                     │
+│ Zoom: auto → 14z                                                            │
+│ Searches: 14 cells x 5 keywords = 70                                        │
+└─────────────────────────────────────────────────────────────────────────────┘
+Cells that hit Google's 120-result cap are split into 4 smaller cells 
+automatically (down to --min-step 0.00125° or --max-zoom 18, whichever comes 
+first).
+Zero-yield guard: stop refinement after 50 split cells with at most 1 new 
+shop(s). Base cells always finish.
+Deep-split guard: at z17+, split only when at least 1 fresh in-band place(s) 
+are found.
+profile: C:\Users\nom\.cache\maps-scraper\profile_nandurbar_strip_w2
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ Browser network/DNS failure                                                 │
+│ Chromium could not resolve or reach Google Maps. This is not a              │
+│ keyword/filter issue.                                                       │
+│                                                                             │
+│ Try these on Windows:                                                       │
+│ 1. Open https://www.google.com/maps in Chrome/Edge.                         │
+│ 2. Run: ipconfig /flushdns                                                  │
+│ 3. Run: nslookup www.google.com                                             │
+│ 4. Disable VPN/proxy/firewall filtering temporarily, then retry.            │
+│ 5. Use Visible mode once to confirm the browser itself can load Google      │
+│ Maps.                                                                       │
+│                                                                             │
+│ Error: Page.goto: net::ERR_INTERNET_DISCONNECTED at https://www.google.com/ │
+│ Call log:                                                                   │
+│   - navigating to "https://www.google.com/", waiting until "commit"         │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘

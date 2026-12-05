@@ -160,6 +160,16 @@ def is_network_error(exc: Exception) -> bool:
     return any(hint in msg for hint in NETWORK_ERROR_HINTS)
 
 
+class ResultsFeedError(RuntimeError):
+    """Google Maps loaded the page but never rendered the result list.
+
+    A missing feed is not the same as "this area has no shops": Maps always
+    renders a feed (even when it pads the list with far-away places). A blank
+    page here means a slow load, a throttle or a soft block, and treating it
+    as zero results silently drops every shop in the cell.
+    """
+
+
 def print_browser_network_error(exc: Exception) -> None:
     console.print(Panel.fit(
         "[bold red]Browser network/DNS failure[/]\n"
@@ -577,9 +587,18 @@ def parse_address(full: str) -> dict:
 async def scroll_all(page: Page) -> int:
     feed = page.locator('div[role="feed"]')
     try:
-        await feed.wait_for(state="visible", timeout=10000)
-    except Exception:
-        return 0
+        await feed.wait_for(state="visible", timeout=30000)
+    except Exception as exc:
+        # Do not report zero results: that would mark the cell as done and
+        # permanently lose its shops on resume. Let the caller retry / fail.
+        title = ''
+        try:
+            title = await page.title()
+        except Exception:
+            pass
+        raise ResultsFeedError(
+            f"result list never appeared (page title: {title or 'unknown'})"
+        ) from exc
     end_marker = page.get_by_text("You've reached the end of the list")
     cards = page.locator('div[role="feed"] a.hfpxzc')
     prev, stale = 0, 0
@@ -734,16 +753,30 @@ async def scrape_query(page: Page, query: str, ctx=None,
     base = f"https://www.google.com/maps/search/{quote_plus(query)}"
     url = (f"{base}/@{center[0]:.6f},{center[1]:.6f},{zoom or 15}z"
            if center else base)
-    try:
-        await page.goto(url, wait_until="domcontentloaded", timeout=60000)
-    except Exception as exc:
-        if is_network_error(exc):
-            print_browser_network_error(exc)
-            raise SystemExit(1)
-        raise
-    await handle_captcha(page)
 
-    total = await scroll_all(page)
+    total = 0
+    for attempt in range(1, 3):
+        try:
+            await page.goto(url, wait_until="domcontentloaded", timeout=60000)
+        except Exception as exc:
+            if is_network_error(exc):
+                print_browser_network_error(exc)
+                raise SystemExit(1)
+            raise
+        await handle_captcha(page)
+        try:
+            total = await scroll_all(page)
+            break
+        except ResultsFeedError as exc:
+            console.print(
+                f"[yellow]![/] {exc} "
+                f"[dim](attempt {attempt}/2)[/]"
+            )
+            if attempt == 2:
+                raise
+            await page.wait_for_timeout(3000 + attempt * 2000)
+            await handle_captcha(page)
+
     if stats is not None:
         stats['cards'] = total
         stats['capped'] = total >= 120
@@ -1740,6 +1773,7 @@ async def main():
         _partial_out = out
         all_rows: list[dict] = []
         query_errors = 0
+        feed_failures = 0
         seen_ids: set[str] = set()
         splits = 0
         guard_hits = 0
@@ -1817,6 +1851,23 @@ async def main():
                         )
                     except SystemExit:
                         raise
+                    except ResultsFeedError as e:
+                        # Leave this cell unjournalled so a retry searches it
+                        # again instead of trusting a silently empty run.
+                        feed_failures += 1
+                        console.print(
+                            f"[red]✗[/] cell {cell_no}: {e} "
+                            "[yellow](not marked done)[/]"
+                        )
+                        if feed_failures >= 3:
+                            console.print(
+                                "[bold red]Three cells failed to render their "
+                                "result list; stopping this workbook so it can "
+                                "be retried later instead of saving mostly "
+                                "empty data.[/]"
+                            )
+                            raise SystemExit(4)
+                        continue
                     except Exception as e:
                         query_errors += 1
                         console.print(f"[red]✗[/] cell {cell_no}: {e}")
@@ -1868,6 +1919,14 @@ async def main():
                     console.print(f"[red]✗[/] {q}: {e}")
 
         await ctx.close()
+
+    if grid and feed_failures:
+        console.print(
+            f"[bold red]{feed_failures} cell(s) never loaded a result list.[/] "
+            "Saving the checkpoint only; the strip runner will retry this "
+            "workbook instead of keeping an incomplete one."
+        )
+        raise SystemExit(4)
 
     if query_errors and not all_rows:
         console.print("[bold red]All queries failed before any rows were scraped; not writing an empty workbook.[/]")

@@ -59,6 +59,9 @@ import os
 import subprocess
 import sys
 import threading
+import time
+import urllib.error
+import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from pathlib import Path
@@ -106,6 +109,7 @@ class Settings:
     cap_split_source: str
     deep_split_zoom: str
     deep_split_min_fresh: str
+    force: bool = False
 
 
 S = Settings()
@@ -121,6 +125,26 @@ def log(message: str) -> None:
 
 def init_worker() -> None:
     _local.id = next(_worker_ids)
+
+
+def workbook_rows(path: Path) -> int:
+    """Data rows in a workbook's shops sheet, ignoring the header.
+
+    File size is useless as a completeness test: an empty scrape.py output
+    (header only, zero shops) is already ~5 KB, which used to look "done".
+    """
+    if not path.exists():
+        return 0
+    try:
+        import openpyxl
+        wb = openpyxl.load_workbook(path, read_only=True, data_only=True)
+        try:
+            ws = wb['shops'] if 'shops' in wb.sheetnames else wb.worksheets[0]
+            return max(0, (ws.max_row or 1) - 1)
+        finally:
+            wb.close()
+    except Exception:
+        return 0
 
 
 def command_for(taluka: dict, out: Path, seed: Path | None) -> list[str]:
@@ -147,6 +171,43 @@ def command_for(taluka: dict, out: Path, seed: Path | None) -> list[str]:
     return cmd
 
 
+_MAX_ATTEMPTS = 4
+_NET_PROBE = 'https://www.google.com/generate_204'
+
+
+def network_ready(timeout: float = 10.0) -> bool:
+    """True when this machine can actually reach Google right now."""
+    req = urllib.request.Request(_NET_PROBE, method='HEAD',
+                                 headers={'User-Agent': 'Mozilla/5.0'})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            return 200 <= resp.status < 400
+    except Exception:
+        return False
+
+
+def wait_for_network(max_wait: float = 900.0) -> bool:
+    """Block until Google is reachable again (e.g. after a Wi-Fi drop).
+
+    A dropped connection used to burn both attempts in a couple of seconds
+    and mark the strip GIVE UP, even though the machine was back online soon
+    after. Waiting here lets a transient outage cost one retry, not a strip.
+    """
+    if network_ready():
+        return True
+    log(f'NET   offline - waiting up to {int(max_wait)}s for connectivity')
+    deadline = time.time() + max_wait
+    delay = 5.0
+    while time.time() < deadline:
+        time.sleep(delay)
+        if network_ready():
+            log('NET   back online - retrying')
+            return True
+        delay = min(delay * 1.5, 60.0)
+    log('NET   still offline after wait')
+    return False
+
+
 def run_taluka(taluka: dict) -> None:
     name = taluka['name']
     slug = taluka['slug']
@@ -158,9 +219,18 @@ def run_taluka(taluka: dict) -> None:
     partial = S.out_dir / f'{slug}_mobile_all_partial.xlsx'
     log_path = S.log_dir / f'{slug}.log'
 
-    if out.exists() and out.stat().st_size > 5000:
+    if not S.force and workbook_rows(out) > 0:
         log(f'SKIP {name} (final exists)')
         return
+    if S.force and out.exists():
+        # Keep the old workbook next to the new one: a failed forced re-run
+        # must not destroy the only copy of the previous (possibly good) data.
+        keep = out.with_name(out.stem + '.prev.xlsx')
+        try:
+            out.replace(keep)
+            log(f'RESET {name} (old workbook kept as {keep.name})')
+        except OSError as exc:
+            log(f'RESET {name} failed: {exc}')
 
     worker = _local.id
     profile = Path.home() / '.cache' / 'maps-scraper' / f'{S.profile_prefix}{worker}'
@@ -174,13 +244,13 @@ def run_taluka(taluka: dict) -> None:
         'PYTHONUNBUFFERED': '1',
     })
 
-    for attempt in (1, 2):
+    for attempt in range(1, _MAX_ATTEMPTS + 1):
         if _stop.is_set():
             log(f'STOP {name} before attempt {attempt}')
             return
-        seed = partial if partial.exists() and partial.stat().st_size > 5000 else None
+        seed = partial if workbook_rows(partial) > 0 else None
         cmd = command_for(taluka, out, seed)
-        log(f'START {name} attempt {attempt} worker {worker} '
+        log(f'START {name} attempt {attempt}/{_MAX_ATTEMPTS} worker {worker} '
             f'seed={"partial" if seed else "none"} -> {out.name}')
         with open(log_path, 'a', encoding='utf-8') as fh:
             code = subprocess.call(cmd, env=env, stdout=fh, stderr=subprocess.STDOUT)
@@ -195,9 +265,16 @@ def run_taluka(taluka: dict) -> None:
             _stop.set()
             log(f'CAPTCHA {name} code=2 - stopping queue')
             return
-        log(f'FAIL  {name} code={code} attempt {attempt}')
-        if attempt == 2:
-            log(f'GIVE UP {name} after 2 attempts')
+        log(f'FAIL  {name} code={code} attempt {attempt}/{_MAX_ATTEMPTS}')
+        if attempt == _MAX_ATTEMPTS:
+            log(f'GIVE UP {name} after {_MAX_ATTEMPTS} attempts')
+            return
+        # Codes 1 (browser/network) and 4 (feed never rendered) are transient:
+        # wait for connectivity and back off before spending another attempt.
+        if not wait_for_network():
+            log(f'GIVE UP {name} (no network)')
+            return
+        time.sleep(min(30 * attempt, 120))
 
 
 def load_talukas(district: str) -> tuple[dict, list[dict]]:
@@ -348,6 +425,9 @@ def main() -> int:
     ap.add_argument('--deep-split-min-fresh', default='',
                     help='minimum fresh in-band places needed to split at '
                          '--deep-split-zoom+ (scrape.py default 1)')
+    ap.add_argument('--force', action='store_true',
+                    help='re-run selected strips even if a workbook already '
+                         'exists (use after fixing a partial/bad run)')
     ap.add_argument('--dry-run', action='store_true')
     args = ap.parse_args()
 
@@ -416,6 +496,7 @@ def main() -> int:
     S.cap_split_source = args.cap_split_source
     S.deep_split_zoom = args.deep_split_zoom
     S.deep_split_min_fresh = args.deep_split_min_fresh
+    S.force = args.force
 
     S.out_dir.mkdir(parents=True, exist_ok=True)
     S.log_dir.mkdir(parents=True, exist_ok=True)
@@ -435,7 +516,7 @@ def main() -> int:
         for t in selected:
             out = S.out_dir / f'{t["slug"]}_mobile_all.xlsx'
             partial = S.out_dir / f'{t["slug"]}_mobile_all_partial.xlsx'
-            seed = partial if partial.exists() and partial.stat().st_size > 5000 else None
+            seed = partial if workbook_rows(partial) > 0 else None
             log('CMD ' + subprocess.list2cmdline(command_for(t, out, seed)))
         log('DRY RUN - nothing launched')
         return 0
@@ -455,10 +536,11 @@ def main() -> int:
     ok = 0
     for t in selected:
         out = S.out_dir / f'{t["slug"]}_mobile_all.xlsx'
-        state = 'OK' if out.exists() and out.stat().st_size > 5000 else 'MISSING'
-        ok += state == 'OK'
-        log(f'  {state:7s} {t["name"]}')
-    log(f'{ok}/{len(selected)} {kind[:-1]} workbooks written')
+        rows = workbook_rows(out)
+        state = 'OK' if rows > 0 else ('EMPTY' if out.exists() else 'MISSING')
+        ok += rows > 0
+        log(f'  {state:7s} {t["name"]:16s} rows={rows}')
+    log(f'{ok}/{len(selected)} {kind[:-1]} workbooks written with shops')
     return 0 if ok == len(selected) else 1
 
 
