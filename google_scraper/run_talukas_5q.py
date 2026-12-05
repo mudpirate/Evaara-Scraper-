@@ -104,6 +104,8 @@ class Settings:
     zero_max: str
     bounds_margin: str
     cap_split_source: str
+    deep_split_zoom: str
+    deep_split_min_fresh: str
 
 
 S = Settings()
@@ -136,6 +138,10 @@ def command_for(taluka: dict, out: Path, seed: Path | None) -> list[str]:
         cmd += ['--bounds-margin', S.bounds_margin]
     if S.cap_split_source:
         cmd += ['--cap-split-source', S.cap_split_source]
+    if S.deep_split_zoom:
+        cmd += ['--deep-split-zoom', S.deep_split_zoom]
+    if S.deep_split_min_fresh:
+        cmd += ['--deep-split-min-fresh', S.deep_split_min_fresh]
     if seed is not None:
         cmd += ['--seed', str(seed)]
     return cmd
@@ -336,6 +342,12 @@ def main() -> int:
                     help='decide 120-cap splits by in-bbox or in-polygon results '
                          '(default bounds); district splits thin bands too '
                          'aggressively, so it is for diagnosis only')
+    ap.add_argument('--deep-split-zoom', default='',
+                    help='require fresh results before splitting cells at or '
+                         'above this zoom (scrape.py default 17; 0 disables)')
+    ap.add_argument('--deep-split-min-fresh', default='',
+                    help='minimum fresh in-band places needed to split at '
+                         '--deep-split-zoom+ (scrape.py default 1)')
     ap.add_argument('--dry-run', action='store_true')
     args = ap.parse_args()
 
@@ -402,6 +414,8 @@ def main() -> int:
     S.bounds_margin = (args.bounds_margin
                        or ('0.005' if use_strips else ''))
     S.cap_split_source = args.cap_split_source
+    S.deep_split_zoom = args.deep_split_zoom
+    S.deep_split_min_fresh = args.deep_split_min_fresh
 
     S.out_dir.mkdir(parents=True, exist_ok=True)
     S.log_dir.mkdir(parents=True, exist_ok=True)

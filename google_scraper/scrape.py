@@ -1306,6 +1306,8 @@ class GridPlan:
     bounds_margin: float | None = None
     cap_split_min: int = CAP_SPLIT_MIN
     cap_split_source: str = 'bounds'
+    deep_split_zoom: int = 17
+    deep_split_min_fresh: int = 1
 
     def keep_cell(self, cell: GridCell) -> bool:
         """Polygon clipping for the initial grid and every cap split."""
@@ -1388,6 +1390,8 @@ def parse_grid_args(args: list[str]) -> tuple[str, Path, GridPlan]:
     bounds_margin = None
     cap_split_min = CAP_SPLIT_MIN
     cap_split_source = 'bounds'
+    deep_split_zoom = 17
+    deep_split_min_fresh = 1
     yes = dry_run = False
 
     def take_value(i: int, name: str) -> tuple[str, int]:
@@ -1442,6 +1446,12 @@ def parse_grid_args(args: list[str]) -> tuple[str, Path, GridPlan]:
             elif name == '--cap-split-source':
                 value, i = take_value(i, '--cap-split-source')
                 cap_split_source = value.strip().lower()
+            elif name == '--deep-split-zoom':
+                value, i = take_value(i, '--deep-split-zoom')
+                deep_split_zoom = int(value)
+            elif name == '--deep-split-min-fresh':
+                value, i = take_value(i, '--deep-split-min-fresh')
+                deep_split_min_fresh = int(value)
             elif name == '--out':
                 value, i = take_value(i, '--out')
                 out = Path(value)
@@ -1491,6 +1501,10 @@ def parse_grid_args(args: list[str]) -> tuple[str, Path, GridPlan]:
         fail('--cap-split-min cannot be negative.')
     if cap_split_source not in ('bounds', 'district'):
         fail('--cap-split-source must be "bounds" or "district".')
+    if deep_split_zoom != 0 and not (3 <= deep_split_zoom <= 20):
+        fail('--deep-split-zoom must be 0 (disabled) or between 3 and 20.')
+    if deep_split_min_fresh < 0:
+        fail('--deep-split-min-fresh cannot be negative.')
 
     area_name = None
     if area:
@@ -1542,6 +1556,8 @@ def parse_grid_args(args: list[str]) -> tuple[str, Path, GridPlan]:
         bounds_margin=bounds_margin,
         cap_split_min=cap_split_min,
         cap_split_source=cap_split_source,
+        deep_split_zoom=deep_split_zoom,
+        deep_split_min_fresh=deep_split_min_fresh,
     )
 
     lat_min, lon_min, lat_max, lon_max = bbox
@@ -1587,6 +1603,11 @@ def parse_grid_args(args: list[str]) -> tuple[str, Path, GridPlan]:
         )
     else:
         console.print("[dim]Zero-yield guard disabled.[/]")
+    if deep_split_zoom and deep_split_min_fresh > 0:
+        console.print(
+            f"[dim]Deep-split guard: at z{deep_split_zoom}+, split only when "
+            f"at least {deep_split_min_fresh} fresh in-band place(s) are found.[/]"
+        )
 
     if out is None:
         if area_name:
@@ -1596,6 +1617,59 @@ def parse_grid_args(args: list[str]) -> tuple[str, Path, GridPlan]:
         out = Path(f"{slugify(terms[0])}_{slugify(label)}_grid.xlsx")
 
     return keyword, out, plans
+
+
+def _plan_cap_split(cell: GridCell, stats: dict,
+                    grid: GridPlan) -> tuple[list[GridCell], str]:
+    """Decide whether a capped cell should split into child cells.
+
+    Returns (children, message). Non-empty children means proceed with the split;
+    otherwise `message` explains why the split was skipped (empty if not capped).
+    """
+    if not stats.get('capped'):
+        return [], ''
+
+    in_area = stats.get('unique', 0)
+    in_district = stats.get('district_unique', in_area)
+    split_basis = (in_district
+                   if grid.cap_split_source == 'district'
+                   else in_area)
+    if split_basis < grid.cap_split_min:
+        return [], (
+            f"[dim]  ↳ cap had only {in_area} in-band "
+            f"({in_district} in-district) result(s); "
+            "not splitting this cell[/]"
+        )
+
+    if (grid.deep_split_zoom and grid.deep_split_min_fresh > 0
+            and cell.zoom >= grid.deep_split_zoom):
+        fresh = stats.get('fresh', in_area)
+        if fresh < grid.deep_split_min_fresh:
+            return [], (
+                f"[dim]  ↳ cap at z{cell.zoom} had {fresh} fresh result(s) "
+                f"(< {grid.deep_split_min_fresh}); not splitting this cell[/]"
+            )
+
+    if not cell.can_split(grid.min_step, grid.max_zoom):
+        return [], (
+            "[red]  ↳ 120-result cap at split limit "
+            "(min step or max zoom): some places in this "
+            "cell may be missing.[/]"
+        )
+
+    children = [c for c in cell.split() if grid.keep_cell(c)]
+    if not children:
+        return [], (
+            "[dim]  ↳ cap split children fall outside "
+            "the polygon; not splitting this cell[/]"
+        )
+    return children, (
+        f"[yellow]  ↳ 120-result cap "
+        f"({in_area} in-band, {in_district} "
+        f"in-district): splitting into "
+        f"{len(children)} sub-cells at zoom "
+        f"{children[0].zoom}[/]"
+    )
 
 
 async def main():
@@ -1755,45 +1829,13 @@ async def main():
                         f"[dim]  cell {cell_no}: +{stats.get('extracted', 0)} "
                         f"new | total {len(all_rows)} | {len(queue)} queued[/]"
                     )
-                    split_cell = False
-                    in_area = stats.get('unique', 0)
-                    in_district = stats.get('district_unique', in_area)
-                    split_basis = (in_district
-                                   if grid.cap_split_source == 'district'
-                                   else in_area)
-                    if (stats.get('capped')
-                            and split_basis >= grid.cap_split_min):
-                        if cell.can_split(grid.min_step, grid.max_zoom):
-                            children = [c for c in cell.split()
-                                        if grid.keep_cell(c)]
-                            if not children:
-                                console.print(
-                                    "[dim]  ↳ cap split children fall outside "
-                                    "the polygon; not splitting this cell[/]"
-                                )
-                            else:
-                                split_cell = True
-                                splits += 1
-                                console.print(
-                                    f"[yellow]  ↳ 120-result cap "
-                                    f"({in_area} in-band, {in_district} "
-                                    f"in-district): splitting into "
-                                    f"{len(children)} sub-cells at zoom "
-                                    f"{children[0].zoom}[/]"
-                                )
-                                queue.extend(children)
-                        else:
-                            console.print(
-                                "[red]  ↳ 120-result cap at split limit "
-                                "(min step or max zoom): some places in this "
-                                "cell may be missing.[/]"
-                            )
-                    elif stats.get('capped'):
-                        console.print(
-                            f"[dim]  ↳ cap had only {in_area} in-band "
-                            f"({in_district} in-district) result(s); "
-                            "not splitting this cell[/]"
-                        )
+                    children, split_msg = _plan_cap_split(cell, stats, grid)
+                    split_cell = bool(children)
+                    if split_msg:
+                        console.print(split_msg)
+                    if children:
+                        splits += 1
+                        queue.extend(children)
                     done_cells[cell_key] = split_cell
                     _record_cell(progress_path, term, cell_key, split_cell)
 
