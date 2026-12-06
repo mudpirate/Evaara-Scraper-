@@ -1,0 +1,58 @@
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ GPS grid search                                                             │
+│ Area: custom bounding box                                                   │
+│ BBox: S 19.60318  W 73.61500  N 19.65215  E 75.58340                        │
+│ (5.5 km tall x 206.4 km wide)                                               │
+│ Cells: 1 x 40 = 30 of 40 (polygon-clipped, ahilyanagar.geojson) (step 0.05° │
+│ ≈ 5.6 km)                                                                   │
+│ Zoom: auto → 14z                                                            │
+│ Searches: 30 cells x 5 keywords = 150                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+Cells that hit Google's 120-result cap are split into 4 smaller cells 
+automatically (down to --min-step 0.00125° or --max-zoom 18, whichever comes 
+first).
+Zero-yield guard: stop refinement after 50 split cells with at most 1 new 
+shop(s). Base cells always finish.
+Deep-split guard: at z17+, split only when at least 1 fresh in-band place(s) 
+are found.
+profile: C:\Users\Nom\.cache\maps-scraper\profile_ahilyanagar_strip_w0
+Traceback (most recent call last):
+  File "C:\Users\Nom\Evaara-Scraper-\google_scraper\scrape.py", line 2363, in <module>
+    asyncio.run(main())
+    ~~~~~~~~~~~^^^^^^^^
+  File "C:\Users\Nom\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 196, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "C:\Users\Nom\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 119, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\Nom\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 726, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "C:\Users\Nom\Evaara-Scraper-\google_scraper\scrape.py", line 1926, in main
+    await check_browser_network(page)
+  File "C:\Users\Nom\Evaara-Scraper-\google_scraper\scrape.py", line 214, in check_browser_network
+    await page.goto("https://www.google.com/", wait_until="commit", timeout=30000)
+  File "C:\Users\Nom\AppData\Local\Programs\Python\Python313\Lib\site-packages\patchright\async_api\_generated.py", line 18022, in goto
+    await self._impl_obj.goto(
+    ...<4 lines>...
+    )
+  File "C:\Users\Nom\AppData\Local\Programs\Python\Python313\Lib\site-packages\patchright\_impl\_page.py", line 543, in goto
+    return await self._main_frame.goto(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Nom\AppData\Local\Programs\Python\Python313\Lib\site-packages\patchright\_impl\_frame.py", line 138, in goto
+    await self._channel.send(
+        "goto", self._navigation_timeout, locals_to_params(locals())
+    )
+  File "C:\Users\Nom\AppData\Local\Programs\Python\Python313\Lib\site-packages\patchright\_impl\_connection.py", line 61, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\Nom\AppData\Local\Programs\Python\Python313\Lib\site-packages\patchright\_impl\_connection.py", line 568, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+patchright._impl._errors.TimeoutError: Page.goto: Timeout 30000ms exceeded.
+Call log:
+  - navigating to "https://www.google.com/", waiting until "commit"
+

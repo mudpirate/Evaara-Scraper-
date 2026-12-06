@@ -1,0 +1,561 @@
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ GPS grid search                                                             │
+│ Area: custom bounding box                                                   │
+│ BBox: S 19.55421  W 73.61500  N 19.60318  E 75.58340                        │
+│ (5.5 km tall x 206.5 km wide)                                               │
+│ Cells: 1 x 40 = 33 of 40 (polygon-clipped, ahilyanagar.geojson) (step 0.05° │
+│ ≈ 5.6 km)                                                                   │
+│ Zoom: auto → 14z                                                            │
+│ Searches: 33 cells x 5 keywords = 165                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+Cells that hit Google's 120-result cap are split into 4 smaller cells 
+automatically (down to --min-step 0.00125° or --max-zoom 18, whichever comes 
+first).
+Zero-yield guard: stop refinement after 50 split cells with at most 1 new 
+shop(s). Base cells always finish.
+Deep-split guard: at z17+, split only when at least 1 fresh in-band place(s) 
+are found.
+profile: C:\Users\Nom\.cache\maps-scraper\profile_ahilyanagar_strip_w0
+→ cell phone store @ 19.5787,73.6396 z14
+  ↳ 87 result(s) outside the grid area skipped
+✓ 3 unique places (from 90 cards)
+  Corner Mobile Shopee (Branch no :2) -------------------- 100% 0:00:07 0:00:00
+  cell 1: +3 new | total 3 | 32 queued
+→ cell phone store @ 19.5787,73.6888 z14
+  ↳ 66 result(s) outside the grid area skipped
+✓ 3 unique places (from 69 cards) · 1 already collected
+  S S Mobile Shopee -------------------------------------- 100% 0:00:05 0:00:00
+  cell 2: +2 new | total 5 | 31 queued
+→ cell phone store @ 19.5787,73.7380 z14
+  ↳ 122 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 6 unique places (from 129 cards) · 5 already collected
+  Shreepad Mobile Shopee, Sangamner ---------------------- 100% 0:00:04 0:00:00
+  cell 3: +1 new | total 6 | 30 queued
+  ↳ cap had only 6 in-band (18 in-district) result(s); not splitting this cell
+→ cell phone store @ 19.5787,73.7872 z14
+  ↳ 106 result(s) outside the grid area skipped
+✓ 4 unique places (from 110 cards) · 4 already collected
+  no new places in this cell
+  cell 4: +0 new | total 6 | 29 queued
+→ cell phone store @ 19.5787,73.8364 z14
+  ↳ 85 result(s) outside the grid area skipped
+✓ 4 unique places (from 89 cards) · 3 already collected
+  Reliance Digital --------------------------------------- 100% 0:00:02 0:00:00
+  cell 5: +1 new | total 7 | 28 queued
+→ cell phone store @ 19.5787,73.8857 z14
+  ↳ 106 result(s) outside the grid area skipped
+✓ 2 unique places (from 109 cards) · 2 already collected
+  no new places in this cell
+  cell 6: +0 new | total 7 | 27 queued
+→ cell phone store @ 19.5787,73.9349 z14
+  ↳ 19 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 7: +0 new | total 7 | 26 queued
+→ cell phone store @ 19.5787,73.9841 z14
+  ↳ 19 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 8: +0 new | total 7 | 25 queued
+→ cell phone store @ 19.5787,74.0333 z14
+  ↳ 19 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 9: +0 new | total 7 | 24 queued
+→ cell phone store @ 19.5787,74.0825 z14
+  ↳ 18 result(s) outside the grid area skipped
+✓ 1 unique places (from 19 cards) · 1 already collected
+  no new places in this cell
+  cell 10: +0 new | total 7 | 23 queued
+→ cell phone store @ 19.5787,74.1317 z14
+  ↳ 73 result(s) outside the grid area skipped
+✓ 36 unique places (from 110 cards) · 5 already collected
+  UNIQUE MOBILE GALLERY ---------------------------------- 100% 0:00:37 0:00:00
+  cell 11: +31 new | total 38 | 22 queued
+→ cell phone store @ 19.5787,74.1809 z14
+✓ 19 unique places (from 19 cards) · 14 already collected
+  Shaneshwar Mobile Shopee ------------------------------- 100% 0:00:07 0:00:00
+  cell 12: +5 new | total 43 | 21 queued
+→ cell phone store @ 19.5787,74.2301 z14
+✓ 19 unique places (from 19 cards) · 19 already collected
+  no new places in this cell
+  cell 13: +0 new | total 43 | 20 queued
+→ cell phone store @ 19.5787,74.2793 z14
+  ↳ 7 result(s) outside the grid area skipped
+✓ 12 unique places (from 19 cards) · 9 already collected
+  Ansh Bakers And Cake ----------------------------------- 100% 0:00:03 0:00:00
+  cell 14: +3 new | total 46 | 19 queued
+→ cell phone store @ 19.5787,74.3285 z14
+  ↳ 68 result(s) outside the grid area skipped
+✓ 3 unique places (from 71 cards) · 2 already collected
+  SS Mobile Loni ---------------------------------------- 100% 0:00:03 0:00:00
+  cell 15: +1 new | total 47 | 18 queued
+→ cell phone store @ 19.5787,74.3778 z14
+  ↳ 103 result(s) outside the grid area skipped
+✓ 10 unique places (from 113 cards) · 2 already collected
+  Kubera mobile care ------------------------------------- 100% 0:00:10 0:00:00
+  cell 16: +8 new | total 55 | 17 queued
+→ cell phone store @ 19.5787,74.4270 z14
+  ↳ 3 result(s) outside the grid area skipped
+✓ 15 unique places (from 18 cards) · 9 already collected
+  Avjinath Mobile Shoppi --------------------------------- 100% 0:00:12 0:00:00
+  cell 17: +6 new | total 61 | 16 queued
+→ cell phone store @ 19.5787,74.4762 z14
+✓ 18 unique places (from 18 cards) · 13 already collected
+  Mobile City ---------------------------------------- 100% 0:00:06 0:00:00
+  cell 18: +5 new | total 66 | 15 queued
+→ cell phone store @ 19.5787,74.5254 z14
+  ↳ 71 result(s) outside the grid area skipped
+✓ 21 unique places (from 92 cards) · 19 already collected
+  Shriram Mobile Gallary --------------------------------- 100% 0:00:03 0:00:00
+  cell 19: +2 new | total 68 | 14 queued
+→ cell phone store @ 19.5787,74.5746 z14
+  ↳ 115 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 10 unique places (from 125 cards) · 6 already collected
+  S.S Mobile Belapur ------------------------------------- 100% 0:00:06 0:00:00
+  cell 20: +4 new | total 72 | 13 queued
+  ↳ cap had only 10 in-band (41 in-district) result(s); not splitting this cell
+→ cell phone store @ 19.5787,74.6238 z14
+  ↳ 16 result(s) outside the grid area skipped
+✓ 3 unique places (from 19 cards) · 1 already collected
+  Edake Shoe Palace -------------------------------------- 100% 0:00:05 0:00:00
+  cell 21: +2 new | total 74 | 12 queued
+→ cell phone store @ 19.5787,74.6730 z14
+  ↳ 15 result(s) outside the grid area skipped
+✓ 4 unique places (from 19 cards) · 3 already collected
+  Sai Mobile Shopee -------------------------------------- 100% 0:00:03 0:00:00
+  cell 22: +1 new | total 75 | 11 queued
+→ cell phone store @ 19.5787,74.7222 z14
+  ↳ 83 result(s) outside the grid area skipped
+✓ 6 unique places (from 89 cards) · 2 already collected
+  Gajanan Communication matapur -------------------------- 100% 0:00:06 0:00:00
+  cell 23: +4 new | total 79 | 10 queued
+→ cell phone store @ 19.5787,74.7714 z14
+  ↳ 86 result(s) outside the grid area skipped
+✓ 5 unique places (from 91 cards) · 4 already collected
+  PS mobile and watch ------------------------------------ 100% 0:00:03 0:00:00
+  cell 24: +1 new | total 80 | 9 queued
+→ cell phone store @ 19.5787,74.8206 z14
+  ↳ 104 result(s) outside the grid area skipped
+✓ 5 unique places (from 109 cards) · 4 already collected
+  sase mobile shop and traders --------------------------- 100% 0:00:02 0:00:00
+  cell 25: +1 new | total 81 | 8 queued
+→ cell phone store @ 19.5787,74.8699 z14
+  ↳ 78 result(s) outside the grid area skipped
+✓ 14 unique places (from 92 cards) · 4 already collected
+  Mohiniraj Enterprises ---------------------------------- 100% 0:00:15 0:00:00
+  cell 26: +10 new | total 91 | 7 queued
+→ cell phone store @ 19.5787,74.9191 z14
+  ↳ 92 result(s) outside the grid area skipped
+✓ 16 unique places (from 108 cards) · 9 already collected
+  Trimurti Mobile Shoppy --------------------------------- 100% 0:00:10 0:00:00
+  cell 27: +7 new | total 98 | 6 queued
+→ cell phone store @ 19.5787,74.9683 z14
+  ↳ 8 result(s) outside the grid area skipped
+✓ 11 unique places (from 19 cards) · 10 already collected
+  My business ---------------------------------------- 100% 0:00:02 0:00:00
+  cell 28: +1 new | total 99 | 5 queued
+→ cell phone store @ 19.5787,75.0175 z14
+  ↳ 15 result(s) outside the grid area skipped
+✓ 4 unique places (from 19 cards) · 4 already collected
+  no new places in this cell
+  cell 29: +0 new | total 99 | 4 queued
+→ cell phone store @ 19.5787,75.0667 z14
+  ↳ 83 result(s) outside the grid area skipped
+✓ 6 unique places (from 89 cards) · 3 already collected
+  Laxmi Mobile Shopee ------------------------------------ 100% 0:00:04 0:00:00
+  cell 30: +3 new | total 102 | 3 queued
+→ cell phone store @ 19.5787,75.1159 z14
+  ↳ 96 result(s) outside the grid area skipped
+✓ 8 unique places (from 106 cards) · 5 already collected
+  Shri Mahalaxmi Mobile Shopee --------------------------- 100% 0:00:04 0:00:00
+  cell 31: +3 new | total 105 | 2 queued
+→ cell phone store @ 19.5787,75.1651 z14
+  ↳ 71 result(s) outside the grid area skipped
+✓ 5 unique places (from 76 cards) · 5 already collected
+  no new places in this cell
+  cell 32: +0 new | total 105 | 1 queued
+→ cell phone store @ 19.5787,75.2143 z14
+  ↳ 85 result(s) outside the grid area skipped
+  ↳ 1 result(s) outside the district boundary skipped
+✓ 4 unique places (from 90 cards) · 4 already collected
+  no new places in this cell
+  cell 33: +0 new | total 105 | 0 queued
+→ smartphone accessories @ 19.5787,73.6396 z14
+  ↳ 118 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 2 unique places (from 120 cards) · 1 already collected
+  MAYUR MOBAIL & ACCESSORIES ----------------------------- 100% 0:00:03 0:00:00
+  cell 1: +1 new | total 106 | 32 queued
+  ↳ cap had only 2 in-band (5 in-district) result(s); not splitting this cell
+→ smartphone accessories @ 19.5787,73.6888 z14
+  ↳ 98 result(s) outside the grid area skipped
+✓ 2 unique places (from 100 cards) · 2 already collected
+  no new places in this cell
+  cell 2: +0 new | total 106 | 31 queued
+→ smartphone accessories @ 19.5787,73.7380 z14
+  ↳ 98 result(s) outside the grid area skipped
+✓ 2 unique places (from 100 cards) · 2 already collected
+  no new places in this cell
+  cell 3: +0 new | total 106 | 30 queued
+→ smartphone accessories @ 19.5787,73.7872 z14
+  ↳ 117 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 3 unique places (from 120 cards) · 3 already collected
+  no new places in this cell
+  cell 4: +0 new | total 106 | 29 queued
+  ↳ cap had only 3 in-band (8 in-district) result(s); not splitting this cell
+→ smartphone accessories @ 19.5787,73.8364 z14
+  ↳ 115 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 5 unique places (from 120 cards) · 4 already collected
+  PRASHANT MOBILE SHOPEE --------------------------------- 100% 0:00:02 0:00:00
+  cell 5: +1 new | total 107 | 28 queued
+  ↳ cap had only 5 in-band (14 in-district) result(s); not splitting this cell
+→ smartphone accessories @ 19.5787,73.8857 z14
+  ↳ 118 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 2 unique places (from 120 cards) · 2 already collected
+  no new places in this cell
+  cell 6: +0 new | total 107 | 27 queued
+  ↳ cap had only 2 in-band (10 in-district) result(s); not splitting this cell
+→ smartphone accessories @ 19.5787,73.9349 z14
+  ↳ 112 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 8 unique places (from 120 cards) · 6 already collected
+  Manish Mobile Shopee ----------------------------------- 100% 0:00:04 0:00:00
+  cell 7: +2 new | total 109 | 26 queued
+  ↳ cap had only 8 in-band (19 in-district) result(s); not splitting this cell
+→ smartphone accessories @ 19.5787,73.9841 z14
+  ↳ 111 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 9 unique places (from 120 cards) · 9 already collected
+  no new places in this cell
+  cell 8: +0 new | total 109 | 25 queued
+  ↳ cap had only 9 in-band (21 in-district) result(s); not splitting this cell
+→ smartphone accessories @ 19.5787,74.0333 z14
+  ↳ 106 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 14 unique places (from 120 cards) · 13 already collected
+  Moonlight mobile & Accessories ------------------------- 100% 0:00:03 0:00:00
+  cell 9: +1 new | total 110 | 24 queued
+  ↳ cap had only 14 in-band (26 in-district) result(s); not splitting this cell
+→ smartphone accessories @ 19.5787,74.0825 z14
+  ↳ 104 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 16 unique places (from 120 cards) · 13 already collected
+  Galaxy house ---------------------------------------- 100% 0:00:03 0:00:00
+  cell 10: +3 new | total 113 | 23 queued
+  ↳ cap had only 16 in-band (24 in-district) result(s); not splitting this cell
+→ smartphone accessories @ 19.5787,74.1317 z14
+  ↳ 90 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 30 unique places (from 120 cards) · 29 already collected
+  Raja Accessories --------------------------------------- 100% 0:00:04 0:00:00
+  cell 11: +1 new | total 114 | 22 queued
+  ↳ cap had only 30 in-band (33 in-district) result(s); not splitting this cell
+→ smartphone accessories @ 19.5787,74.1809 z14
+  ↳ 27 result(s) outside the grid area skipped
+✓ 67 unique places (from 94 cards) · 46 already collected
+  SAI GAGANGIRI ENTERPRISES ------------------------------ 100% 0:00:28 0:00:00
+  cell 12: +21 new | total 135 | 21 queued
+→ smartphone accessories @ 19.5787,74.2301 z14
+  ↳ 32 result(s) outside the grid area skipped
+✓ 62 unique places (from 94 cards) · 61 already collected
+  Itel, Infinix & Tecno Mobile Carlcare  ----------------- 100% 0:00:02 0:00:00
+  cell 13: +1 new | total 136 | 20 queued
+→ smartphone accessories @ 19.5787,74.2793 z14
+  ↳ 76 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 44 unique places (from 120 cards) · 44 already collected
+  no new places in this cell
+  cell 14: +0 new | total 136 | 19 queued
+  ↳ 120-result cap (44 in-band, 53 in-district): splitting into 4 sub-cells at 
+zoom 15
+→ smartphone accessories @ 19.5787,74.3285 z14
+  ↳ 105 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 15 unique places (from 120 cards) · 15 already collected
+  no new places in this cell
+  cell 15: +0 new | total 136 | 22 queued
+  ↳ cap had only 15 in-band (27 in-district) result(s); not splitting this cell
+→ smartphone accessories @ 19.5787,74.3778 z14
+  ↳ 108 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 12 unique places (from 120 cards) · 12 already collected
+  no new places in this cell
+  cell 16: +0 new | total 136 | 21 queued
+  ↳ cap had only 12 in-band (24 in-district) result(s); not splitting this cell
+→ smartphone accessories @ 19.5787,74.4270 z14
+  ↳ 65 result(s) outside the grid area skipped
+✓ 15 unique places (from 80 cards) · 14 already collected
+  eMart ---------------------------------------- 100% 0:00:03 0:00:00
+  cell 17: +1 new | total 137 | 20 queued
+→ smartphone accessories @ 19.5787,74.4762 z14
+  ↳ 93 result(s) outside the grid area skipped
+✓ 21 unique places (from 114 cards) · 20 already collected
+! TimeoutError: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/place/New+Maharashtra+Mobile+shoppy+and+General+st
+ore/data=!4m7!3m6!1s0x3bdcf76979a49c1b:0x828ec1a576b9b997!8m2!3d19.5785495!4d74
+.4678339!16s%2Fg%2F11pkhr18ww!19sChIJG5ykeWn33DsRl7m5dqXBjoI?authuser=0&hl=en&g
+_ep=EgoyMDI2MTIwMi4wIJJjKgBIAVAD&rclk=1", waiting until "domcontentloaded"
+
+  Extracting (1 tab) ------------------------------------- 100% 0:03:04 0:00:00
+↻ cell 18: 1 place page(s) failed; retrying cell (1/3)
+→ smartphone accessories @ 19.5787,74.4762 z14
+✗ cell 18: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/smartphone+accessories/@19.578694,74.476178
+,14z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/smartphone+accessories/@19.578694,74.47
+✓ browser page recovered
+→ smartphone accessories @ 19.5787,74.4762 z14
+✗ cell 18: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/smartphone+accessories/@19.578694,74.476178
+,14z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 18: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/smartphone+accessories/@19.578694,74.476178
+,14z", waiting until "domcontentloaded"
+); not marked done
+→ smartphone accessories @ 19.5787,74.5254 z14
+✗ cell 19: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/smartphone+accessories/@19.578694,74.525388
+,14z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ smartphone accessories @ 19.5787,74.5254 z14
+✗ cell 19: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/smartphone+accessories/@19.578694,74.525388
+,14z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/smartphone+accessories/@19.578694,74.52
+✓ browser page recovered
+→ smartphone accessories @ 19.5787,74.5254 z14
+✗ cell 19: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/smartphone+accessories/@19.578694,74.525388
+,14z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 19: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/smartphone+accessories/@19.578694,74.525388
+,14z", waiting until "domcontentloaded"
+); not marked done
+→ smartphone accessories @ 19.5787,74.5746 z14
+✗ cell 20: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/smartphone+accessories/@19.578694,74.574598
+,14z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ smartphone accessories @ 19.5787,74.5746 z14
+✗ cell 20: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/smartphone+accessories/@19.578694,74.574598
+,14z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/smartphone+accessories/@19.578694,74.57
+✓ browser page recovered
+→ smartphone accessories @ 19.5787,74.5746 z14
+! result list never appeared (page title: Google Maps) (attempt 1/2)
+✗ cell 20: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/smartphone+accessories/@19.578694,74.574598
+,14z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 20: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/smartphone+accessories/@19.578694,74.574598
+,14z", waiting until "domcontentloaded"
+); not marked done
+→ smartphone accessories @ 19.5787,74.6238 z14
+✗ cell 21: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/smartphone+accessories/@19.578694,74.623809
+,14z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ smartphone accessories @ 19.5787,74.6238 z14
+✗ cell 21: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/smartphone+accessories/@19.578694,74.623809
+,14z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/smartphone+accessories/@19.578694,74.62
+✓ browser page recovered
+→ smartphone accessories @ 19.5787,74.6238 z14
+✗ cell 21: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/smartphone+accessories/@19.578694,74.623809
+,14z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 21: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/smartphone+accessories/@19.578694,74.623809
+,14z", waiting until "domcontentloaded"
+); not marked done
+→ smartphone accessories @ 19.5787,74.6730 z14
+✗ cell 22: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/smartphone+accessories/@19.578694,74.673019
+,14z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ smartphone accessories @ 19.5787,74.6730 z14
+✗ cell 22: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/smartphone+accessories/@19.578694,74.673019
+,14z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/smartphone+accessories/@19.578694,74.67
+✓ browser page recovered
+→ smartphone accessories @ 19.5787,74.6730 z14
+✗ cell 22: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/smartphone+accessories/@19.578694,74.673019
+,14z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 22: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/smartphone+accessories/@19.578694,74.673019
+,14z", waiting until "domcontentloaded"
+); not marked done
+→ smartphone accessories @ 19.5787,74.7222 z14
+✗ cell 23: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/smartphone+accessories/@19.578694,74.722229
+,14z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ smartphone accessories @ 19.5787,74.7222 z14
+✗ cell 23: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/smartphone+accessories/@19.578694,74.722229
+,14z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/smartphone+accessories/@19.578694,74.72
+✓ browser page recovered
+→ smartphone accessories @ 19.5787,74.7222 z14
+✗ cell 23: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/smartphone+accessories/@19.578694,74.722229
+,14z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 23: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/smartphone+accessories/@19.578694,74.722229
+,14z", waiting until "domcontentloaded"
+); not marked done
+→ smartphone accessories @ 19.5787,74.7714 z14
+✗ cell 24: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/smartphone+accessories/@19.578694,74.771439
+,14z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ smartphone accessories @ 19.5787,74.7714 z14
+✗ cell 24: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/smartphone+accessories/@19.578694,74.771439
+,14z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/smartphone+accessories/@19.578694,74.77
+✓ browser page recovered
+→ smartphone accessories @ 19.5787,74.7714 z14
+✗ cell 24: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/smartphone+accessories/@19.578694,74.771439
+,14z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 24: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/smartphone+accessories/@19.578694,74.771439
+,14z", waiting until "domcontentloaded"
+); not marked done
+→ smartphone accessories @ 19.5787,74.8206 z14
+! result list never appeared (page title: Google Maps) (attempt 1/2)
+! result list never appeared (page title: Google Maps) (attempt 2/2)
+✗ cell 25: result list never appeared (page title: Google Maps) (not marked 
+done)
+✗ cell 25: unrecovered (result list never appeared (page title: Google Maps)); 
+not marked done
+→ smartphone accessories @ 19.5787,74.8699 z14
+! result list never appeared (page title: Google Maps) (attempt 1/2)
+! result list never appeared (page title: Google Maps) (attempt 2/2)
+✗ cell 26: result list never appeared (page title: Google Maps) (not marked 
+done)
+✗ cell 26: unrecovered (result list never appeared (page title: Google Maps)); 
+not marked done
+→ smartphone accessories @ 19.5787,74.9191 z14
+! result list never appeared (page title: Google Maps) (attempt 1/2)
+! result list never appeared (page title: Google Maps) (attempt 2/2)
+✗ cell 27: result list never appeared (page title: Google Maps) (not marked 
+done)
+Three cells failed to render their result list; stopping this workbook so it 
+can be retried later instead of saving mostly empty data.
+Partial save: 137 rows → 
+C:\Users\Nom\Evaara-Scraper-\google_scraper\ahilyanagar_strips_20261204\strip_2
+6_mobile_all_partial.xlsx
