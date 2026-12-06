@@ -154,10 +154,34 @@ NETWORK_ERROR_HINTS = (
     "ERR_CONNECTION_RESET",
 )
 
+# Chromium OOM-kills a tab/page under memory pressure. A dead page or target
+# never recovers by itself: every later navigation fails instantly, so a run
+# that keeps reusing it silently loses every remaining cell. These strings are
+# what Playwright surfaces for that condition.
+CRASH_ERROR_HINTS = (
+    "Page crashed",
+    "Target crashed",
+    "TargetClosedError",
+    "Target page, context or browser has been closed",
+    "Browser has been closed",
+)
+
+# Bounded recovery budgets. Crashes must be retried, but a genuinely broken
+# page or an offline machine must still fail the workbook instead of looping.
+EXTRACT_RETRIES = int(os.getenv("EXTRACT_RETRIES", "3"))
+EXTRACT_TAB_RECOVERIES = int(os.getenv("EXTRACT_TAB_RECOVERIES", "2"))
+CELL_RETRIES = int(os.getenv("CELL_RETRIES", "3"))
+
 
 def is_network_error(exc: Exception) -> bool:
     msg = str(exc)
     return any(hint in msg for hint in NETWORK_ERROR_HINTS)
+
+
+def is_crash_error(exc: Exception) -> bool:
+    """True when Chromium killed the page/target/context (usually OOM)."""
+    msg = f"{type(exc).__name__}: {exc}"
+    return any(hint in msg for hint in CRASH_ERROR_HINTS)
 
 
 class ResultsFeedError(RuntimeError):
@@ -193,6 +217,78 @@ async def check_browser_network(page: Page) -> None:
             print_browser_network_error(exc)
             raise SystemExit(1)
         raise
+
+
+async def launch_context(p):
+    """Launch the persistent Chromium context with the scraper's options."""
+    ctx = await p.chromium.launch_persistent_context(
+        user_data_dir=str(PROFILE_DIR),
+        headless=HEADLESS,
+        locale="en-US",
+        viewport={"width": 1400, "height": 900},
+        user_agent=USER_AGENT,
+        args=["--disable-blink-features=AutomationControlled"],
+        ignore_default_args=["--enable-automation"],
+    )
+    await ctx.add_init_script(STEALTH_JS)
+    return ctx
+
+
+async def recover_page(p, ctx, page, reason: str = ""):
+    """Replace a crashed page, recreating Chromium if its context is dead.
+
+    A `Page crashed` page is unusable for the rest of the run. Closing it and
+    opening a fresh page in the same context is cheap; if the whole browser
+    died (OOM often takes the context with it), relaunch the persistent
+    context so the remaining grid cells can still be searched.
+    """
+    detail = f" [dim]{str(reason)[:140]}[/]" if reason else ""
+    console.print(f"[yellow]↻ recovering browser[/]{detail}")
+    try:
+        if page is not None and not page.is_closed():
+            await page.close()
+    except Exception:
+        pass
+
+    # Fast path: the context survived and can hand out a new page.
+    try:
+        fresh = await ctx.new_page()
+        await fresh.goto("about:blank", wait_until="commit", timeout=15000)
+        console.print("[green]✓[/] browser page recovered")
+        return ctx, fresh
+    except Exception as exc:
+        console.print(
+            f"[yellow]  context unusable ({type(exc).__name__}); "
+            "recreating Chromium[/]"
+        )
+
+    # Slow path: tear down and relaunch the persistent context.
+    try:
+        await ctx.close()
+    except Exception:
+        pass
+    # Give Windows a moment to release the profile directory lock.
+    await asyncio.sleep(1.5)
+    ctx = await launch_context(p)
+    page = ctx.pages[0] if ctx.pages else await ctx.new_page()
+    await check_browser_network(page)
+    console.print("[green]✓[/] browser context recreated")
+    return ctx, page
+
+
+async def recover_tab(ctx, tab):
+    """Close a crashed extraction tab and return a replacement (or None)."""
+    if ctx is None:
+        return None
+    try:
+        if tab is not None and not tab.is_closed():
+            await tab.close()
+    except Exception:
+        pass
+    try:
+        return await ctx.new_page()
+    except Exception:
+        return None
 
 # Stealth patches — hide common automation fingerprints from Google's detector.
 STEALTH_JS = """
@@ -589,6 +685,11 @@ async def scroll_all(page: Page) -> int:
     try:
         await feed.wait_for(state="visible", timeout=30000)
     except Exception as exc:
+        # A crashed target is not an empty area. Re-raise it so the caller can
+        # replace the page and retry the cell instead of wrapping it as a
+        # missing-feed failure.
+        if is_crash_error(exc) or is_network_error(exc):
+            raise
         # Do not report zero results: that would mark the cell as done and
         # permanently lose its shops on resume. Let the caller retry / fail.
         title = ''
@@ -685,28 +786,57 @@ async def extract(page: Page, href: str) -> dict:
 
 async def _extract_worker(tab: Page, hrefs: list[str], results: list[dict],
                           lock: asyncio.Lock, prog, task_id,
-                          seen_ids: set[str] | None = None) -> None:
-    """Worker that extracts places from its chunk of hrefs using its own tab."""
+                          ctx=None, tab_ref: dict | None = None,
+                          failures: dict | None = None) -> None:
+    """Worker that extracts places from its chunk of hrefs using its own tab.
+
+    A single crashed extraction tab must not throw away the rest of its chunk:
+    close it, open a replacement in the same context, and retry the current
+    href. If the whole context is dead, raise so `scrape_query` fails and the
+    main grid loop can recreate Chromium and retry the cell.
+    """
+    recoveries = 0
     for href in hrefs:
-        for attempt in range(2):
+        attempt = 0
+        while True:
+            attempt += 1
             try:
                 data = await extract(tab, href)
                 async with lock:
                     results.append(data)
-                    if seen_ids is not None:
-                        pid = place_id_from_href(href)
-                        if pid:
-                            seen_ids.add(pid)
                     prog.update(task_id, advance=1,
                                 description=f"[cyan]{data.get('title','?')[:38]}")
                 break
             except Exception as e:
-                if attempt == 0:
-                    await tab.wait_for_timeout(2000)
+                if (is_crash_error(e) and ctx is not None
+                        and recoveries < EXTRACT_TAB_RECOVERIES):
+                    recoveries += 1
+                    async with lock:
+                        console.print(
+                            f"[yellow]↻[/] extraction tab crashed; "
+                            f"replacing ({recoveries}/{EXTRACT_TAB_RECOVERIES})"
+                        )
+                    fresh = await recover_tab(ctx, tab)
+                    if fresh is None:
+                        # The context is dead; let the main loop rebuild it.
+                        raise
+                    tab = fresh
+                    if tab_ref is not None:
+                        tab_ref['tab'] = tab
+                    continue
+                if attempt < EXTRACT_RETRIES:
+                    try:
+                        await tab.wait_for_timeout(2000)
+                    except Exception:
+                        pass
                     continue
                 async with lock:
                     console.print(f"[red]![/] {type(e).__name__}: {e}")
                     prog.update(task_id, advance=1)
+                    if failures is not None:
+                        failures['n'] += 1
+                        failures.setdefault('hrefs', []).append(href)
+                break
 
 
 def place_id_from_href(href: str) -> str | None:
@@ -742,7 +872,8 @@ async def scrape_query(page: Page, query: str, ctx=None,
     if stats is not None:
         stats.clear()
         stats.update(cards=0, unique=0, fresh=0, skipped=0,
-                     extracted=0, outside=0, outside_area=0, capped=False)
+                     extracted=0, outside=0, outside_area=0, capped=False,
+                     extract_failures=0)
 
     where = ""
     if center:
@@ -858,13 +989,11 @@ async def scrape_query(page: Page, query: str, ctx=None,
             f"[bold green]✓[/] {len(hrefs)} unique places (from {total} cards)"
         )
 
-    n_tabs = min(PARALLEL_TABS, len(hrefs)) if ctx else 1
-    if n_tabs < 2:
-        # Fallback: single-tab sequential extraction (original behavior)
-        ctx = None
+    n_tabs = min(max(1, PARALLEL_TABS), len(hrefs)) if ctx else 1
 
     results: list[dict] = []
     lock = asyncio.Lock()
+    failures: dict = {'n': 0, 'hrefs': []}
 
     with Progress(
         SpinnerColumn(),
@@ -880,48 +1009,65 @@ async def scrape_query(page: Page, query: str, ctx=None,
             total=len(hrefs),
         )
 
-        if ctx and n_tabs > 1:
-            # Split hrefs into N chunks, one per tab
+        if ctx is not None:
+            # Always give extraction its own tab(s). Reusing the search page
+            # meant one crashed target poisoned every later cell because the
+            # main loop kept navigating the dead page.
             chunks: list[list[str]] = [[] for _ in range(n_tabs)]
             for i, href in enumerate(hrefs):
                 chunks[i % n_tabs].append(href)
 
-            # Create extra tabs (reuse the main page as tab 0)
-            tabs = [page]
-            for _ in range(n_tabs - 1):
-                tabs.append(await ctx.new_page())
-
+            refs: list[dict] = [{'tab': None} for _ in range(n_tabs)]
+            errors: list[BaseException] = []
             try:
+                for ref in refs:
+                    ref['tab'] = await ctx.new_page()
                 workers = [
-                    _extract_worker(tabs[i], chunks[i], results, lock, prog,
-                                    task_id, seen_ids)
+                    _extract_worker(refs[i]['tab'], chunks[i], results, lock,
+                                    prog, task_id, ctx=ctx, tab_ref=refs[i],
+                                    failures=failures)
                     for i in range(n_tabs)
                 ]
-                await asyncio.gather(*workers)
+                # `return_exceptions` lets every healthy tab finish before the
+                # finally block closes tabs, instead of cancelling siblings.
+                gathered = await asyncio.gather(*workers,
+                                                return_exceptions=True)
+                errors = [item for item in gathered
+                          if isinstance(item, BaseException)]
             finally:
-                # Close extra tabs (keep the original page)
-                for tab in tabs[1:]:
-                    await tab.close()
+                for ref in refs:
+                    tab = ref.get('tab')
+                    try:
+                        if tab is not None and not tab.is_closed():
+                            await tab.close()
+                    except Exception:
+                        pass
+            if errors:
+                raise errors[0]
         else:
-            # Single-tab sequential
+            # No context (one-shot mode): sequential extraction on the page.
             for i, href in enumerate(hrefs):
-                for attempt in range(2):
+                attempt = 0
+                while True:
+                    attempt += 1
                     try:
                         data = await extract(page, href)
                         results.append(data)
-                        if seen_ids is not None:
-                            pid = place_id_from_href(href)
-                            if pid:
-                                seen_ids.add(pid)
                         prog.update(task_id, advance=1,
                                     description=f"[cyan]{data.get('title','?')[:38]}")
                         break
                     except Exception as e:
-                        if attempt == 0:
-                            await page.wait_for_timeout(2000)
+                        if attempt < EXTRACT_RETRIES:
+                            try:
+                                await page.wait_for_timeout(2000)
+                            except Exception:
+                                pass
                             continue
                         console.print(f"[red]![/] #{i}: {type(e).__name__}: {e}")
                         prog.update(task_id, advance=1)
+                        failures['n'] += 1
+                        failures.setdefault('hrefs', []).append(href)
+                        break
 
     if bounds or area is not None:
         inside: list[dict] = []
@@ -955,7 +1101,17 @@ async def scrape_query(page: Page, query: str, ctx=None,
                                      + dropped_area)
 
     if stats is not None:
+        stats['extract_failures'] = int(failures['n'])
         stats['extracted'] = len(results)
+
+    # Only mark successfully extracted places as seen. A failed cell is not
+    # journalled, so its unfinished hrefs must remain eligible on retry; if we
+    # marked them here a retry would skip them and silently lose the shop.
+    if seen_ids is not None:
+        for r in results:
+            pid = place_id_from_href(str(r.get('url') or ''))
+            if pid:
+                seen_ids.add(pid)
     return results
 
 
@@ -964,7 +1120,15 @@ def dedupe(rows: list[dict]) -> list[dict]:
 
     Coordinates are the strongest signal; fall back to the Google place ID,
     then to title + address for rows where coordinates could not be read.
+    When the same place appears more than once, keep the richest copy: a
+    retried cell can leave a sparse row from a failed extraction attempt
+    ahead of the complete row from the successful retry.
     """
+    def richness(row: dict) -> int:
+        return sum(1 for f in ('phone', 'website', 'street', 'totalScore',
+                               'reviewsCount', 'categoryName', 'url')
+                   if str(row.get(f) or '').strip())
+
     seen: dict = {}
     for r in rows:
         title = str(r.get('title') or '').strip().lower()
@@ -979,7 +1143,8 @@ def dedupe(rows: list[dict]) -> list[dict]:
                 key = ('addr', title,
                        str(r.get('street') or '').strip().lower(),
                        str(r.get('city') or '').strip().lower())
-        if key not in seen:
+        existing = seen.get(key)
+        if existing is None or richness(r) > richness(existing):
             seen[key] = r
     return list(seen.values())
 
@@ -1756,16 +1921,7 @@ async def main():
         )
 
     async with async_playwright() as p:
-        ctx = await p.chromium.launch_persistent_context(
-            user_data_dir=str(PROFILE_DIR),
-            headless=HEADLESS,
-            locale="en-US",
-            viewport={"width": 1400, "height": 900},
-            user_agent=USER_AGENT,
-            args=["--disable-blink-features=AutomationControlled"],
-            ignore_default_args=["--enable-automation"],
-        )
-        await ctx.add_init_script(STEALTH_JS)
+        ctx = await launch_context(p)
         page = ctx.pages[0] if ctx.pages else await ctx.new_page()
         await check_browser_network(page)
 
@@ -1774,6 +1930,8 @@ async def main():
         all_rows: list[dict] = []
         query_errors = 0
         feed_failures = 0
+        crashed_cells = 0
+        unrecovered_cells = 0
         seen_ids: set[str] = set()
         splits = 0
         guard_hits = 0
@@ -1843,35 +2001,122 @@ async def main():
                         continue
                     cell_no += 1
                     stats: dict = {}
-                    try:
-                        rows = await scrape_query(
-                            page, term, ctx=ctx, center=cell.center,
-                            zoom=cell.zoom, seen_ids=seen_ids, stats=stats,
-                            bounds=grid.bounds, area=grid.contains_point,
-                        )
-                    except SystemExit:
-                        raise
-                    except ResultsFeedError as e:
-                        # Leave this cell unjournalled so a retry searches it
-                        # again instead of trusting a silently empty run.
-                        feed_failures += 1
-                        console.print(
-                            f"[red]✗[/] cell {cell_no}: {e} "
-                            "[yellow](not marked done)[/]"
-                        )
-                        if feed_failures >= 3:
-                            console.print(
-                                "[bold red]Three cells failed to render their "
-                                "result list; stopping this workbook so it can "
-                                "be retried later instead of saving mostly "
-                                "empty data.[/]"
+                    rows = None
+                    cell_failure = None
+                    attempt = 0
+                    while attempt < CELL_RETRIES:
+                        attempt += 1
+                        rows = None
+                        try:
+                            rows = await scrape_query(
+                                page, term, ctx=ctx, center=cell.center,
+                                zoom=cell.zoom, seen_ids=seen_ids,
+                                stats=stats, bounds=grid.bounds,
+                                area=grid.contains_point,
                             )
-                            raise SystemExit(4)
-                        continue
-                    except Exception as e:
+                        except SystemExit:
+                            raise
+                        except ResultsFeedError as e:
+                            # Leave this cell unjournalled so a retry searches it
+                            # again instead of trusting a silently empty run.
+                            feed_failures += 1
+                            console.print(
+                                f"[red]✗[/] cell {cell_no}: {e} "
+                                "[yellow](not marked done)[/]"
+                            )
+                            if feed_failures >= 3:
+                                console.print(
+                                    "[bold red]Three cells failed to render "
+                                    "their result list; stopping this workbook "
+                                    "so it can be retried later instead of "
+                                    "saving mostly empty data.[/]"
+                                )
+                                raise SystemExit(4)
+                            cell_failure = e
+                            break
+                        except Exception as e:
+                            crash = is_crash_error(e)
+                            if crash:
+                                crashed_cells += 1
+                                console.print(
+                                    f"[red]✗[/] cell {cell_no}: {e} "
+                                    f"[yellow](crash; recovering, attempt "
+                                    f"{attempt}/{CELL_RETRIES})[/]"
+                                )
+                            else:
+                                console.print(
+                                    f"[red]✗[/] cell {cell_no}: {e} "
+                                    f"[dim](attempt {attempt}/{CELL_RETRIES})[/]"
+                                )
+                            if attempt < CELL_RETRIES:
+                                if crash or attempt > 1:
+                                    try:
+                                        ctx, page = await recover_page(
+                                            p, ctx, page, str(e))
+                                    except SystemExit:
+                                        raise
+                                    except Exception as recover_exc:
+                                        console.print(
+                                            "[red]✗ browser recovery failed:[/] "
+                                            f"{type(recover_exc).__name__}: "
+                                            f"{recover_exc}"
+                                        )
+                                else:
+                                    try:
+                                        await page.wait_for_timeout(
+                                            2000 * attempt)
+                                    except Exception:
+                                        ctx, page = await recover_page(
+                                            p, ctx, page, str(e))
+                                continue
+                            cell_failure = e
+                            break
+
+                        # scrape_query returned. Extraction failures mean the
+                        # cell is only partially done: keep the rows we did get
+                        # but do not journal the cell, so a retry fetches the
+                        # missing place pages.
+                        extract_failures = int(
+                            stats.get('extract_failures') or 0)
+                        if extract_failures:
+                            if rows:
+                                all_rows.extend(rows)
+                                _partial_rows = list(all_rows)
+                                _save_partial(verbose=False)
+                            if attempt < CELL_RETRIES:
+                                console.print(
+                                    f"[yellow]↻[/] cell {cell_no}: "
+                                    f"{extract_failures} place page(s) failed; "
+                                    f"retrying cell ({attempt}/{CELL_RETRIES})"
+                                )
+                                await asyncio.sleep(min(3 * attempt, 10))
+                                rows = None
+                                continue
+                            cell_failure = (
+                                f"{extract_failures} place page(s) never "
+                                "extracted"
+                            )
+                            rows = None
+                        break
+
+                    if cell_failure is not None:
+                        unrecovered_cells += 1
                         query_errors += 1
-                        console.print(f"[red]✗[/] cell {cell_no}: {e}")
+                        console.print(
+                            f"[red]✗[/] cell {cell_no}: unrecovered "
+                            f"({cell_failure}); [yellow]not marked done[/]"
+                        )
+                        # Never carry a dead page into the next cell.
+                        try:
+                            if page.is_closed():
+                                ctx, page = await recover_page(
+                                    p, ctx, page, "closed page before next cell")
+                        except SystemExit:
+                            raise
+                        except Exception:
+                            pass
                         continue
+
                     if rows:
                         all_rows.extend(rows)
                         _partial_rows = list(all_rows)
@@ -1908,25 +2153,41 @@ async def main():
                             break
         else:
             for q in queries:
-                try:
-                    rows = await scrape_query(page, q, ctx=ctx)
-                    all_rows.extend(rows)
-                    _partial_rows = list(all_rows)
-                except SystemExit:
-                    raise
-                except Exception as e:
-                    query_errors += 1
-                    console.print(f"[red]✗[/] {q}: {e}")
+                for attempt in range(1, CELL_RETRIES + 1):
+                    try:
+                        rows = await scrape_query(page, q, ctx=ctx)
+                        all_rows.extend(rows)
+                        _partial_rows = list(all_rows)
+                        break
+                    except SystemExit:
+                        raise
+                    except Exception as e:
+                        if is_crash_error(e) and attempt < CELL_RETRIES:
+                            crashed_cells += 1
+                            console.print(
+                                f"[yellow]↻[/] {q}: {e} "
+                                f"(recovering, attempt {attempt}/{CELL_RETRIES})"
+                            )
+                            ctx, page = await recover_page(p, ctx, page, str(e))
+                            continue
+                        query_errors += 1
+                        console.print(f"[red]✗[/] {q}: {e}")
+                        break
 
         await ctx.close()
 
-    if grid and feed_failures:
+    if grid and (feed_failures or query_errors):
+        detail = []
+        if feed_failures:
+            detail.append(f"{feed_failures} result-list failure(s)")
+        if query_errors:
+            detail.append(f"{query_errors} unrecovered cell failure(s)")
         console.print(
-            f"[bold red]{feed_failures} cell(s) never loaded a result list.[/] "
+            f"[bold red]{' and '.join(detail)}.[/] "
             "Saving the checkpoint only; the strip runner will retry this "
             "workbook instead of keeping an incomplete one."
         )
-        raise SystemExit(4)
+        raise SystemExit(4 if feed_failures else 5)
 
     if query_errors and not all_rows:
         console.print("[bold red]All queries failed before any rows were scraped; not writing an empty workbook.[/]")
@@ -2005,6 +2266,21 @@ async def main():
             f"[yellow]Zero-yield rule stopped refinement for {guard_hits} "
             "keyword(s); every keyword's base cells were still searched.[/]"
         )
+
+    if crashed_cells:
+        console.print(
+            f"[yellow]Recovered {crashed_cells} crashed page/tab event(s) "
+            "during this workbook.[/]"
+        )
+
+    if not grid and query_errors:
+        console.print(
+            f"[bold red]{query_errors} quer"
+            f"{'y' if query_errors == 1 else 'ies'} failed after retries.[/] "
+            "The workbook above contains only the rows that did succeed; "
+            "re-run this query before treating it as complete."
+        )
+        raise SystemExit(5)
 
 
 _partial_rows: list[dict] = []

@@ -1,12 +1,13 @@
 @echo off
 setlocal
 REM Ahilyanagar district strip run: 34 horizontal row strips (733 clipped cells),
-REM 5 queries, default 10 workers (pass a number as arg 1 to override).
+REM 5 queries, default 4 workers (pass a number as arg 1 to override).
+REM 10 workers previously OOM-killed Chromium on a 16 GB machine.
 REM Strip mode defaults in run_talukas_5q.py: step=0.05, min-step=0.00125,
 REM max-zoom=18, zero-yield-window=50, bounds-margin=0.005, profile_ahilyanagar_strip_w*.
 REM Pinned --out-dir keeps resumes across midnight in the same folder.
 set "WORKERS=%~1"
-if "%WORKERS%"=="" set "WORKERS=10"
+if "%WORKERS%"=="" set "WORKERS=4"
 set "PYTHONUTF8=1"
 set "PYTHONIOENCODING=utf-8"
 set "ROOT=C:\Users\Nom\Evaara-Scraper-\google_scraper"

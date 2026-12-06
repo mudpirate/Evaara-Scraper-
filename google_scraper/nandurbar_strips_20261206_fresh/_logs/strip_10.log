@@ -1,0 +1,23 @@
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ GPS grid search                                                             │
+│ Area: custom bounding box                                                   │
+│ BBox: S 21.44049  W 73.57690  N 21.48964  E 74.77206                        │
+│ (5.5 km tall x 123.8 km wide)                                               │
+│ Cells: 1 x 24 = 15 of 24 (polygon-clipped, nandurbar.geojson) (step 0.05° ≈ │
+│ 5.6 km)                                                                     │
+│ Zoom: auto → 14z                                                            │
+│ Searches: 15 cells x 5 keywords = 75                                        │
+└─────────────────────────────────────────────────────────────────────────────┘
+Cells that hit Google's 120-result cap are split into 4 smaller cells 
+automatically (down to --min-step 0.00125° or --max-zoom 18, whichever comes 
+first).
+Zero-yield guard: stop refinement after 50 split cells with at most 1 new 
+shop(s). Base cells always finish.
+Deep-split guard: at z17+, split only when at least 1 fresh in-band place(s) 
+are found.
+profile: C:\Users\Nom\.cache\maps-scraper\profile_nandurbar_strip_w3
+→ cell phone store @ 21.4651,74.0500 z14
+  ↳ 19 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 1: +0 new | total 0 | 14 queued
+→ cell phone store @ 21.4651,74.0998 z14

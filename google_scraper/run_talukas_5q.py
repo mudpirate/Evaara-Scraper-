@@ -44,8 +44,8 @@ _partial.xlsx. Safe to stop and re-run at any time.
 
 Usage:
     python run_talukas_5q.py --district kolhapur --dry-run
-    python run_talukas_5q.py --district kolhapur --workers 8
-    python run_talukas_5q.py --district nashik --strips 26 --workers 8
+    python run_talukas_5q.py --district kolhapur --workers 4
+    python run_talukas_5q.py --district nashik --strips 26 --workers 4
     python run_talukas_5q.py --district kolhapur --only strip_10,strip_11
     python run_talukas_5q.py --district kolhapur --talukas --workers 4
 """
@@ -53,11 +53,13 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import itertools
 import json
 import os
 import subprocess
 import sys
+import tempfile
 import threading
 import time
 import urllib.error
@@ -109,16 +111,92 @@ class Settings:
     cap_split_source: str
     deep_split_zoom: str
     deep_split_min_fresh: str
+    parallel_tabs: str = '3'
     force: bool = False
 
 
 S = Settings()
+
+# One district queue at a time by default. Two concurrent queues can launch
+# 16 Chromium processes (with 3 tabs each) and OOM a 16 GB machine. The lock
+# lives in the temp folder so it never shows up as a repo change.
+_LOCK_TAG = hashlib.md5(str(ROOT).encode('utf-8')).hexdigest()[:12]
+LOCK_PATH = Path(tempfile.gettempdir()) / f'evaara_scraper_{_LOCK_TAG}.lock'
+HOLDER_PATH = Path(tempfile.gettempdir()) / f'evaara_scraper_{_LOCK_TAG}.holder'
+
+
+def acquire_run_lock(metadata: dict) -> object:
+    """Take an OS-level lock so two strip queues cannot run concurrently.
+
+    Returns the open file handle that owns the lock. The lock is released by
+    the OS automatically if the process dies, so a stale lock file is harmless.
+    """
+    handle = open(LOCK_PATH, 'a+', encoding='utf-8')
+    try:
+        if os.name == 'nt':
+            import msvcrt
+            handle.seek(0)
+            msvcrt.locking(handle.fileno(), msvcrt.LK_NBLCK, 1)
+        else:
+            import fcntl
+            fcntl.flock(handle.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        # Reading through the handle that just failed to lock raises
+        # PermissionError on Windows, so close it and read the holder metadata
+        # through a fresh handle instead.
+        try:
+            handle.close()
+        except Exception:
+            pass
+        holder = '(another queue is running)'
+        try:
+            # The lock covers byte 0 of LOCK_PATH, so Windows denies reads of
+            # that file from another process; the owner metadata lives beside
+            # it in a normal, unlocked file.
+            holder = (HOLDER_PATH.read_text(encoding='utf-8').strip()
+                      or holder)
+        except OSError:
+            pass
+        raise SystemExit(
+            'another district strip queue is already running:\n  '
+            f'{holder}\n'
+            'Wait for it to finish, or pass --allow-concurrent only if this '
+            'machine has RAM for two browsers sets (16 GB does not).'
+        )
+    HOLDER_PATH.write_text(json.dumps(metadata) + '\n', encoding='utf-8')
+    return handle
+
+
+def release_run_lock(handle) -> None:
+    try:
+        HOLDER_PATH.unlink()
+    except OSError:
+        pass
+    try:
+        handle.seek(0)
+        if os.name == 'nt':
+            import msvcrt
+            msvcrt.locking(handle.fileno(), msvcrt.LK_UNLCK, 1)
+        else:
+            import fcntl
+            fcntl.flock(handle.fileno(), fcntl.LOCK_UN)
+    except Exception:
+        pass
+    try:
+        handle.close()
+    except Exception:
+        pass
+
+
+_DRY_RUN = False
 
 
 def log(message: str) -> None:
     line = f'{datetime.now():%Y-%m-%d %H:%M:%S}  {message}'
     with _print_lock:
         print(line, flush=True)
+        if _DRY_RUN:
+            return
         with open(S.log_dir / 'status.txt', 'a', encoding='utf-8') as fh:
             fh.write(line + '\n')
 
@@ -239,6 +317,7 @@ def run_taluka(taluka: dict) -> None:
         'PROFILE_DIR': str(profile),
         'HEADLESS': '1',
         'KEEP_ALL': '0',
+        'PARALLEL_TABS': str(S.parallel_tabs),
         'PYTHONUTF8': '1',
         'PYTHONIOENCODING': 'utf-8',
         'PYTHONUNBUFFERED': '1',
@@ -390,6 +469,9 @@ def main() -> int:
     ap.add_argument('--district', required=True,
                     help='district name or slug, e.g. kolhapur')
     ap.add_argument('--workers', type=int, default=4)
+    ap.add_argument('--parallel-tabs', type=int, default=None,
+                    help='extraction tabs per worker (default: 3, or 2 when '
+                         '--workers >= 6; honours PARALLEL_TABS if set)')
     ap.add_argument('--strips', type=int, default=None,
                     help='number of horizontal bands (default: one band per '
                          'grid row). Strip mode is the default method.')
@@ -428,8 +510,14 @@ def main() -> int:
     ap.add_argument('--force', action='store_true',
                     help='re-run selected strips even if a workbook already '
                          'exists (use after fixing a partial/bad run)')
+    ap.add_argument('--allow-concurrent', action='store_true',
+                    help='skip the single-queue lock (only for a machine with '
+                         'enough RAM for two browser sets)')
     ap.add_argument('--dry-run', action='store_true')
     args = ap.parse_args()
+
+    global _DRY_RUN
+    _DRY_RUN = args.dry_run
 
     slug = args.district.strip().lower().replace(' ', '_')
     S.polygon = POLY_DIR / f'{slug}.geojson'
@@ -498,12 +586,31 @@ def main() -> int:
     S.deep_split_min_fresh = args.deep_split_min_fresh
     S.force = args.force
 
-    S.out_dir.mkdir(parents=True, exist_ok=True)
-    S.log_dir.mkdir(parents=True, exist_ok=True)
+    # 16 GB RAM guidance: 6+ workers x 3 tabs is 18+ live Maps pages and has
+    # repeatedly OOM-killed Chromium. Drop to 2 tabs unless the caller set an
+    # explicit value (CLI or PARALLEL_TABS env).
+    env_tabs = os.getenv('PARALLEL_TABS')
+    if args.parallel_tabs is not None:
+        S.parallel_tabs = str(max(1, args.parallel_tabs))
+    elif env_tabs:
+        S.parallel_tabs = env_tabs
+    elif args.workers >= 6:
+        S.parallel_tabs = '2'
+    else:
+        S.parallel_tabs = '3'
+
+    if not args.dry_run:
+        S.out_dir.mkdir(parents=True, exist_ok=True)
+        S.log_dir.mkdir(parents=True, exist_ok=True)
 
     log('=' * 70)
     log(f'RUN START district={district} method={kind} workers={args.workers} '
-        f'units={len(selected)} queries={len(QUERIES)}')
+        f'parallel-tabs={S.parallel_tabs} units={len(selected)} '
+        f'queries={len(QUERIES)}')
+    if args.workers > 4:
+        log(f'WARN  workers={args.workers} on a 16 GB machine; '
+            f'4 workers is the safe default (using PARALLEL_TABS='
+            f'{S.parallel_tabs})')
     log(f'polygon: {S.polygon}')
     log(f'out: {S.out_dir}')
     for t in selected:
@@ -526,11 +633,25 @@ def main() -> int:
     run_order = (sorted(selected, key=lambda unit: unit.get('cells', 0),
                         reverse=True)
                  if use_strips else selected)
-    with ThreadPoolExecutor(max_workers=max(1, args.workers),
-                            initializer=init_worker) as pool:
-        futures = [pool.submit(run_taluka, t) for t in run_order]
-        for future in futures:
-            future.result()
+    run_lock = None
+    if not args.allow_concurrent:
+        run_lock = acquire_run_lock({
+            'pid': os.getpid(),
+            'district': district,
+            'out_dir': str(S.out_dir),
+            'started': datetime.now().isoformat(timespec='seconds'),
+        })
+        log(f'LOCK  acquired {LOCK_PATH.name}')
+    try:
+        with ThreadPoolExecutor(max_workers=max(1, args.workers),
+                                initializer=init_worker) as pool:
+            futures = [pool.submit(run_taluka, t) for t in run_order]
+            for future in futures:
+                future.result()
+    finally:
+        if run_lock is not None:
+            release_run_lock(run_lock)
+            log('LOCK  released')
 
     log('RUN FINISHED')
     ok = 0

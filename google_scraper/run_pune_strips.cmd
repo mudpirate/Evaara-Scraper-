@@ -1,12 +1,12 @@
 @echo off
 setlocal
 REM Pune district strip run: 30 horizontal row strips (621 clipped cells),
-REM 5 queries, default 8 workers (pass a number as arg 1 to override).
+REM 5 queries, default 4 workers (pass a number as arg 1 to override).
 REM --max-zoom 19 enables z19 only in active hotspots, guarded by scrape.py's
 REM deep-split guard (z17+ requires >=1 fresh in-band place) and zero-yield-window 50.
 REM Pinned --out-dir keeps resumes across midnight in the same folder.
 set "WORKERS=%~1"
-if "%WORKERS%"=="" set "WORKERS=8"
+if "%WORKERS%"=="" set "WORKERS=4"
 set "PYTHONUTF8=1"
 set "PYTHONIOENCODING=utf-8"
 set "ROOT=C:\Users\Nom\Evaara-Scraper-\google_scraper"
