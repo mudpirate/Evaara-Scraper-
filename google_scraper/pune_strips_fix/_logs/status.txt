@@ -1,0 +1,29 @@
+2026-12-07 00:59:01  ======================================================================
+2026-12-07 00:59:01  RUN START district=pune method=strips workers=4 parallel-tabs=3 units=5 queries=5
+2026-12-07 00:59:01  polygon: C:\Users\nom\Evaara-Scraper-\google_scraper\maharashtra\polygons\pune.geojson
+2026-12-07 00:59:01  out: C:\Users\nom\Evaara-Scraper-\google_scraper\pune_strips_fix
+2026-12-07 00:59:01    Strip 06         18.145018,73.322711,18.195008,75.163651 rows=6-6 cells=32
+2026-12-07 00:59:01    Strip 14         18.544931,73.322711,18.594920,75.163651 rows=14-14 cells=26
+2026-12-07 00:59:01    Strip 15         18.594920,73.322711,18.644910,75.163651 rows=15-15 cells=25
+2026-12-07 00:59:01    Strip 16         18.644910,73.322711,18.694899,75.163651 rows=16-16 cells=23
+2026-12-07 00:59:01    Strip 17         18.694899,73.322711,18.744888,75.163651 rows=17-17 cells=24
+2026-12-07 00:59:01  queries: cell phone store | smartphone accessories | mobile phone repair shop | मोबाईल दुकान | मोबाईल रिपेयरिंग
+2026-12-07 00:59:01  LOCK  acquired evaara_scraper_b9ca816a1202.lock
+2026-12-07 00:59:01  START Strip 06 attempt 1/4 worker 0 seed=partial -> strip_06_mobile_all.xlsx
+2026-12-07 00:59:01  START Strip 14 attempt 1/4 worker 1 seed=partial -> strip_14_mobile_all.xlsx
+2026-12-07 00:59:01  START Strip 17 attempt 1/4 worker 3 seed=partial -> strip_17_mobile_all.xlsx
+2026-12-07 00:59:01  START Strip 15 attempt 1/4 worker 2 seed=partial -> strip_15_mobile_all.xlsx
+2026-12-07 02:11:34  DONE  Strip 06 code=0
+2026-12-07 02:11:35  START Strip 16 attempt 1/4 worker 0 seed=partial -> strip_16_mobile_all.xlsx
+2026-12-07 02:42:10  DONE  Strip 17 code=0
+2026-12-07 06:04:50  DONE  Strip 16 code=0
+2026-12-07 08:54:15  DONE  Strip 15 code=0
+2026-12-07 10:04:04  DONE  Strip 14 code=0
+2026-12-07 10:04:04  LOCK  released
+2026-12-07 10:04:04  RUN FINISHED
+2026-12-07 10:04:04    OK      Strip 06         rows=193
+2026-12-07 10:04:04    OK      Strip 14         rows=1290
+2026-12-07 10:04:04    OK      Strip 15         rows=1317
+2026-12-07 10:04:04    OK      Strip 16         rows=848
+2026-12-07 10:04:04    OK      Strip 17         rows=374
+2026-12-07 10:04:04  5/5 strip workbooks written with shops
