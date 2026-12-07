@@ -1,0 +1,30 @@
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ GPS grid search                                                             │
+│ Area: custom bounding box                                                   │
+│ BBox: S 19.73270  W 72.65261  N 19.78223  E 73.50451                        │
+│ (5.5 km tall x 89.3 km wide)                                                │
+│ Cells: 1 x 18 = 18 of 18 (polygon-clipped, palghar.geojson) (step 0.05° ≈   │
+│ 5.6 km)                                                                     │
+│ Zoom: auto → 14z                                                            │
+│ Searches: 18 cells x 5 keywords = 90                                        │
+└─────────────────────────────────────────────────────────────────────────────┘
+Cells that hit Google's 120-result cap are split into 4 smaller cells 
+automatically (down to --min-step 0.00125° or --max-zoom 18, whichever comes 
+first).
+Zero-yield guard: stop refinement after 50 split cells with at most 1 new 
+shop(s). Base cells always finish.
+Deep-split guard: at z17+, split only when at least 1 fresh in-band place(s) 
+are found.
+profile: C:\Users\Nom\.cache\maps-scraper\profile_palghar_strip_w1
+→ cell phone store @ 19.7575,72.6763 z14
+  ↳ 19 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 1: +0 new | total 0 | 17 queued
+→ cell phone store @ 19.7575,72.7236 z14
+  ↳ 16 result(s) outside the grid area skipped
+✓ 3 unique places (from 19 cards)
+  MOBILE CONNECT ---------------------------------------- 100% 0:00:08 0:00:00
+  cell 2: +3 new | total 3 | 16 queued
+→ cell phone store @ 19.7575,72.7709 z14
+  ↳ 10 result(s) outside the grid area skipped
+✓ 9 unique places (from 19 cards) · 3 already collected

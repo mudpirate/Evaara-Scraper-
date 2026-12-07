@@ -96,3 +96,51 @@
 2026-12-03 02:37:28    OK      Shirala
 2026-12-03 02:37:28    OK      Walwa
 2026-12-03 02:37:28  10/10 taluka workbooks written
+2026-12-07 04:01:14  ======================================================================
+2026-12-07 04:01:14  RUN START district=Sangli method=talukas workers=4 parallel-tabs=3 units=5 queries=5
+2026-12-07 04:01:14  polygon: C:\Users\Nom\Evaara-Scraper-\google_scraper\maharashtra\polygons\sangli.geojson
+2026-12-07 04:01:14  out: C:\Users\Nom\Evaara-Scraper-\google_scraper\sangli_talukas_20261202
+2026-12-07 04:01:14    Miraj            16.716439,74.401593,17.000897,74.963133
+2026-12-07 04:01:14    Tasgaon          16.924916,74.481382,17.255704,74.856677
+2026-12-07 04:01:14    Khanapur         17.133901,74.408598,17.448677,74.896288
+2026-12-07 04:01:14    Atpadi           17.225189,74.681904,17.629053,75.042930
+2026-12-07 04:01:14    Jat              16.841954,74.986024,17.306311,75.678349
+2026-12-07 04:01:14  queries: cell phone store | smartphone accessories | mobile phone repair shop | मोबाईल दुकान | मोबाईल रिपेयरिंग
+2026-12-07 04:01:14  LOCK  acquired evaara_scraper_a4c0e76eea8a.lock
+2026-12-07 04:01:14  RESET Miraj (old workbook kept as miraj_mobile_all.prev.xlsx)
+2026-12-07 04:01:14  RESET Tasgaon (old workbook kept as tasgaon_mobile_all.prev.xlsx)
+2026-12-07 04:01:14  RESET Khanapur (old workbook kept as khanapur_mobile_all.prev.xlsx)
+2026-12-07 04:01:14  RESET Atpadi (old workbook kept as atpadi_mobile_all.prev.xlsx)
+2026-12-07 04:01:14  START Miraj attempt 1/4 worker 0 seed=none -> miraj_mobile_all.xlsx
+2026-12-07 04:01:14  START Tasgaon attempt 1/4 worker 1 seed=none -> tasgaon_mobile_all.xlsx
+2026-12-07 04:01:14  START Khanapur attempt 1/4 worker 2 seed=none -> khanapur_mobile_all.xlsx
+2026-12-07 04:01:14  START Atpadi attempt 1/4 worker 3 seed=none -> atpadi_mobile_all.xlsx
+2026-12-07 05:20:01  DONE  Tasgaon code=0
+2026-12-07 05:20:01  RESET Jat (old workbook kept as jat_mobile_all.prev.xlsx)
+2026-12-07 05:20:01  START Jat attempt 1/4 worker 1 seed=none -> jat_mobile_all.xlsx
+2026-12-07 05:23:31  DONE  Atpadi code=0
+2026-12-07 05:36:38  FAIL  Khanapur code=4 attempt 1/4
+2026-12-07 05:37:09  START Khanapur attempt 2/4 worker 2 seed=partial -> khanapur_mobile_all.xlsx
+2026-12-07 05:38:22  FAIL  Khanapur code=4 attempt 2/4
+2026-12-07 05:39:22  START Khanapur attempt 3/4 worker 2 seed=partial -> khanapur_mobile_all.xlsx
+2026-12-07 05:40:32  FAIL  Khanapur code=4 attempt 3/4
+2026-12-07 05:42:02  START Khanapur attempt 4/4 worker 2 seed=partial -> khanapur_mobile_all.xlsx
+2026-12-07 05:43:13  FAIL  Khanapur code=4 attempt 4/4
+2026-12-07 05:43:13  GIVE UP Khanapur after 4 attempts
+2026-12-07 11:07:20  ======================================================================
+2026-12-07 11:07:20  RUN START district=Sangli method=talukas workers=4 parallel-tabs=3 units=2 queries=5
+2026-12-07 11:07:20  polygon: C:\Users\Nom\Evaara-Scraper-\google_scraper\maharashtra\polygons\sangli.geojson
+2026-12-07 11:07:20  out: C:\Users\Nom\Evaara-Scraper-\google_scraper\sangli_talukas_20261202
+2026-12-07 11:07:20    Miraj            16.716439,74.401593,17.000897,74.963133
+2026-12-07 11:07:20    Jat              16.841954,74.986024,17.306311,75.678349
+2026-12-07 11:07:20  queries: cell phone store | smartphone accessories | mobile phone repair shop | मोबाईल दुकान | मोबाईल रिपेयरिंग
+2026-12-07 11:07:20  LOCK  acquired evaara_scraper_a4c0e76eea8a.lock
+2026-12-07 11:07:21  START Miraj attempt 1/4 worker 0 seed=partial -> miraj_mobile_all.xlsx
+2026-12-07 11:07:21  START Jat attempt 1/4 worker 1 seed=partial -> jat_mobile_all.xlsx
+2026-12-07 12:02:54  DONE  Miraj code=0
+2026-12-07 12:07:45  DONE  Jat code=0
+2026-12-07 12:07:45  LOCK  released
+2026-12-07 12:07:45  RUN FINISHED
+2026-12-07 12:07:45    OK      Miraj            rows=508
+2026-12-07 12:07:45    OK      Jat              rows=90
+2026-12-07 12:07:45  2/2 taluka workbooks written with shops

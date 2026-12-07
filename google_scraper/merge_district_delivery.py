@@ -521,25 +521,25 @@ def write_sheet(ws, header: list[str], rows: list[dict], widths: dict) -> None:
     green = PatternFill('solid', start_color=CHAIN_FILL)
     yellow = PatternFill('solid', start_color=NO_PHONE_FILL)
     blue = PatternFill('solid', start_color=RESCUE_FILL)
-    for row in rows:
+    for row_num, row in enumerate(rows, start=2):
         values = [row.get(c, '') for c in header]
         ws.append(values)
         relevance = str(row.get('relevance') or '')
         chain = str(row.get('chainStore') or '').lower() == 'yes'
         if relevance == 'rescued':
             for idx in range(len(values)):
-                ws.cell(row=ws.max_row, column=idx + 1).fill = blue
+                ws.cell(row=row_num, column=idx + 1).fill = blue
         elif chain:
             for idx in range(len(values)):
                 if idx != phone_idx:
-                    ws.cell(row=ws.max_row, column=idx + 1).fill = green
+                    ws.cell(row=row_num, column=idx + 1).fill = green
         if phone_idx is not None:
             phone = str(values[phone_idx] or '').strip()
             if phone:
                 if chain and relevance != 'rescued':
-                    ws.cell(row=ws.max_row, column=phone_idx + 1).fill = green
+                    ws.cell(row=row_num, column=phone_idx + 1).fill = green
             else:
-                ws.cell(row=ws.max_row, column=phone_idx + 1).fill = yellow
+                ws.cell(row=row_num, column=phone_idx + 1).fill = yellow
     for idx, name in enumerate(header, start=1):
         ws.column_dimensions[get_column_letter(idx)].width = widths.get(name, 16)
     ws.freeze_panes = 'A2'

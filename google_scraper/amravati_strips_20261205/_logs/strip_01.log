@@ -15,58 +15,208 @@ Zero-yield guard: stop refinement after 50 split cells with at most 1 new
 shop(s). Base cells always finish.
 Deep-split guard: at z17+, split only when at least 1 fresh in-band place(s) 
 are found.
-profile: C:\Users\nom\.cache\maps-scraper\profile_amravati_strip_w4
-┌─────────────────────────────────────────────────────────────────────────────┐
-│ Browser network/DNS failure                                                 │
-│ Chromium could not resolve or reach Google Maps. This is not a              │
-│ keyword/filter issue.                                                       │
-│                                                                             │
-│ Try these on Windows:                                                       │
-│ 1. Open https://www.google.com/maps in Chrome/Edge.                         │
-│ 2. Run: ipconfig /flushdns                                                  │
-│ 3. Run: nslookup www.google.com                                             │
-│ 4. Disable VPN/proxy/firewall filtering temporarily, then retry.            │
-│ 5. Use Visible mode once to confirm the browser itself can load Google      │
-│ Maps.                                                                       │
-│                                                                             │
-│ Error: Page.goto: net::ERR_INTERNET_DISCONNECTED at https://www.google.com/ │
-│ Call log:                                                                   │
-│   - navigating to "https://www.google.com/", waiting until "commit"         │
-│                                                                             │
-└─────────────────────────────────────────────────────────────────────────────┘
-┌─────────────────────────────────────────────────────────────────────────────┐
-│ GPS grid search                                                             │
-│ Area: custom bounding box                                                   │
-│ BBox: S 20.53900  W 76.62178  N 20.58824  E 78.44951                        │
-│ (5.5 km tall x 190.5 km wide)                                               │
-│ Cells: 1 x 37 = 7 of 37 (polygon-clipped, amravati.geojson) (step 0.05° ≈   │
-│ 5.6 km)                                                                     │
-│ Zoom: auto → 14z                                                            │
-│ Searches: 7 cells x 5 keywords = 35                                         │
-└─────────────────────────────────────────────────────────────────────────────┘
-Cells that hit Google's 120-result cap are split into 4 smaller cells 
-automatically (down to --min-step 0.00125° or --max-zoom 18, whichever comes 
-first).
-Zero-yield guard: stop refinement after 50 split cells with at most 1 new 
-shop(s). Base cells always finish.
-Deep-split guard: at z17+, split only when at least 1 fresh in-band place(s) 
-are found.
-profile: C:\Users\nom\.cache\maps-scraper\profile_amravati_strip_w4
-┌─────────────────────────────────────────────────────────────────────────────┐
-│ Browser network/DNS failure                                                 │
-│ Chromium could not resolve or reach Google Maps. This is not a              │
-│ keyword/filter issue.                                                       │
-│                                                                             │
-│ Try these on Windows:                                                       │
-│ 1. Open https://www.google.com/maps in Chrome/Edge.                         │
-│ 2. Run: ipconfig /flushdns                                                  │
-│ 3. Run: nslookup www.google.com                                             │
-│ 4. Disable VPN/proxy/firewall filtering temporarily, then retry.            │
-│ 5. Use Visible mode once to confirm the browser itself can load Google      │
-│ Maps.                                                                       │
-│                                                                             │
-│ Error: Page.goto: net::ERR_INTERNET_DISCONNECTED at https://www.google.com/ │
-│ Call log:                                                                   │
-│   - navigating to "https://www.google.com/", waiting until "commit"         │
-│                                                                             │
-└─────────────────────────────────────────────────────────────────────────────┘
+profile: C:\Users\Nom\.cache\maps-scraper\profile_amravati_strip_w1
+→ cell phone store @ 20.5636,77.6344 z14
+  ↳ 17 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 1: +0 new | total 0 | 6 queued
+→ cell phone store @ 20.5636,77.6838 z14
+  ↳ 15 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 2: +0 new | total 0 | 5 queued
+→ cell phone store @ 20.5636,77.7332 z14
+  ↳ 15 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 3: +0 new | total 0 | 4 queued
+→ cell phone store @ 20.5636,77.7826 z14
+  ↳ 17 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 4: +0 new | total 0 | 3 queued
+→ cell phone store @ 20.5636,77.8320 z14
+  ↳ 16 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 5: +0 new | total 0 | 2 queued
+→ cell phone store @ 20.5636,77.9308 z14
+  ↳ 16 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 6: +0 new | total 0 | 1 queued
+→ cell phone store @ 20.5636,77.9802 z14
+  ↳ 15 result(s) outside the grid area skipped
+  ↳ 1 result(s) outside the district boundary skipped
+  no places inside the selected area
+  cell 7: +0 new | total 0 | 0 queued
+→ smartphone accessories @ 20.5636,77.6344 z14
+  ↳ 100 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 1: +0 new | total 0 | 6 queued
+→ smartphone accessories @ 20.5636,77.6838 z14
+  ↳ 120 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 2: +0 new | total 0 | 5 queued
+  ↳ cap had only 0 in-band (1 in-district) result(s); not splitting this cell
+→ smartphone accessories @ 20.5636,77.7332 z14
+  ↳ 120 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 3: +0 new | total 0 | 4 queued
+  ↳ cap had only 0 in-band (1 in-district) result(s); not splitting this cell
+→ smartphone accessories @ 20.5636,77.7826 z14
+  ↳ 120 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 4: +0 new | total 0 | 3 queued
+  ↳ cap had only 0 in-band (1 in-district) result(s); not splitting this cell
+→ smartphone accessories @ 20.5636,77.8320 z14
+  ↳ 120 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 5: +0 new | total 0 | 2 queued
+  ↳ cap had only 0 in-band (1 in-district) result(s); not splitting this cell
+→ smartphone accessories @ 20.5636,77.9308 z14
+  ↳ 120 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 6: +0 new | total 0 | 1 queued
+  ↳ cap had only 0 in-band (1 in-district) result(s); not splitting this cell
+→ smartphone accessories @ 20.5636,77.9802 z14
+  ↳ 120 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 7: +0 new | total 0 | 0 queued
+  ↳ cap had only 0 in-band (1 in-district) result(s); not splitting this cell
+→ mobile phone repair shop @ 20.5636,77.6344 z14
+  ↳ 118 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 2 unique places (from 120 cards)
+  Radhakrishna mobile shopee ----------------------------- 100% 0:00:03 0:00:00
+  cell 1: +2 new | total 2 | 6 queued
+  ↳ cap had only 2 in-band (2 in-district) result(s); not splitting this cell
+→ mobile phone repair shop @ 20.5636,77.6838 z14
+  ↳ 117 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 3 unique places (from 120 cards) · 2 already collected
+  Shri Radhekrushana mobile shop & Radhe ----------------- 100% 0:00:02 0:00:00
+  cell 2: +1 new | total 3 | 5 queued
+  ↳ cap had only 3 in-band (3 in-district) result(s); not splitting this cell
+→ mobile phone repair shop @ 20.5636,77.7332 z14
+  ↳ 119 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 1 unique places (from 120 cards)
+  Best mobile shop --------------------------------------- 100% 0:00:03 0:00:00
+  cell 3: +1 new | total 4 | 4 queued
+  ↳ cap had only 1 in-band (1 in-district) result(s); not splitting this cell
+→ mobile phone repair shop @ 20.5636,77.7826 z14
+  ↳ 119 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 1 unique places (from 120 cards) · 1 already collected
+  no new places in this cell
+  cell 4: +0 new | total 4 | 3 queued
+  ↳ cap had only 1 in-band (1 in-district) result(s); not splitting this cell
+→ mobile phone repair shop @ 20.5636,77.8320 z14
+  ↳ 120 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 5: +0 new | total 4 | 2 queued
+  ↳ cap had only 0 in-band (0 in-district) result(s); not splitting this cell
+→ mobile phone repair shop @ 20.5636,77.9308 z14
+  ↳ 118 result(s) outside the grid area skipped
+  ↳ 2 result(s) outside the district boundary skipped
+  no places inside the selected area
+  cell 6: +0 new | total 4 | 1 queued
+  ↳ cap had only 0 in-band (0 in-district) result(s); not splitting this cell
+→ mobile phone repair shop @ 20.5636,77.9802 z14
+  ↳ 99 result(s) outside the grid area skipped
+  ↳ 1 result(s) outside the district boundary skipped
+  no places inside the selected area
+  cell 7: +0 new | total 4 | 0 queued
+→ मोबाईल दुकान @ 20.5636,77.6344 z14
+  ↳ 118 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 2 unique places (from 120 cards) · 1 already collected
+  Radhe Krishna mobile ----------------------------------- 100% 0:00:02 0:00:00
+  cell 1: +1 new | total 5 | 6 queued
+  ↳ cap had only 2 in-band (2 in-district) result(s); not splitting this cell
+→ मोबाईल दुकान @ 20.5636,77.6838 z14
+  ↳ 118 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 2 unique places (from 120 cards) · 2 already collected
+  no new places in this cell
+  cell 2: +0 new | total 5 | 5 queued
+  ↳ cap had only 2 in-band (2 in-district) result(s); not splitting this cell
+→ मोबाईल दुकान @ 20.5636,77.7332 z14
+  ↳ 5 result(s) outside the grid area skipped
+✓ 1 unique places (from 6 cards) · 1 already collected
+  no new places in this cell
+  cell 3: +0 new | total 5 | 4 queued
+→ मोबाईल दुकान @ 20.5636,77.7826 z14
+  ↳ 5 result(s) outside the grid area skipped
+✓ 1 unique places (from 6 cards) · 1 already collected
+  no new places in this cell
+  cell 4: +0 new | total 5 | 3 queued
+→ मोबाईल दुकान @ 20.5636,77.8320 z14
+  ↳ 119 result(s) outside the grid area skipped
+  ↳ 1 result(s) outside the district boundary skipped
+  no places inside the selected area
+  cell 5: +0 new | total 5 | 2 queued
+  ↳ cap had only 0 in-band (1 in-district) result(s); not splitting this cell
+→ मोबाईल दुकान @ 20.5636,77.9308 z14
+  ↳ 9 result(s) outside the grid area skipped
+  ↳ 1 result(s) outside the district boundary skipped
+  no places inside the selected area
+  cell 6: +0 new | total 5 | 1 queued
+→ मोबाईल दुकान @ 20.5636,77.9802 z14
+  ↳ 9 result(s) outside the grid area skipped
+  ↳ 1 result(s) outside the district boundary skipped
+  no places inside the selected area
+  cell 7: +0 new | total 5 | 0 queued
+→ मोबाईल रिपेयरिंग @ 20.5636,77.6344 z14
+  ↳ 120 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 1: +0 new | total 5 | 6 queued
+  ↳ cap had only 0 in-band (0 in-district) result(s); not splitting this cell
+→ मोबाईल रिपेयरिंग @ 20.5636,77.6838 z14
+  ↳ 120 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 2: +0 new | total 5 | 5 queued
+  ↳ cap had only 0 in-band (0 in-district) result(s); not splitting this cell
+→ मोबाईल रिपेयरिंग @ 20.5636,77.7332 z14
+  ↳ 120 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 3: +0 new | total 5 | 4 queued
+  ↳ cap had only 0 in-band (0 in-district) result(s); not splitting this cell
+→ मोबाईल रिपेयरिंग @ 20.5636,77.7826 z14
+  ↳ 120 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 4: +0 new | total 5 | 3 queued
+  ↳ cap had only 0 in-band (0 in-district) result(s); not splitting this cell
+→ मोबाईल रिपेयरिंग @ 20.5636,77.8320 z14
+  ↳ 120 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 5: +0 new | total 5 | 2 queued
+  ↳ cap had only 0 in-band (0 in-district) result(s); not splitting this cell
+→ मोबाईल रिपेयरिंग @ 20.5636,77.9308 z14
+  ↳ 120 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 6: +0 new | total 5 | 1 queued
+  ↳ cap had only 0 in-band (0 in-district) result(s); not splitting this cell
+→ मोबाईल रिपेयरिंग @ 20.5636,77.9802 z14
+  ↳ 120 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 7: +0 new | total 5 | 0 queued
+  ↳ cap had only 0 in-band (0 in-district) result(s); not splitting this cell
+
+Total: 5 scraped → 5 unique (0 dupes removed)
+Grid: 7 initial cells, step 0.05°, 0 cap split(s)
+Filter: intent='mobile' → 2 kept, 3 filtered (category allowlist + junk 
+exclusion; KEEP_ALL=1 to disable)
+top filtered categories:
+  ✗ (none): 2
+  ✗ Auto parts store: 1
+✓ saved 2 → 
+C:\Users\Nom\Evaara-Scraper-\google_scraper\amravati_strips_20261205\strip_01_m
+obile_all.xlsx (shops + filtered_out)
+FILE_PATH: 
+C:\Users\Nom\Evaara-Scraper-\google_scraper\amravati_strips_20261205\strip_01_m
+obile_all.xlsx
+✨ 0 chain-store rows highlighted green | 2 rows with NO phone highlighted 
+yellow

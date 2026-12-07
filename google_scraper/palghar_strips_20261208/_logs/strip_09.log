@@ -1,0 +1,25 @@
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ GPS grid search                                                             │
+│ Area: custom bounding box                                                   │
+│ BBox: S 19.68318  W 72.65261  N 19.73270  E 73.50451                        │
+│ (5.5 km tall x 89.3 km wide)                                                │
+│ Cells: 1 x 18 = 18 of 18 (polygon-clipped, palghar.geojson) (step 0.05° ≈   │
+│ 5.6 km)                                                                     │
+│ Zoom: auto → 14z                                                            │
+│ Searches: 18 cells x 5 keywords = 90                                        │
+└─────────────────────────────────────────────────────────────────────────────┘
+Cells that hit Google's 120-result cap are split into 4 smaller cells 
+automatically (down to --min-step 0.00125° or --max-zoom 18, whichever comes 
+first).
+Zero-yield guard: stop refinement after 50 split cells with at most 1 new 
+shop(s). Base cells always finish.
+Deep-split guard: at z17+, split only when at least 1 fresh in-band place(s) 
+are found.
+profile: C:\Users\Nom\.cache\maps-scraper\profile_palghar_strip_w0
+→ cell phone store @ 19.7079,72.6763 z14
+  ↳ 8 result(s) outside the grid area skipped
+✓ 11 unique places (from 19 cards)
+  Azhari Mobile Surgeon Sales & Repair ------------------- 100% 0:00:20 0:00:00
+  cell 1: +11 new | total 11 | 17 queued
+→ cell phone store @ 19.7079,72.7236 z14
+✓ 18 unique places (from 18 cards) · 10 already collected
