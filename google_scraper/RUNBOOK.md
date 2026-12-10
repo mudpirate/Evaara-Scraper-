@@ -26,6 +26,9 @@ Python: `C:\Users\Nom\AppData\Local\Programs\Python\Python313\python.exe`
 | Merge per-query files (district method) | `python merge_keyword_runs.py <files> --out <file> --polygon maharashtra/polygons/kolhapur.geojson` |
 | Audit non-mobile rows | `python clean_solapur_master.py --in <master> --out <clean>` |
 | Live progress table | `python progress_report.py kolhapur_strips_20261204` |
+| Queue Yavatmal → Beed → Buldhana (full pipeline) | `run_yavatmal_beed_buldhana.cmd 4 20261209` |
+| Recover mobile shops from `filtered_out` | `python recover_filtered_mobile.py --dir <run-dir> --out <district>_mobile_recovered.xlsx` |
+| Combined master (scraped + recovered) | `python build_combined_master.py --district <district>` |
 
 ---
 
@@ -246,6 +249,109 @@ python compare_runs.py `
   --strip-dir nashik_strips_20261204 `
   --out nashik_method_comparison.xlsx
 ```
+
+### 4.5 Queued districts: Yavatmal → Beed → Buldhana (ready to run)
+
+Polygons are already in `maharashtra/polygons/`. Strip counts: **Yavatmal 26,
+Beed 19, Buldhana 30**.
+
+One command, one district at a time, 4 workers:
+
+```powershell
+run_yavatmal_beed_buldhana.cmd 4 20261209
+```
+
+`run_yavatmal_beed_buldhana.ps1` runs each district end to end:
+
+1. **Scrape** with the default profiles (`profile_<district>_strip_w`).
+2. **Retry** every strip with no final workbook using a *fresh* Chrome profile
+   (`profile_<district>_retry1_w`, `...retry2_w`). A stale profile was the
+   cause of the earlier `code=4` "result list never appeared" wall.
+3. **Promote** any remaining non-empty `_partial.xlsx` to its final workbook so
+   checkpoint rows are included (same policy used for Chandrapur/Akola).
+4. **Merge** → `<district>_mobile_all.xlsx`.
+5. **Recover** → `<district>_mobile_recovered.xlsx` (`filtered_out` harvest:
+   `recovered` / `review` / `junk` sheets).
+6. **Combine** → `<district>_mobile_full.xlsx` (scraped rows with
+   `source=scrape` + recovered rows with `source=filtered_recovered`).
+
+Exit codes: `0` finished, `1` setup/network problem or strips still missing,
+`2` captcha (solve it, then rerun — every step is resumable).
+
+Other entry points:
+
+```powershell
+.\run_yavatmal_beed_buldhana.ps1 -DryRun          # show the plan only
+.\run_yavatmal_beed_buldhana.ps1 -Districts beed  # one district
+.\run_yavatmal_beed_buldhana.ps1 -Workers 3       # share the Wi-Fi
+run_yavatmal_strips.cmd                           # single-district launchers
+run_beed_strips.cmd
+run_buldhana_strips.cmd
+```
+
+All use `*_strips_20261209` output folders; pass a different `-RunTag` (or the
+second `.cmd` argument) to start a new batch. Progress:
+`python progress_report.py yavatmal_strips_20261209`.
+
+### 4.6 Sindhudurg (ready to run)
+
+Polygon is already in `maharashtra/polygons/sindhudurg.geojson`. **22 strips**.
+
+```powershell
+run_sindhudurg_queue.cmd 4 20261210     # full pipeline (scrape, retry, merge, recover, combine)
+run_sindhudurg_strips.cmd               # scrape only, 4 workers
+.\run_sindhudurg_queue.ps1 -DryRun      # preview only
+python progress_report.py sindhudurg_strips_20261210
+```
+
+Outputs: `sindhudurg_mobile_all.xlsx`, `sindhudurg_mobile_recovered.xlsx`,
+`sindhudurg_mobile_full.xlsx`. The wrapper reuses
+`run_yavatmal_beed_buldhana.ps1 -Districts sindhudurg`, so behaviour (fresh-
+profile retries, checkpoint promotion, resumability) is identical.
+
+### 4.7 Chained queue: Dharashiv → Ratnagiri → Parbhani → Jalna (after Sindhudurg)
+
+Polygons are already in `maharashtra/polygons/`. Strip counts: **Dharashiv 22,
+Ratnagiri 32, Parbhani 22, Jalna 26** (102 total).
+
+`run_after_sindhudurg_next4.ps1` waits until the `EvaaraSindhudurg` task is no
+longer Running and no sindhudurg python process remains, then runs the four
+districts one by one with the full pipeline (section 4.4/4.5 steps):
+
+```powershell
+run_after_sindhudurg_next4.cmd 4 20261210   # chained, waits for Sindhudurg first
+.\run_after_sindhudurg_next4.ps1 -DryRun    # preview only
+run_dharashiv_strips.cmd                  # single-district scrape-only launchers
+run_ratnagiri_strips.cmd
+run_parbhani_strips.cmd
+run_jalna_strips.cmd
+python progress_report.py dharashiv_strips_20261210
+```
+
+Outputs per district: `<district>_mobile_all.xlsx`,
+`<district>_mobile_recovered.xlsx`, `<district>_mobile_full.xlsx` (tag
+`20261210` folders). Chain log: `_logs\after_sindhudurg_20261210.log`.
+
+### 4.8 Dharashiv incomplete-strip rerun (after Jalna)
+
+Dharashiv strips **01, 10, 11, 12, 21, 22** produced zero rows on
+2026-12-10: the browser died at the first navigation
+(`ERR_INTERNET_DISCONNECTED`, exit code 1) in the main run and both retry
+rounds while the Wi-Fi was down/flapping, so no cell was ever searched
+(no journal, no checkpoint).
+
+`run_after_jalna_dharashiv_rerun.ps1` waits for Jalna (task
+`EvaaraAfterSindhudurgNext4`) to finish, then reruns Dharashiv through the
+queue script: finished strips are skipped, the six missing strips are
+scraped (plus fresh-profile retry rounds, promotion, merge, recovery and
+combined rebuild as usual):
+
+```powershell
+run_after_jalna_dharashiv_rerun.cmd 4 20261210
+.\run_after_jalna_dharashiv_rerun.ps1 -DryRun
+```
+
+Chain log: `_logs\after_jalna_dharashiv_20261210.log`.
 
 
 ---

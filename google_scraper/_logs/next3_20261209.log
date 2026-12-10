@@ -1,0 +1,64 @@
+﻿2026-12-09 01:44:59  ================ next districts queue ================
+2026-12-09 01:44:59  python : C:\Users\nom\AppData\Local\Programs\Python\Python313\python.exe
+2026-12-09 01:44:59  workers: 4   tag: 20261209   retry rounds: 2
+2026-12-09 01:44:59  order  : yavatmal -> beed -> buldhana
+2026-12-09 01:45:02  DISTRICT yavatmal: 26 strips -> C:\Users\nom\Evaara-Scraper-\google_scraper\yavatmal_strips_20261209
+2026-12-09 01:45:02  RUN python run_talukas_5q.py --district yavatmal --workers 4 --out-dir C:\Users\nom\Evaara-Scraper-\google_scraper\yavatmal_strips_20261209
+2026-12-09 07:05:54  DISTRICT yavatmal: main run exit=1
+2026-12-09 07:05:55  RUN python finalize_district.py --dir C:\Users\nom\Evaara-Scraper-\google_scraper\yavatmal_strips_20261209 --strips 26 --promote
+2026-12-09 07:05:55  RUN python merge_taluka_runs.py --dir C:\Users\nom\Evaara-Scraper-\google_scraper\yavatmal_strips_20261209 --out C:\Users\nom\Evaara-Scraper-\google_scraper\yavatmal_mobile_all.xlsx
+2026-12-09 07:05:57  RUN python recover_filtered_mobile.py --dir C:\Users\nom\Evaara-Scraper-\google_scraper\yavatmal_strips_20261209 --out C:\Users\nom\Evaara-Scraper-\google_scraper\yavatmal_mobile_recovered.xlsx
+2026-12-09 07:05:58  RUN python build_combined_master.py --district yavatmal
+2026-12-09 07:05:59  DISTRICT yavatmal: combined master exit=2
+2026-12-09 07:05:59  DISTRICT yavatmal: done (shops=0, phone=0, missing=0)
+2026-12-09 07:06:01  DISTRICT beed: 19 strips -> C:\Users\nom\Evaara-Scraper-\google_scraper\beed_strips_20261209
+2026-12-09 07:06:01  RUN python run_talukas_5q.py --district beed --workers 4 --out-dir C:\Users\nom\Evaara-Scraper-\google_scraper\beed_strips_20261209
+2026-12-09 12:54:22  DISTRICT beed: main run exit=1
+2026-12-09 12:54:22  RUN python finalize_district.py --dir C:\Users\nom\Evaara-Scraper-\google_scraper\beed_strips_20261209 --strips 19 --promote
+2026-12-09 12:54:23  RUN python merge_taluka_runs.py --dir C:\Users\nom\Evaara-Scraper-\google_scraper\beed_strips_20261209 --out C:\Users\nom\Evaara-Scraper-\google_scraper\beed_mobile_all.xlsx
+2026-12-09 12:54:25  RUN python recover_filtered_mobile.py --dir C:\Users\nom\Evaara-Scraper-\google_scraper\beed_strips_20261209 --out C:\Users\nom\Evaara-Scraper-\google_scraper\beed_mobile_recovered.xlsx
+2026-12-09 12:54:26  RUN python build_combined_master.py --district beed
+2026-12-09 12:54:29  DISTRICT beed: combined master exit=0
+2026-12-09 12:54:29  DISTRICT beed: done (shops=1173, phone=759, missing=0)
+2026-12-09 12:54:30  DISTRICT buldhana: 30 strips -> C:\Users\nom\Evaara-Scraper-\google_scraper\buldhana_strips_20261209
+2026-12-09 12:54:30  RUN python run_talukas_5q.py --district buldhana --workers 4 --out-dir C:\Users\nom\Evaara-Scraper-\google_scraper\buldhana_strips_20261209
+2026-12-09 14:16:04  ================ next districts queue ================
+2026-12-09 14:16:04  python : C:\Users\nom\AppData\Local\Programs\Python\Python313\python.exe
+2026-12-09 14:16:04  workers: 4   tag: 20261209   retry rounds: 2
+2026-12-09 14:16:04  order  : buldhana
+2026-12-09 14:16:06  DISTRICT buldhana: 30 strips -> C:\Users\nom\Evaara-Scraper-\google_scraper\buldhana_strips_20261209
+2026-12-09 14:16:06  RUN python run_talukas_5q.py --district buldhana --workers 4 --out-dir C:\Users\nom\Evaara-Scraper-\google_scraper\buldhana_strips_20261209
+2026-12-09 19:15:54  ================ next districts queue ================
+2026-12-09 19:15:54  python : C:\Users\nom\AppData\Local\Programs\Python\Python313\python.exe
+2026-12-09 19:15:54  workers: 4   tag: 20261209   retry rounds: 2
+2026-12-09 19:15:54  order  : buldhana
+2026-12-09 19:15:56  DISTRICT buldhana: 30 strips -> C:\Users\nom\Evaara-Scraper-\google_scraper\buldhana_strips_20261209
+2026-12-09 19:15:56  RUN python run_talukas_5q.py --district buldhana --workers 4 --out-dir C:\Users\nom\Evaara-Scraper-\google_scraper\buldhana_strips_20261209
+2026-12-09 20:25:50  DISTRICT buldhana: main run exit=1
+2026-12-09 20:25:51  DISTRICT buldhana: retry round 1/2 for strip_06,strip_16,strip_23,strip_24
+2026-12-09 20:26:36  RUN python run_talukas_5q.py --district buldhana --workers 4 --only strip_06,strip_16,strip_23,strip_24 --profile-prefix profile_buldhana_retry1_w --out-dir C:\Users\nom\Evaara-Scraper-\google_scraper\buldhana_strips_20261209
+2026-12-09 20:38:46  DISTRICT buldhana: retry round 1 exit=1
+2026-12-09 20:38:47  DISTRICT buldhana: retry round 2/2 for strip_06,strip_16
+2026-12-09 20:39:32  RUN python run_talukas_5q.py --district buldhana --workers 4 --only strip_06,strip_16 --profile-prefix profile_buldhana_retry2_w --out-dir C:\Users\nom\Evaara-Scraper-\google_scraper\buldhana_strips_20261209
+2026-12-09 20:51:39  DISTRICT buldhana: retry round 2 exit=1
+2026-12-09 20:51:40  RUN python finalize_district.py --dir C:\Users\nom\Evaara-Scraper-\google_scraper\buldhana_strips_20261209 --strips 30 --promote
+2026-12-09 20:51:40  RUN python merge_taluka_runs.py --dir C:\Users\nom\Evaara-Scraper-\google_scraper\buldhana_strips_20261209 --out C:\Users\nom\Evaara-Scraper-\google_scraper\buldhana_mobile_all.xlsx
+2026-12-09 20:51:42  RUN python recover_filtered_mobile.py --dir C:\Users\nom\Evaara-Scraper-\google_scraper\buldhana_strips_20261209 --out C:\Users\nom\Evaara-Scraper-\google_scraper\buldhana_mobile_recovered.xlsx
+2026-12-09 20:51:43  RUN python build_combined_master.py --district buldhana
+2026-12-09 20:51:45  DISTRICT buldhana: combined master exit=0
+2026-12-09 20:51:45  DISTRICT buldhana: done (shops=1099, phone=710, missing=0)
+2026-12-09 20:51:45  ================ queue complete ================
+2026-12-09 23:59:01  ================ next districts queue ================
+2026-12-09 23:59:01  python : C:\Users\nom\AppData\Local\Programs\Python\Python313\python.exe
+2026-12-09 23:59:01  workers: 4   tag: 20261209   retry rounds: 2
+2026-12-09 23:59:01  order  : buldhana
+2026-12-09 23:59:03  DISTRICT buldhana: 30 strips -> C:\Users\nom\Evaara-Scraper-\google_scraper\buldhana_strips_20261209
+2026-12-09 23:59:03  RUN python run_talukas_5q.py --district buldhana --workers 4 --out-dir C:\Users\nom\Evaara-Scraper-\google_scraper\buldhana_strips_20261209
+2026-12-10 00:08:36  DISTRICT buldhana: main run exit=1
+2026-12-10 00:08:36  RUN python finalize_district.py --dir C:\Users\nom\Evaara-Scraper-\google_scraper\buldhana_strips_20261209 --strips 30 --promote
+2026-12-10 00:08:37  RUN python merge_taluka_runs.py --dir C:\Users\nom\Evaara-Scraper-\google_scraper\buldhana_strips_20261209 --out C:\Users\nom\Evaara-Scraper-\google_scraper\buldhana_mobile_all.xlsx
+2026-12-10 00:08:39  RUN python recover_filtered_mobile.py --dir C:\Users\nom\Evaara-Scraper-\google_scraper\buldhana_strips_20261209 --out C:\Users\nom\Evaara-Scraper-\google_scraper\buldhana_mobile_recovered.xlsx
+2026-12-10 00:08:41  RUN python build_combined_master.py --district buldhana
+2026-12-10 00:08:43  DISTRICT buldhana: combined master exit=0
+2026-12-10 00:08:43  DISTRICT buldhana: done (shops=1099, phone=710, missing=0)
+2026-12-10 00:08:43  ================ queue complete ================

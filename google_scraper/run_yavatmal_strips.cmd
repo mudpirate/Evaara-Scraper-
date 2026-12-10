@@ -11,7 +11,7 @@ set "PYTHONUTF8=1"
 set "PYTHONIOENCODING=utf-8"
 set "ROOT=%~dp0"
 if "%ROOT:~-1%"=="\" set "ROOT=%ROOT:~0,-1%"
-set "OUT=%ROOT%\yavatmal_strips_20261208"
+set "OUT=%ROOT%\yavatmal_strips_20261209"
 if not exist "%OUT%\_logs" mkdir "%OUT%\_logs"
 cd /d "%ROOT%"
 python run_talukas_5q.py --district yavatmal --workers %WORKERS% --out-dir "%OUT%" >> "%OUT%\_logs\runner.log" 2>&1

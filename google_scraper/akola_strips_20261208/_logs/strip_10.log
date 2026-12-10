@@ -1,0 +1,923 @@
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ GPS grid search                                                             │
+│ Area: custom bounding box                                                   │
+│ BBox: S 20.71304  W 76.69147  N 20.76168  E 77.61995                        │
+│ (5.4 km tall x 96.7 km wide)                                                │
+│ Cells: 1 x 19 = 19 of 19 (polygon-clipped, akola.geojson) (step 0.05° ≈ 5.6 │
+│ km)                                                                         │
+│ Zoom: auto → 14z                                                            │
+│ Searches: 19 cells x 5 keywords = 95                                        │
+└─────────────────────────────────────────────────────────────────────────────┘
+Cells that hit Google's 120-result cap are split into 4 smaller cells 
+automatically (down to --min-step 0.00125° or --max-zoom 18, whichever comes 
+first).
+Zero-yield guard: stop refinement after 50 split cells with at most 1 new 
+shop(s). Base cells always finish.
+Deep-split guard: at z17+, split only when at least 1 fresh in-band place(s) 
+are found.
+profile: C:\Users\nom\.cache\maps-scraper\profile_akola_strip_w1
+→ cell phone store @ 20.7374,76.7159 z14
+  ↳ 120 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 1: +0 new | total 0 | 18 queued
+  ↳ cap had only 0 in-band (0 in-district) result(s); not splitting this cell
+→ cell phone store @ 20.7374,76.7648 z14
+  ↳ 115 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 5 unique places (from 120 cards)
+  Pari Communication ------------------------------------- 100% 0:00:12 0:00:00
+  cell 2: +5 new | total 5 | 17 queued
+  ↳ cap had only 5 in-band (13 in-district) result(s); not splitting this cell
+→ cell phone store @ 20.7374,76.8136 z14
+  ↳ 104 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 14 unique places (from 120 cards) · 3 already collected
+  Pravin Mobile Shoppee Malkapur ------------------------- 100% 0:00:26 0:00:00
+  cell 3: +11 new | total 16 | 16 queued
+  ↳ cap had only 14 in-band (19 in-district) result(s); not splitting this cell
+→ cell phone store @ 20.7374,76.8625 z14
+  ↳ 84 result(s) outside the grid area skipped
+✓ 10 unique places (from 94 cards) · 9 already collected
+  THE BROTHERS MOBILE ------------------------------------ 100% 0:00:08 0:00:00
+  cell 4: +1 new | total 17 | 15 queued
+→ cell phone store @ 20.7374,76.9114 z14
+  ↳ 102 result(s) outside the grid area skipped
+✓ 12 unique places (from 114 cards) · 6 already collected
+  Ganraaj Electronics and Mobile's ----------------------- 100% 0:00:24 0:00:00
+  cell 5: +6 new | total 23 | 14 queued
+→ cell phone store @ 20.7374,76.9602 z14
+  ↳ 27 result(s) outside the grid area skipped
+✓ 53 unique places (from 80 cards) · 10 already collected
+  Alka Battery Charging Center (अलका बॅट ------------------- 100% 0:02:30 0:00:00
+  cell 6: +43 new | total 66 | 13 queued
+→ cell phone store @ 20.7374,77.0091 z14
+  ↳ 54 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 66 unique places (from 120 cards) · 47 already collected
+  Shrikrupa Daily Needs ---------------------------------- 100% 0:01:08 0:00:00
+  cell 7: +19 new | total 85 | 12 queued
+  ↳ 120-result cap (66 in-band, 79 in-district): splitting into 4 sub-cells at 
+zoom 15
+→ cell phone store @ 20.7374,77.0580 z14
+  ↳ 21 result(s) outside the grid area skipped
+✓ 39 unique places (from 60 cards) · 32 already collected
+  Dhanlaxmi Enterprises - Furniture Stor ----------------- 100% 0:00:19 0:00:00
+  cell 8: +7 new | total 92 | 15 queued
+→ cell phone store @ 20.7374,77.1068 z14
+  ↳ 104 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 15 unique places (from 120 cards) · 12 already collected
+  Shivsmruti mobile repairing center --------------------- 100% 0:00:06 0:00:00
+  cell 9: +3 new | total 95 | 14 queued
+  ↳ cap had only 15 in-band (24 in-district) result(s); not splitting this cell
+→ cell phone store @ 20.7374,77.1557 z14
+  ↳ 102 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 18 unique places (from 120 cards) · 17 already collected
+  Shaikh Fardeen Jio ------------------------------------- 100% 0:00:05 0:00:00
+  cell 10: +1 new | total 96 | 13 queued
+  ↳ cap had only 18 in-band (27 in-district) result(s); not splitting this cell
+→ cell phone store @ 20.7374,77.2046 z14
+  ↳ 104 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 15 unique places (from 120 cards) · 15 already collected
+  no new places in this cell
+  cell 11: +0 new | total 96 | 12 queued
+  ↳ cap had only 15 in-band (24 in-district) result(s); not splitting this cell
+→ cell phone store @ 20.7374,77.2534 z14
+  ↳ 107 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 13 unique places (from 120 cards) · 13 already collected
+  no new places in this cell
+  cell 12: +0 new | total 96 | 11 queued
+  ↳ cap had only 13 in-band (22 in-district) result(s); not splitting this cell
+→ cell phone store @ 20.7374,77.3023 z14
+  ↳ 107 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 12 unique places (from 120 cards) · 12 already collected
+  no new places in this cell
+  cell 13: +0 new | total 96 | 10 queued
+  ↳ cap had only 12 in-band (21 in-district) result(s); not splitting this cell
+→ cell phone store @ 20.7374,77.3512 z14
+  ↳ 84 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 36 unique places (from 120 cards) · 5 already collected
+  GLOBAL MOBILE ACCESSORIES ------------------------------ 100% 0:02:42 0:00:00
+  cell 14: +31 new | total 127 | 9 queued
+  ↳ cap had only 36 in-band (45 in-district) result(s); not splitting this cell
+→ cell phone store @ 20.7374,77.4000 z14
+  ↳ 89 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 31 unique places (from 120 cards) · 31 already collected
+  no new places in this cell
+  cell 15: +0 new | total 127 | 8 queued
+  ↳ cap had only 31 in-band (31 in-district) result(s); not splitting this cell
+→ cell phone store @ 20.7374,77.4489 z14
+  ↳ 108 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 12 unique places (from 120 cards) · 11 already collected
+  Om Mobail Shop ---------------------------------------- 100% 0:00:06 0:00:00
+  cell 16: +1 new | total 128 | 7 queued
+  ↳ cap had only 12 in-band (23 in-district) result(s); not splitting this cell
+→ cell phone store @ 20.7374,77.4978 z14
+  ↳ 19 result(s) outside the grid area skipped
+✓ 1 unique places (from 20 cards) · 1 already collected
+  no new places in this cell
+  cell 17: +0 new | total 128 | 6 queued
+→ cell phone store @ 20.7374,77.5467 z14
+  ↳ 19 result(s) outside the grid area skipped
+✓ 1 unique places (from 20 cards)
+  Karam Mobile ---------------------------------------- 100% 0:00:36 0:00:00
+  cell 18: +1 new | total 129 | 5 queued
+→ cell phone store @ 20.7374,77.5955 z14
+  ↳ 19 result(s) outside the grid area skipped
+✓ 1 unique places (from 20 cards) · 1 already collected
+  no new places in this cell
+  cell 19: +0 new | total 129 | 4 queued
+→ cell phone store @ 20.7252,76.9969 z15
+  ↳ 2 result(s) outside the grid area skipped
+✓ 18 unique places (from 20 cards) · 18 already collected
+  no new places in this cell
+  cell 20: +0 new | total 129 | 3 queued
+→ cell phone store @ 20.7252,77.0213 z15
+  ↳ 2 result(s) outside the grid area skipped
+✓ 18 unique places (from 20 cards) · 18 already collected
+  no new places in this cell
+  cell 21: +0 new | total 129 | 2 queued
+→ cell phone store @ 20.7495,76.9969 z15
+  ↳ 11 result(s) outside the grid area skipped
+✓ 9 unique places (from 20 cards) · 9 already collected
+  no new places in this cell
+  cell 22: +0 new | total 129 | 1 queued
+→ cell phone store @ 20.7495,77.0213 z15
+  ↳ 99 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 21 unique places (from 120 cards) · 21 already collected
+  no new places in this cell
+  cell 23: +0 new | total 129 | 0 queued
+  ↳ cap had only 21 in-band (31 in-district) result(s); not splitting this cell
+→ smartphone accessories @ 20.7374,76.7159 z14
+  ↳ 118 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 2 unique places (from 120 cards) · 2 already collected
+  no new places in this cell
+  cell 1: +0 new | total 129 | 18 queued
+  ↳ cap had only 2 in-band (2 in-district) result(s); not splitting this cell
+→ smartphone accessories @ 20.7374,76.7648 z14
+  ↳ 118 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 2 unique places (from 120 cards) · 2 already collected
+  no new places in this cell
+  cell 2: +0 new | total 129 | 17 queued
+  ↳ cap had only 2 in-band (3 in-district) result(s); not splitting this cell
+→ smartphone accessories @ 20.7374,76.8136 z14
+  ↳ 115 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 4 unique places (from 120 cards) · 4 already collected
+  no new places in this cell
+  cell 3: +0 new | total 129 | 16 queued
+  ↳ cap had only 4 in-band (5 in-district) result(s); not splitting this cell
+→ smartphone accessories @ 20.7374,76.8625 z14
+  ↳ 20 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 4: +0 new | total 129 | 15 queued
+→ smartphone accessories @ 20.7374,76.9114 z14
+  ↳ 113 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 7 unique places (from 120 cards) · 5 already collected
+  TechStreet (TS) Electronics ---------------------------- 100% 0:00:10 0:00:00
+  cell 5: +2 new | total 131 | 14 queued
+  ↳ cap had only 7 in-band (9 in-district) result(s); not splitting this cell
+→ smartphone accessories @ 20.7374,76.9602 z14
+  ↳ 95 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 25 unique places (from 120 cards) · 22 already collected
+  Superstar Multi Accessories ---------------------------- 100% 0:00:30 0:00:00
+  cell 6: +3 new | total 134 | 13 queued
+  ↳ cap had only 25 in-band (36 in-district) result(s); not splitting this cell
+→ smartphone accessories @ 20.7374,77.0091 z14
+  ↳ 96 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 24 unique places (from 120 cards) · 24 already collected
+  no new places in this cell
+  cell 7: +0 new | total 134 | 12 queued
+  ↳ cap had only 24 in-band (37 in-district) result(s); not splitting this cell
+→ smartphone accessories @ 20.7374,77.0580 z14
+  ↳ 14 result(s) outside the grid area skipped
+✓ 6 unique places (from 20 cards) · 6 already collected
+  no new places in this cell
+  cell 8: +0 new | total 134 | 11 queued
+→ smartphone accessories @ 20.7374,77.1068 z14
+  ↳ 113 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 7 unique places (from 120 cards) · 7 already collected
+  no new places in this cell
+  cell 9: +0 new | total 134 | 10 queued
+  ↳ cap had only 7 in-band (12 in-district) result(s); not splitting this cell
+→ smartphone accessories @ 20.7374,77.1557 z14
+  ↳ 117 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 3 unique places (from 120 cards) · 3 already collected
+  no new places in this cell
+  cell 10: +0 new | total 134 | 9 queued
+  ↳ cap had only 3 in-band (5 in-district) result(s); not splitting this cell
+→ smartphone accessories @ 20.7374,77.2046 z14
+  ↳ 20 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 11: +0 new | total 134 | 8 queued
+→ smartphone accessories @ 20.7374,77.2534 z14
+  ↳ 118 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 2 unique places (from 120 cards) · 2 already collected
+  no new places in this cell
+  cell 12: +0 new | total 134 | 7 queued
+  ↳ cap had only 2 in-band (3 in-district) result(s); not splitting this cell
+→ smartphone accessories @ 20.7374,77.3023 z14
+  ↳ 19 result(s) outside the grid area skipped
+✓ 1 unique places (from 20 cards) · 1 already collected
+  no new places in this cell
+  cell 13: +0 new | total 134 | 6 queued
+→ smartphone accessories @ 20.7374,77.3512 z14
+  ↳ 17 result(s) outside the grid area skipped
+✓ 3 unique places (from 20 cards) · 3 already collected
+  no new places in this cell
+  cell 14: +0 new | total 134 | 5 queued
+→ smartphone accessories @ 20.7374,77.4000 z14
+  ↳ 16 result(s) outside the grid area skipped
+✓ 4 unique places (from 20 cards) · 3 already collected
+  Haji hussain mobile and accessories sh ----------------- 100% 0:00:15 0:00:00
+  cell 15: +1 new | total 135 | 4 queued
+→ smartphone accessories @ 20.7374,77.4489 z14
+  ↳ 117 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 3 unique places (from 120 cards) · 3 already collected
+  no new places in this cell
+  cell 16: +0 new | total 135 | 3 queued
+  ↳ cap had only 3 in-band (3 in-district) result(s); not splitting this cell
+→ smartphone accessories @ 20.7374,77.4978 z14
+  ↳ 119 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 1 unique places (from 120 cards) · 1 already collected
+  no new places in this cell
+  cell 17: +0 new | total 135 | 2 queued
+  ↳ cap had only 1 in-band (1 in-district) result(s); not splitting this cell
+→ smartphone accessories @ 20.7374,77.5467 z14
+  ↳ 119 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 1 unique places (from 120 cards) · 1 already collected
+  no new places in this cell
+  cell 18: +0 new | total 135 | 1 queued
+  ↳ cap had only 1 in-band (1 in-district) result(s); not splitting this cell
+→ smartphone accessories @ 20.7374,77.5955 z14
+  ↳ 119 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 1 unique places (from 120 cards) · 1 already collected
+  no new places in this cell
+  cell 19: +0 new | total 135 | 0 queued
+  ↳ cap had only 1 in-band (1 in-district) result(s); not splitting this cell
+→ mobile phone repair shop @ 20.7374,76.7159 z14
+  ↳ 120 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 1: +0 new | total 135 | 18 queued
+  ↳ cap had only 0 in-band (0 in-district) result(s); not splitting this cell
+→ mobile phone repair shop @ 20.7374,76.7648 z14
+  ↳ 119 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 1 unique places (from 120 cards) · 1 already collected
+  no new places in this cell
+  cell 2: +0 new | total 135 | 17 queued
+  ↳ cap had only 1 in-band (1 in-district) result(s); not splitting this cell
+→ mobile phone repair shop @ 20.7374,76.8136 z14
+  ↳ 115 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 5 unique places (from 120 cards) · 3 already collected
+  SARKAR MOBILE SHOP ------------------------------------- 100% 0:00:23 0:00:00
+  cell 3: +2 new | total 137 | 16 queued
+  ↳ cap had only 5 in-band (5 in-district) result(s); not splitting this cell
+→ mobile phone repair shop @ 20.7374,76.8625 z14
+  ↳ 116 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 4 unique places (from 120 cards) · 3 already collected
+  Husen sound system ------------------------------------- 100% 0:00:08 0:00:00
+  cell 4: +1 new | total 138 | 15 queued
+  ↳ cap had only 4 in-band (4 in-district) result(s); not splitting this cell
+→ mobile phone repair shop @ 20.7374,76.9114 z14
+  ↳ 118 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 2 unique places (from 120 cards) · 2 already collected
+  no new places in this cell
+  cell 5: +0 new | total 138 | 14 queued
+  ↳ cap had only 2 in-band (3 in-district) result(s); not splitting this cell
+→ mobile phone repair shop @ 20.7374,76.9602 z14
+  ↳ 74 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 46 unique places (from 120 cards) · 16 already collected
+  ANAYA MOBILE SHOP AKOLA -------------------------------- 100% 0:01:52 0:00:00
+  cell 6: +30 new | total 168 | 13 queued
+  ↳ 120-result cap (46 in-band, 61 in-district): splitting into 4 sub-cells at 
+zoom 15
+→ mobile phone repair shop @ 20.7374,77.0091 z14
+  ↳ 62 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 58 unique places (from 120 cards) · 50 already collected
+  Samtech Computers -------------------------------------- 100% 0:00:41 0:00:00
+  cell 7: +8 new | total 176 | 16 queued
+  ↳ 120-result cap (58 in-band, 80 in-district): splitting into 4 sub-cells at 
+zoom 15
+→ mobile phone repair shop @ 20.7374,77.0580 z14
+  ↳ 95 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 25 unique places (from 120 cards) · 24 already collected
+  RANA MOBILE ---------------------------------------- 100% 0:00:12 0:00:00
+  cell 8: +1 new | total 177 | 19 queued
+  ↳ cap had only 25 in-band (38 in-district) result(s); not splitting this cell
+→ mobile phone repair shop @ 20.7374,77.1068 z14
+  ↳ 119 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 1 unique places (from 120 cards)
+  STAR MOBILE & ELECTRONICS ------------------------------ 100% 0:00:04 0:00:00
+  cell 9: +1 new | total 178 | 18 queued
+  ↳ cap had only 1 in-band (4 in-district) result(s); not splitting this cell
+→ mobile phone repair shop @ 20.7374,77.1557 z14
+  ↳ 118 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 2 unique places (from 120 cards) · 1 already collected
+  Mauli Mobile Shop -------------------------------------- 100% 0:00:04 0:00:00
+  cell 10: +1 new | total 179 | 17 queued
+  ↳ cap had only 2 in-band (2 in-district) result(s); not splitting this cell
+→ mobile phone repair shop @ 20.7374,77.2046 z14
+  ↳ 19 result(s) outside the grid area skipped
+✓ 1 unique places (from 20 cards)
+  Shubham Mobile Shop ------------------------------------ 100% 0:00:22 0:00:00
+  cell 11: +1 new | total 180 | 16 queued
+→ mobile phone repair shop @ 20.7374,77.2534 z14
+  ↳ 119 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 1 unique places (from 120 cards) · 1 already collected
+  no new places in this cell
+  cell 12: +0 new | total 180 | 15 queued
+  ↳ cap had only 1 in-band (1 in-district) result(s); not splitting this cell
+→ mobile phone repair shop @ 20.7374,77.3023 z14
+  ↳ 118 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 2 unique places (from 120 cards) · 1 already collected
+  Shree mouli mobile repairing --------------------------- 100% 0:00:06 0:00:00
+  cell 13: +1 new | total 181 | 14 queued
+  ↳ cap had only 2 in-band (2 in-district) result(s); not splitting this cell
+→ mobile phone repair shop @ 20.7374,77.3512 z14
+  ↳ 108 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 12 unique places (from 120 cards) · 3 already collected
+  SHRI SATGURU REPAIRING AND ACCESSORIES ----------------- 100% 0:00:21 0:00:00
+  cell 14: +9 new | total 190 | 13 queued
+  ↳ cap had only 12 in-band (12 in-district) result(s); not splitting this cell
+→ mobile phone repair shop @ 20.7374,77.4000 z14
+  ↳ 109 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 11 unique places (from 120 cards) · 11 already collected
+  no new places in this cell
+  cell 15: +0 new | total 190 | 12 queued
+  ↳ cap had only 11 in-band (11 in-district) result(s); not splitting this cell
+→ mobile phone repair shop @ 20.7374,77.4489 z14
+  ↳ 120 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 16: +0 new | total 190 | 11 queued
+  ↳ cap had only 0 in-band (2 in-district) result(s); not splitting this cell
+→ mobile phone repair shop @ 20.7374,77.4978 z14
+  ↳ 120 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 17: +0 new | total 190 | 10 queued
+  ↳ cap had only 0 in-band (2 in-district) result(s); not splitting this cell
+→ mobile phone repair shop @ 20.7374,77.5467 z14
+  ↳ 120 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 18: +0 new | total 190 | 9 queued
+  ↳ cap had only 0 in-band (0 in-district) result(s); not splitting this cell
+→ mobile phone repair shop @ 20.7374,77.5955 z14
+  ↳ 120 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 19: +0 new | total 190 | 8 queued
+  ↳ cap had only 0 in-band (0 in-district) result(s); not splitting this cell
+→ mobile phone repair shop @ 20.7252,76.9480 z15
+  ↳ 116 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 4 unique places (from 120 cards) · 4 already collected
+  no new places in this cell
+  cell 20: +0 new | total 190 | 7 queued
+  ↳ cap had only 4 in-band (5 in-district) result(s); not splitting this cell
+→ mobile phone repair shop @ 20.7252,76.9725 z15
+  ↳ 9 result(s) outside the grid area skipped
+✓ 11 unique places (from 20 cards) · 11 already collected
+  no new places in this cell
+  cell 21: +0 new | total 190 | 6 queued
+→ mobile phone repair shop @ 20.7495,76.9480 z15
+  ↳ 120 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 22: +0 new | total 190 | 5 queued
+  ↳ cap had only 0 in-band (1 in-district) result(s); not splitting this cell
+→ mobile phone repair shop @ 20.7495,76.9725 z15
+  ↳ 111 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 9 unique places (from 120 cards) · 9 already collected
+  no new places in this cell
+  cell 23: +0 new | total 190 | 4 queued
+  ↳ cap had only 9 in-band (10 in-district) result(s); not splitting this cell
+→ mobile phone repair shop @ 20.7252,76.9969 z15
+  ↳ 63 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 57 unique places (from 120 cards) · 57 already collected
+  no new places in this cell
+  cell 24: +0 new | total 190 | 3 queued
+  ↳ 120-result cap (57 in-band, 72 in-district): splitting into 4 sub-cells at 
+zoom 16
+→ mobile phone repair shop @ 20.7252,77.0213 z15
+  ↳ 67 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 53 unique places (from 120 cards) · 53 already collected
+  no new places in this cell
+  cell 25: +0 new | total 190 | 6 queued
+  ↳ 120-result cap (53 in-band, 67 in-district): splitting into 4 sub-cells at 
+zoom 16
+→ mobile phone repair shop @ 20.7495,76.9969 z15
+  ↳ 109 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 11 unique places (from 120 cards) · 11 already collected
+  no new places in this cell
+  cell 26: +0 new | total 190 | 9 queued
+  ↳ cap had only 11 in-band (12 in-district) result(s); not splitting this cell
+→ mobile phone repair shop @ 20.7495,77.0213 z15
+  ↳ 109 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 11 unique places (from 120 cards) · 11 already collected
+  no new places in this cell
+  cell 27: +0 new | total 190 | 8 queued
+  ↳ cap had only 11 in-band (12 in-district) result(s); not splitting this cell
+→ mobile phone repair shop @ 20.7191,76.9908 z16
+  ↳ 8 result(s) outside the grid area skipped
+✓ 12 unique places (from 20 cards) · 12 already collected
+  no new places in this cell
+  cell 28: +0 new | total 190 | 7 queued
+→ mobile phone repair shop @ 20.7191,77.0030 z16
+  ↳ 71 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 49 unique places (from 120 cards) · 49 already collected
+  no new places in this cell
+  cell 29: +0 new | total 190 | 6 queued
+  ↳ 120-result cap (49 in-band, 60 in-district): splitting into 4 sub-cells at 
+zoom 17
+→ mobile phone repair shop @ 20.7313,76.9908 z16
+  ↳ 102 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 18 unique places (from 120 cards) · 18 already collected
+  no new places in this cell
+  cell 30: +0 new | total 190 | 9 queued
+  ↳ cap had only 18 in-band (19 in-district) result(s); not splitting this cell
+→ mobile phone repair shop @ 20.7313,77.0030 z16
+  ↳ 16 result(s) outside the grid area skipped
+✓ 4 unique places (from 20 cards) · 4 already collected
+  no new places in this cell
+  cell 31: +0 new | total 190 | 8 queued
+→ mobile phone repair shop @ 20.7191,77.0152 z16
+  ↳ 10 result(s) outside the grid area skipped
+✓ 10 unique places (from 20 cards) · 10 already collected
+  no new places in this cell
+  cell 32: +0 new | total 190 | 7 queued
+→ mobile phone repair shop @ 20.7191,77.0274 z16
+  ↳ 13 result(s) outside the grid area skipped
+✓ 7 unique places (from 20 cards) · 7 already collected
+  no new places in this cell
+  cell 33: +0 new | total 190 | 6 queued
+→ mobile phone repair shop @ 20.7313,77.0152 z16
+  ↳ 104 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 16 unique places (from 120 cards) · 16 already collected
+  no new places in this cell
+  cell 34: +0 new | total 190 | 5 queued
+  ↳ cap had only 16 in-band (18 in-district) result(s); not splitting this cell
+→ mobile phone repair shop @ 20.7313,77.0274 z16
+  ↳ 110 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 10 unique places (from 120 cards) · 10 already collected
+  no new places in this cell
+  cell 35: +0 new | total 190 | 4 queued
+  ↳ cap had only 10 in-band (12 in-district) result(s); not splitting this cell
+→ mobile phone repair shop @ 20.7161,76.9999 z17
+  ↳ 7 result(s) outside the grid area skipped
+✓ 13 unique places (from 20 cards) · 13 already collected
+  no new places in this cell
+  cell 36: +0 new | total 190 | 3 queued
+→ mobile phone repair shop @ 20.7161,77.0061 z17
+  ↳ 9 result(s) outside the grid area skipped
+✓ 11 unique places (from 20 cards) · 11 already collected
+  no new places in this cell
+  cell 37: +0 new | total 190 | 2 queued
+→ mobile phone repair shop @ 20.7222,76.9999 z17
+  ↳ 14 result(s) outside the grid area skipped
+✓ 6 unique places (from 20 cards) · 6 already collected
+  no new places in this cell
+  cell 38: +0 new | total 190 | 1 queued
+→ mobile phone repair shop @ 20.7222,77.0061 z17
+  ↳ 14 result(s) outside the grid area skipped
+✓ 6 unique places (from 20 cards) · 6 already collected
+  no new places in this cell
+  cell 39: +0 new | total 190 | 0 queued
+→ मोबाईल दुकान @ 20.7374,76.7159 z14
+  ↳ 119 result(s) outside the grid area skipped
+  ↳ 1 result(s) outside the district boundary skipped
+  no places inside the selected area
+  cell 1: +0 new | total 190 | 18 queued
+  ↳ cap had only 0 in-band (1 in-district) result(s); not splitting this cell
+→ मोबाईल दुकान @ 20.7374,76.7648 z14
+  ↳ 20 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 2: +0 new | total 190 | 17 queued
+→ मोबाईल दुकान @ 20.7374,76.8136 z14
+  ↳ 111 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 9 unique places (from 120 cards) · 6 already collected
+  Paras Corner, Paras ------------------------------------ 100% 0:00:34 0:00:00
+  cell 3: +3 new | total 193 | 16 queued
+  ↳ cap had only 9 in-band (10 in-district) result(s); not splitting this cell
+→ मोबाईल दुकान @ 20.7374,76.8625 z14
+  ↳ 111 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 9 unique places (from 120 cards) · 9 already collected
+  no new places in this cell
+  cell 4: +0 new | total 193 | 15 queued
+  ↳ cap had only 9 in-band (11 in-district) result(s); not splitting this cell
+→ मोबाईल दुकान @ 20.7374,76.9114 z14
+  ↳ 112 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 8 unique places (from 120 cards) · 7 already collected
+  Radhakrishna mobile shop and janral st ----------------- 100% 0:00:05 0:00:00
+  cell 5: +1 new | total 194 | 14 queued
+  ↳ cap had only 8 in-band (12 in-district) result(s); not splitting this cell
+→ मोबाईल दुकान @ 20.7374,76.9602 z14
+  ↳ 23 result(s) outside the grid area skipped
+✓ 50 unique places (from 74 cards) · 38 already collected
+  Mobile Marketing --------------------------------------- 100% 0:00:25 0:00:00
+  cell 6: +12 new | total 206 | 13 queued
+→ मोबाईल दुकान @ 20.7374,77.0091 z14
+  ↳ 28 result(s) outside the grid area skipped
+✓ 72 unique places (from 101 cards) · 63 already collected
+  गुरुनानक मोबाईल रिपैरिंग सेंटर ------------------------------------ 100% 0:00:19 0:00:00
+  cell 7: +9 new | total 215 | 12 queued
+→ मोबाईल दुकान @ 20.7374,77.0580 z14
+  ↳ 61 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 59 unique places (from 120 cards) · 43 already collected
+  Shree Mobile Gallary ----------------------------------- 100% 0:01:07 0:00:00
+  cell 8: +16 new | total 231 | 11 queued
+  ↳ 120-result cap (59 in-band, 81 in-district): splitting into 4 sub-cells at 
+zoom 15
+→ मोबाईल दुकान @ 20.7374,77.1068 z14
+  ↳ 108 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 12 unique places (from 120 cards) · 9 already collected
+  Payal Mobile Shopee ------------------------------------ 100% 0:00:14 0:00:00
+  cell 9: +3 new | total 234 | 14 queued
+  ↳ cap had only 12 in-band (20 in-district) result(s); not splitting this cell
+→ मोबाईल दुकान @ 20.7374,77.1557 z14
+  ↳ 102 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 17 unique places (from 120 cards) · 9 already collected
+  Deepa Dresses (Dayma) ---------------------------------- 100% 0:00:48 0:00:00
+  cell 10: +8 new | total 242 | 13 queued
+  ↳ cap had only 17 in-band (22 in-district) result(s); not splitting this cell
+→ मोबाईल दुकान @ 20.7374,77.2046 z14
+  ↳ 72 result(s) outside the grid area skipped
+✓ 2 unique places (from 74 cards) · 2 already collected
+  no new places in this cell
+  cell 11: +0 new | total 242 | 12 queued
+→ मोबाईल दुकान @ 20.7374,77.2534 z14
+  ↳ 16 result(s) outside the grid area skipped
+✓ 1 unique places (from 17 cards) · 1 already collected
+  no new places in this cell
+  cell 12: +0 new | total 242 | 11 queued
+→ मोबाईल दुकान @ 20.7374,77.3023 z14
+  ↳ 20 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 13: +0 new | total 242 | 10 queued
+→ मोबाईल दुकान @ 20.7374,77.3512 z14
+  ↳ 55 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 65 unique places (from 120 cards) · 38 already collected
+  Hidden cafe ---------------------------------------- 100% 0:01:17 0:00:00
+  cell 14: +27 new | total 269 | 9 queued
+  ↳ 120-result cap (65 in-band, 69 in-district): splitting into 4 sub-cells at 
+zoom 15
+→ मोबाईल दुकान @ 20.7374,77.4000 z14
+  ↳ 62 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 58 unique places (from 120 cards) · 57 already collected
+  B.M.BATTERY ---------------------------------------- 100% 0:00:04 0:00:00
+  cell 15: +1 new | total 270 | 12 queued
+  ↳ 120-result cap (58 in-band, 60 in-district): splitting into 4 sub-cells at 
+zoom 15
+→ मोबाईल दुकान @ 20.7374,77.4489 z14
+  ↳ 92 result(s) outside the grid area skipped
+✓ 2 unique places (from 94 cards) · 2 already collected
+  no new places in this cell
+  cell 16: +0 new | total 270 | 15 queued
+→ मोबाईल दुकान @ 20.7374,77.4978 z14
+  ↳ 72 result(s) outside the grid area skipped
+✓ 2 unique places (from 74 cards) · 1 already collected
+  BHAVESH MOBILE भावेश मोबाईल -------------------------------- 100% 0:00:07 0:00:00
+  cell 17: +1 new | total 271 | 14 queued
+→ मोबाईल दुकान @ 20.7374,77.5467 z14
+  ↳ 8 result(s) outside the grid area skipped
+✓ 1 unique places (from 9 cards) · 1 already collected
+  no new places in this cell
+  cell 18: +0 new | total 271 | 13 queued
+→ मोबाईल दुकान @ 20.7374,77.5955 z14
+  ↳ 6 result(s) outside the grid area skipped
+✓ 1 unique places (from 7 cards) · 1 already collected
+  no new places in this cell
+  cell 19: +0 new | total 271 | 12 queued
+→ मोबाईल दुकान @ 20.7252,77.0458 z15
+  ↳ 81 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 38 unique places (from 120 cards) · 29 already collected
+  Jangid Glass and fabrication --------------------------- 100% 0:01:00 0:00:00
+  cell 20: +9 new | total 280 | 11 queued
+  ↳ cap had only 38 in-band (47 in-district) result(s); not splitting this cell
+→ मोबाईल दुकान @ 20.7252,77.0702 z15
+  ↳ 54 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 21: +0 new | total 280 | 10 queued
+→ मोबाईल दुकान @ 20.7495,77.0458 z15
+  ↳ 107 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 13 unique places (from 120 cards) · 13 already collected
+  no new places in this cell
+  cell 22: +0 new | total 280 | 9 queued
+  ↳ cap had only 13 in-band (19 in-district) result(s); not splitting this cell
+→ मोबाईल दुकान @ 20.7495,77.0702 z15
+  ↳ 112 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 8 unique places (from 120 cards) · 8 already collected
+  no new places in this cell
+  cell 23: +0 new | total 280 | 8 queued
+  ↳ cap had only 8 in-band (15 in-district) result(s); not splitting this cell
+→ मोबाईल दुकान @ 20.7252,77.3390 z15
+  ↳ 12 result(s) outside the grid area skipped
+✓ 8 unique places (from 20 cards) · 8 already collected
+  no new places in this cell
+  cell 24: +0 new | total 280 | 7 queued
+→ मोबाईल दुकान @ 20.7252,77.3634 z15
+  ↳ 6 result(s) outside the grid area skipped
+✓ 14 unique places (from 20 cards) · 14 already collected
+  no new places in this cell
+  cell 25: +0 new | total 280 | 6 queued
+→ मोबाईल दुकान @ 20.7495,77.3390 z15
+  ↳ 10 result(s) outside the grid area skipped
+✓ 10 unique places (from 20 cards) · 10 already collected
+  no new places in this cell
+  cell 26: +0 new | total 280 | 5 queued
+→ मोबाईल दुकान @ 20.7495,77.3634 z15
+  ↳ 5 result(s) outside the grid area skipped
+✓ 15 unique places (from 20 cards) · 15 already collected
+  no new places in this cell
+  cell 27: +0 new | total 280 | 4 queued
+→ मोबाईल दुकान @ 20.7252,77.3878 z15
+  ↳ 85 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 35 unique places (from 120 cards) · 33 already collected
+  Jagdamba Mobile Shop ----------------------------------- 100% 0:00:56 0:00:00
+  cell 28: +2 new | total 282 | 3 queued
+  ↳ cap had only 35 in-band (37 in-district) result(s); not splitting this cell
+→ मोबाईल दुकान @ 20.7252,77.4123 z15
+  ↳ 20 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 29: +0 new | total 282 | 2 queued
+→ मोबाईल दुकान @ 20.7495,77.3878 z15
+  ↳ 92 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 28 unique places (from 120 cards) · 28 already collected
+  no new places in this cell
+  cell 30: +0 new | total 282 | 1 queued
+  ↳ cap had only 28 in-band (30 in-district) result(s); not splitting this cell
+→ मोबाईल दुकान @ 20.7495,77.4123 z15
+  ↳ 114 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 6 unique places (from 120 cards) · 6 already collected
+  no new places in this cell
+  cell 31: +0 new | total 282 | 0 queued
+  ↳ cap had only 6 in-band (8 in-district) result(s); not splitting this cell
+→ मोबाईल रिपेयरिंग @ 20.7374,76.7159 z14
+  ↳ 120 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 1: +0 new | total 282 | 18 queued
+  ↳ cap had only 0 in-band (0 in-district) result(s); not splitting this cell
+→ मोबाईल रिपेयरिंग @ 20.7374,76.7648 z14
+  ↳ 118 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 2 unique places (from 120 cards) · 1 already collected
+  Amol Mobile repairing ---------------------------------- 100% 0:00:06 0:00:00
+  cell 2: +1 new | total 283 | 17 queued
+  ↳ cap had only 2 in-band (2 in-district) result(s); not splitting this cell
+→ मोबाईल रिपेयरिंग @ 20.7374,76.8136 z14
+  ↳ 117 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 3 unique places (from 120 cards) · 3 already collected
+  no new places in this cell
+  cell 3: +0 new | total 283 | 16 queued
+  ↳ cap had only 3 in-band (3 in-district) result(s); not splitting this cell
+→ मोबाईल रिपेयरिंग @ 20.7374,76.8625 z14
+  ↳ 117 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 3 unique places (from 120 cards) · 3 already collected
+  no new places in this cell
+  cell 4: +0 new | total 283 | 15 queued
+  ↳ cap had only 3 in-band (3 in-district) result(s); not splitting this cell
+→ मोबाईल रिपेयरिंग @ 20.7374,76.9114 z14
+  ↳ 117 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 3 unique places (from 120 cards) · 2 already collected
+  Phoenix Mobile Repairing center ------------------------ 100% 0:00:05 0:00:00
+  cell 5: +1 new | total 284 | 14 queued
+  ↳ cap had only 3 in-band (3 in-district) result(s); not splitting this cell
+→ मोबाईल रिपेयरिंग @ 20.7374,76.9602 z14
+  ↳ 96 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 24 unique places (from 120 cards) · 14 already collected
+  Shri Gajanan Mobile Repairing -------------------------- 100% 0:00:23 0:00:00
+  cell 6: +10 new | total 294 | 13 queued
+  ↳ cap had only 24 in-band (31 in-district) result(s); not splitting this cell
+→ मोबाईल रिपेयरिंग @ 20.7374,77.0091 z14
+  ↳ 68 result(s) outside the grid area skipped
+✓ 12 unique places (from 80 cards) · 12 already collected
+  no new places in this cell
+  cell 7: +0 new | total 294 | 12 queued
+→ मोबाईल रिपेयरिंग @ 20.7374,77.0580 z14
+  ↳ 108 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 12 unique places (from 120 cards) · 11 already collected
+  Mobilewala sels and repairing -------------------------- 100% 0:00:04 0:00:00
+  cell 8: +1 new | total 295 | 11 queued
+  ↳ cap had only 12 in-band (23 in-district) result(s); not splitting this cell
+→ मोबाईल रिपेयरिंग @ 20.7374,77.1068 z14
+  ↳ 119 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 1 unique places (from 120 cards) · 1 already collected
+  no new places in this cell
+  cell 9: +0 new | total 295 | 10 queued
+  ↳ cap had only 1 in-band (3 in-district) result(s); not splitting this cell
+→ मोबाईल रिपेयरिंग @ 20.7374,77.1557 z14
+  ↳ 100 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 10: +0 new | total 295 | 9 queued
+→ मोबाईल रिपेयरिंग @ 20.7374,77.2046 z14
+  ↳ 118 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 2 unique places (from 120 cards) · 2 already collected
+  no new places in this cell
+  cell 11: +0 new | total 295 | 8 queued
+  ↳ cap had only 2 in-band (2 in-district) result(s); not splitting this cell
+→ मोबाईल रिपेयरिंग @ 20.7374,77.2534 z14
+  ↳ 116 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 4 unique places (from 120 cards) · 3 already collected
+  Mahalaxmi Mobile Repairing Shop ------------------------ 100% 0:00:02 0:00:00
+  cell 12: +1 new | total 296 | 7 queued
+  ↳ cap had only 4 in-band (4 in-district) result(s); not splitting this cell
+→ मोबाईल रिपेयरिंग @ 20.7374,77.3023 z14
+  ↳ 115 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 5 unique places (from 120 cards) · 2 already collected
+  SANDIP MOBILE REPAIRING CENTER ------------------------- 100% 0:00:06 0:00:00
+  cell 13: +3 new | total 299 | 6 queued
+  ↳ cap had only 5 in-band (5 in-district) result(s); not splitting this cell
+→ मोबाईल रिपेयरिंग @ 20.7374,77.3512 z14
+  ↳ 112 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 8 unique places (from 120 cards) · 8 already collected
+  no new places in this cell
+  cell 14: +0 new | total 299 | 5 queued
+  ↳ cap had only 8 in-band (8 in-district) result(s); not splitting this cell
+→ मोबाईल रिपेयरिंग @ 20.7374,77.4000 z14
+  ↳ 8 result(s) outside the grid area skipped
+✓ 2 unique places (from 10 cards) · 2 already collected
+  no new places in this cell
+  cell 15: +0 new | total 299 | 4 queued
+→ मोबाईल रिपेयरिंग @ 20.7374,77.4489 z14
+  ↳ 118 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 2 unique places (from 120 cards) · 2 already collected
+  no new places in this cell
+  cell 16: +0 new | total 299 | 3 queued
+  ↳ cap had only 2 in-band (3 in-district) result(s); not splitting this cell
+→ मोबाईल रिपेयरिंग @ 20.7374,77.4978 z14
+  ↳ 119 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 1 unique places (from 120 cards) · 1 already collected
+  no new places in this cell
+  cell 17: +0 new | total 299 | 2 queued
+  ↳ cap had only 1 in-band (2 in-district) result(s); not splitting this cell
+→ मोबाईल रिपेयरिंग @ 20.7374,77.5467 z14
+  ↳ 120 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 18: +0 new | total 299 | 1 queued
+  ↳ cap had only 0 in-band (0 in-district) result(s); not splitting this cell
+→ मोबाईल रिपेयरिंग @ 20.7374,77.5955 z14
+  ↳ 120 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 19: +0 new | total 299 | 0 queued
+  ↳ cap had only 0 in-band (0 in-district) result(s); not splitting this cell
+
+Total: 299 scraped → 299 unique (0 dupes removed)
+Grid: 19 initial cells, step 0.05°, 9 cap split(s)
+Filter: intent='mobile' → 193 kept, 106 filtered (category allowlist + junk 
+exclusion; KEEP_ALL=1 to disable)
+top filtered categories:
+  ✗ (none): 42
+  ✗ General store: 9
+  ✗ Computer store: 4
+  ✗ Furniture store: 3
+  ✗ Store: 3
+  ✗ Grocery store: 3
+  ✗ Hardware store: 3
+  ✗ Men's clothing store: 3
+✓ saved 193 → 
+C:\Users\nom\Evaara-Scraper-\google_scraper\akola_strips_20261208\strip_10_mobi
+le_all.xlsx (shops + filtered_out)
+FILE_PATH: 
+C:\Users\nom\Evaara-Scraper-\google_scraper\akola_strips_20261208\strip_10_mobi
+le_all.xlsx
+✨ 6 chain-store rows highlighted green | 49 rows with NO phone highlighted 
+yellow
