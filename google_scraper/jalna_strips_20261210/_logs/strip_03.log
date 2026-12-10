@@ -1,0 +1,65 @@
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ GPS grid search                                                             │
+│ Area: custom bounding box                                                   │
+│ BBox: S 19.37551  W 75.58538  N 19.42491  E 76.53461                        │
+│ (5.5 km tall x 99.7 km wide)                                                │
+│ Cells: 1 x 19 = 15 of 19 (polygon-clipped, jalna.geojson) (step 0.05° ≈ 5.6 │
+│ km)                                                                         │
+│ Zoom: auto → 14z                                                            │
+│ Searches: 15 cells x 5 keywords = 75                                        │
+└─────────────────────────────────────────────────────────────────────────────┘
+Cells that hit Google's 120-result cap are split into 4 smaller cells 
+automatically (down to --min-step 0.00125° or --max-zoom 18, whichever comes 
+first).
+Zero-yield guard: stop refinement after 50 split cells with at most 1 new 
+shop(s). Base cells always finish.
+Deep-split guard: at z17+, split only when at least 1 fresh in-band place(s) 
+are found.
+profile: C:\Users\nom\.cache\maps-scraper\profile_jalna_strip_w3
+→ cell phone store @ 19.4002,75.6104 z14
+  ↳ 113 result(s) outside the grid area skipped
+✓ 1 unique places (from 114 cards)
+  Shinde Shop ---------------------------------------- 100% 0:00:03 0:00:00
+  cell 1: +1 new | total 1 | 14 queued
+→ cell phone store @ 19.4002,75.6603 z14
+  ↳ 71 result(s) outside the grid area skipped
+✓ 3 unique places (from 74 cards) · 1 already collected
+  Sahara Mobile & General -------------------------------- 100% 0:00:04 0:00:00
+  cell 2: +2 new | total 3 | 13 queued
+→ cell phone store @ 19.4002,75.7103 z14
+  ↳ 115 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 5 unique places (from 120 cards) · 2 already collected
+  Kalyani Enterprises ------------------------------------ 100% 0:00:10 0:00:00
+  cell 3: +3 new | total 6 | 12 queued
+  ↳ cap had only 5 in-band (24 in-district) result(s); not splitting this cell
+→ cell phone store @ 19.4002,75.7602 z14
+  ↳ 89 result(s) outside the grid area skipped
+✓ 5 unique places (from 94 cards) · 4 already collected
+  SAEE MOBILE SHOPEE ------------------------------------- 100% 0:00:04 0:00:00
+  cell 4: +1 new | total 7 | 11 queued
+→ cell phone store @ 19.4002,75.8102 z14
+  ↳ 72 result(s) outside the grid area skipped
+✓ 2 unique places (from 74 cards) · 1 already collected
+  Ramesh Pingale ---------------------------------------- 100% 0:00:03 0:00:00
+  cell 5: +1 new | total 8 | 10 queued
+→ cell phone store @ 19.4002,75.8602 z14
+  ↳ 99 result(s) outside the grid area skipped
+✓ 1 unique places (from 100 cards) · 1 already collected
+  no new places in this cell
+  cell 6: +0 new | total 8 | 9 queued
+→ cell phone store @ 19.4002,75.9101 z14
+  ↳ 60 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 7: +0 new | total 8 | 8 queued
+→ cell phone store @ 19.4002,75.9601 z14
+  ↳ 59 result(s) outside the grid area skipped
+✓ 1 unique places (from 60 cards)
+  Vinayak Mobile And CSC Service ------------------------- 100% 0:00:04 0:00:00
+  cell 8: +1 new | total 9 | 7 queued
+→ cell phone store @ 19.4002,76.0100 z14
+  ↳ 114 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 6 unique places (from 120 cards) · 1 already collected

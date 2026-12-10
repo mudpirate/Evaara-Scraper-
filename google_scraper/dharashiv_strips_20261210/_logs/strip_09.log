@@ -1,0 +1,246 @@
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ GPS grid search                                                             │
+│ Area: custom bounding box                                                   │
+│ BBox: S 18.02583  W 75.28540  N 18.07386  E 76.79079                        │
+│ (5.3 km tall x 159.3 km wide)                                               │
+│ Cells: 1 x 31 = 14 of 31 (polygon-clipped, dharashiv.geojson) (step 0.05° ≈ │
+│ 5.6 km)                                                                     │
+│ Zoom: auto → 14z                                                            │
+│ Searches: 14 cells x 5 keywords = 70                                        │
+└─────────────────────────────────────────────────────────────────────────────┘
+Cells that hit Google's 120-result cap are split into 4 smaller cells 
+automatically (down to --min-step 0.00125° or --max-zoom 18, whichever comes 
+first).
+Zero-yield guard: stop refinement after 50 split cells with at most 1 new 
+shop(s). Base cells always finish.
+Deep-split guard: at z17+, split only when at least 1 fresh in-band place(s) 
+are found.
+profile: C:\Users\nom\.cache\maps-scraper\profile_dharashiv_strip_w2
+→ cell phone store @ 18.0498,75.9895 z14
+  ↳ 73 result(s) outside the grid area skipped
+  ↳ 1 result(s) outside the district boundary skipped
+  no places inside the selected area
+  cell 1: +0 new | total 0 | 13 queued
+→ cell phone store @ 18.0498,76.0381 z14
+  ↳ 120 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 2: +0 new | total 0 | 12 queued
+  ↳ cap had only 0 in-band (31 in-district) result(s); not splitting this cell
+→ cell phone store @ 18.0498,76.0867 z14
+  ↳ 120 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 3: +0 new | total 0 | 11 queued
+  ↳ cap had only 0 in-band (32 in-district) result(s); not splitting this cell
+→ cell phone store @ 18.0498,76.1352 z14
+  ↳ 119 result(s) outside the grid area skipped
+  ↳ 1 result(s) outside the district boundary skipped
+  no places inside the selected area
+  cell 4: +0 new | total 0 | 10 queued
+  ↳ cap had only 0 in-band (16 in-district) result(s); not splitting this cell
+→ cell phone store @ 18.0498,76.1838 z14
+  ↳ 94 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 5: +0 new | total 0 | 9 queued
+→ cell phone store @ 18.0498,76.2323 z14
+  ↳ 120 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 6: +0 new | total 0 | 8 queued
+  ↳ cap had only 0 in-band (24 in-district) result(s); not splitting this cell
+→ cell phone store @ 18.0498,76.2809 z14
+  ↳ 120 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 7: +0 new | total 0 | 7 queued
+  ↳ cap had only 0 in-band (18 in-district) result(s); not splitting this cell
+→ cell phone store @ 18.0498,76.3295 z14
+  ↳ 119 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 1 unique places (from 120 cards)
+  Shiv Mobail Care --------------------------------------- 100% 0:00:04 0:00:00
+  cell 8: +1 new | total 1 | 6 queued
+  ↳ cap had only 1 in-band (13 in-district) result(s); not splitting this cell
+→ cell phone store @ 18.0498,76.3780 z14
+  ↳ 119 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 1 unique places (from 120 cards) · 1 already collected
+  no new places in this cell
+  cell 9: +0 new | total 1 | 5 queued
+  ↳ cap had only 1 in-band (14 in-district) result(s); not splitting this cell
+→ cell phone store @ 18.0498,76.4266 z14
+  ↳ 93 result(s) outside the grid area skipped
+  ↳ 1 result(s) outside the district boundary skipped
+  no places inside the selected area
+  cell 10: +0 new | total 1 | 4 queued
+→ cell phone store @ 18.0498,76.4751 z14
+  ↳ 119 result(s) outside the grid area skipped
+  ↳ 1 result(s) outside the district boundary skipped
+  no places inside the selected area
+  cell 11: +0 new | total 1 | 3 queued
+  ↳ cap had only 0 in-band (1 in-district) result(s); not splitting this cell
+→ cell phone store @ 18.0498,76.5237 z14
+  ↳ 119 result(s) outside the grid area skipped
+  ↳ 1 result(s) outside the district boundary skipped
+  no places inside the selected area
+  cell 12: +0 new | total 1 | 2 queued
+  ↳ cap had only 0 in-band (0 in-district) result(s); not splitting this cell
+→ cell phone store @ 18.0498,76.5723 z14
+  ↳ 51 result(s) outside the grid area skipped
+  ↳ 9 result(s) outside the district boundary skipped
+  no places inside the selected area
+  cell 13: +0 new | total 1 | 1 queued
+→ cell phone store @ 18.0498,76.6208 z14
+  ↳ 112 result(s) outside the grid area skipped
+  ↳ 8 result(s) outside the district boundary skipped
+  no places inside the selected area
+  cell 14: +0 new | total 1 | 0 queued
+  ↳ cap had only 0 in-band (0 in-district) result(s); not splitting this cell
+→ smartphone accessories @ 18.0498,75.9895 z14
+  ↳ 120 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 1: +0 new | total 1 | 13 queued
+  ↳ cap had only 0 in-band (1 in-district) result(s); not splitting this cell
+→ smartphone accessories @ 18.0498,76.0381 z14
+  ↳ 120 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 2: +0 new | total 1 | 12 queued
+  ↳ cap had only 0 in-band (11 in-district) result(s); not splitting this cell
+→ smartphone accessories @ 18.0498,76.0867 z14
+  ↳ 100 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 3: +0 new | total 1 | 11 queued
+→ smartphone accessories @ 18.0498,76.1352 z14
+  ↳ 120 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 4: +0 new | total 1 | 10 queued
+  ↳ cap had only 0 in-band (5 in-district) result(s); not splitting this cell
+→ smartphone accessories @ 18.0498,76.1838 z14
+  ↳ 120 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 5: +0 new | total 1 | 9 queued
+  ↳ cap had only 0 in-band (3 in-district) result(s); not splitting this cell
+→ smartphone accessories @ 18.0498,76.2323 z14
+  ↳ 120 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 6: +0 new | total 1 | 8 queued
+  ↳ cap had only 0 in-band (3 in-district) result(s); not splitting this cell
+→ smartphone accessories @ 18.0498,76.2809 z14
+  ↳ 120 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 7: +0 new | total 1 | 7 queued
+  ↳ cap had only 0 in-band (1 in-district) result(s); not splitting this cell
+→ smartphone accessories @ 18.0498,76.3295 z14
+  ↳ 120 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 8: +0 new | total 1 | 6 queued
+  ↳ cap had only 0 in-band (0 in-district) result(s); not splitting this cell
+→ smartphone accessories @ 18.0498,76.3780 z14
+  ↳ 120 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 9: +0 new | total 1 | 5 queued
+  ↳ cap had only 0 in-band (0 in-district) result(s); not splitting this cell
+→ smartphone accessories @ 18.0498,76.4266 z14
+  ↳ 120 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 10: +0 new | total 1 | 4 queued
+  ↳ cap had only 0 in-band (0 in-district) result(s); not splitting this cell
+→ smartphone accessories @ 18.0498,76.4751 z14
+  ↳ 20 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 11: +0 new | total 1 | 3 queued
+→ smartphone accessories @ 18.0498,76.5237 z14
+! result list never appeared (page title: Google Maps) (attempt 1/2)
+! result list never appeared (page title: Google Maps) (attempt 2/2)
+✗ cell 12: result list never appeared (page title: Google Maps) (not marked 
+done)
+✗ cell 12: unrecovered (result list never appeared (page title: Google Maps)); 
+not marked done
+→ smartphone accessories @ 18.0498,76.5723 z14
+! result list never appeared (page title: Google Maps) (attempt 1/2)
+! result list never appeared (page title: Google Maps) (attempt 2/2)
+✗ cell 13: result list never appeared (page title: Google Maps) (not marked 
+done)
+✗ cell 13: unrecovered (result list never appeared (page title: Google Maps)); 
+not marked done
+→ smartphone accessories @ 18.0498,76.6208 z14
+! result list never appeared (page title: Google Maps) (attempt 1/2)
+! result list never appeared (page title: Google Maps) (attempt 2/2)
+✗ cell 14: result list never appeared (page title: Google Maps) (not marked 
+done)
+Three cells failed to render their result list; stopping this workbook so it 
+can be retried later instead of saving mostly empty data.
+Partial save: 1 rows → 
+C:\Users\nom\Evaara-Scraper-\google_scraper\dharashiv_strips_20261210\strip_09_
+mobile_all_partial.xlsx
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ GPS grid search                                                             │
+│ Area: custom bounding box                                                   │
+│ BBox: S 18.02583  W 75.28540  N 18.07386  E 76.79079                        │
+│ (5.3 km tall x 159.3 km wide)                                               │
+│ Cells: 1 x 31 = 14 of 31 (polygon-clipped, dharashiv.geojson) (step 0.05° ≈ │
+│ 5.6 km)                                                                     │
+│ Zoom: auto → 14z                                                            │
+│ Searches: 14 cells x 5 keywords = 70                                        │
+└─────────────────────────────────────────────────────────────────────────────┘
+Cells that hit Google's 120-result cap are split into 4 smaller cells 
+automatically (down to --min-step 0.00125° or --max-zoom 18, whichever comes 
+first).
+Zero-yield guard: stop refinement after 50 split cells with at most 1 new 
+shop(s). Base cells always finish.
+Deep-split guard: at z17+, split only when at least 1 fresh in-band place(s) 
+are found.
+profile: C:\Users\nom\.cache\maps-scraper\profile_dharashiv_retry1_w3
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ Browser network/DNS failure                                                 │
+│ Chromium could not resolve or reach Google Maps. This is not a              │
+│ keyword/filter issue.                                                       │
+│                                                                             │
+│ Try these on Windows:                                                       │
+│ 1. Open https://www.google.com/maps in Chrome/Edge.                         │
+│ 2. Run: ipconfig /flushdns                                                  │
+│ 3. Run: nslookup www.google.com                                             │
+│ 4. Disable VPN/proxy/firewall filtering temporarily, then retry.            │
+│ 5. Use Visible mode once to confirm the browser itself can load Google      │
+│ Maps.                                                                       │
+│                                                                             │
+│ Error: Page.goto: net::ERR_INTERNET_DISCONNECTED at https://www.google.com/ │
+│ Call log:                                                                   │
+│   - navigating to "https://www.google.com/", waiting until "commit"         │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ GPS grid search                                                             │
+│ Area: custom bounding box                                                   │
+│ BBox: S 18.02583  W 75.28540  N 18.07386  E 76.79079                        │
+│ (5.3 km tall x 159.3 km wide)                                               │
+│ Cells: 1 x 31 = 14 of 31 (polygon-clipped, dharashiv.geojson) (step 0.05° ≈ │
+│ 5.6 km)                                                                     │
+│ Zoom: auto → 14z                                                            │
+│ Searches: 14 cells x 5 keywords = 70                                        │
+└─────────────────────────────────────────────────────────────────────────────┘
+Cells that hit Google's 120-result cap are split into 4 smaller cells 
+automatically (down to --min-step 0.00125° or --max-zoom 18, whichever comes 
+first).
+Zero-yield guard: stop refinement after 50 split cells with at most 1 new 
+shop(s). Base cells always finish.
+Deep-split guard: at z17+, split only when at least 1 fresh in-band place(s) 
+are found.
+profile: C:\Users\nom\.cache\maps-scraper\profile_dharashiv_retry2_w3
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ Browser network/DNS failure                                                 │
+│ Chromium could not resolve or reach Google Maps. This is not a              │
+│ keyword/filter issue.                                                       │
+│                                                                             │
+│ Try these on Windows:                                                       │
+│ 1. Open https://www.google.com/maps in Chrome/Edge.                         │
+│ 2. Run: ipconfig /flushdns                                                  │
+│ 3. Run: nslookup www.google.com                                             │
+│ 4. Disable VPN/proxy/firewall filtering temporarily, then retry.            │
+│ 5. Use Visible mode once to confirm the browser itself can load Google      │
+│ Maps.                                                                       │
+│                                                                             │
+│ Error: Page.goto: net::ERR_INTERNET_DISCONNECTED at https://www.google.com/ │
+│ Call log:                                                                   │
+│   - navigating to "https://www.google.com/", waiting until "commit"         │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
