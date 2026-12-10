@@ -372,15 +372,16 @@ def load_talukas(district: str) -> tuple[dict, list[dict]]:
 
 def district_bbox(slug: str, polygons) -> tuple[float, float, float, float]:
     """District bbox from districts.json, falling back to the polygon bbox."""
-    plan_path = ROOT / 'maharashtra' / 'districts.json'
-    if plan_path.exists():
-        try:
-            plan = json.loads(plan_path.read_text(encoding='utf-8'))
-            for entry in plan.get('districts') or []:
-                if entry.get('slug') == slug and entry.get('bbox'):
-                    return tuple(float(v) for v in entry['bbox'])  # type: ignore[return-value]
-        except (OSError, ValueError, TypeError):
-            pass
+    for state_dir in ('maharashtra', 'goa'):
+        plan_path = ROOT / state_dir / 'districts.json'
+        if plan_path.exists():
+            try:
+                plan = json.loads(plan_path.read_text(encoding='utf-8'))
+                for entry in plan.get('districts') or []:
+                    if entry.get('slug') == slug and entry.get('bbox'):
+                        return tuple(float(v) for v in entry['bbox'])  # type: ignore[return-value]
+            except (OSError, ValueError, TypeError):
+                pass
     lats = [p.bbox[0] for p in polygons] + [p.bbox[2] for p in polygons]
     lons = [p.bbox[1] for p in polygons] + [p.bbox[3] for p in polygons]
     return min(lats), min(lons), max(lats), max(lons)

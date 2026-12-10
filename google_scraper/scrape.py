@@ -682,8 +682,11 @@ def parse_address(full: str) -> dict:
 
 async def scroll_all(page: Page) -> int:
     feed = page.locator('div[role="feed"]')
+    place_heading = page.locator('h1.DUwDvf')
     try:
-        await feed.wait_for(state="visible", timeout=30000)
+        await page.locator('div[role="feed"], h1.DUwDvf').first.wait_for(
+            state="visible", timeout=30000
+        )
     except Exception as exc:
         # A crashed target is not an empty area. Re-raise it so the caller can
         # replace the page and retry the cell instead of wrapping it as a
@@ -700,6 +703,14 @@ async def scroll_all(page: Page) -> int:
         raise ResultsFeedError(
             f"result list never appeared (page title: {title or 'unknown'})"
         ) from exc
+    if await feed.count() == 0 and (
+        '/maps/place/' in (page.url or '') or await place_heading.count() > 0
+    ):
+        # Single exact match: Google Maps opened the place page directly
+        # instead of a scrollable results feed.
+        await page.wait_for_timeout(500)
+        if await feed.count() == 0:
+            return -1
     end_marker = page.get_by_text("You've reached the end of the list")
     cards = page.locator('div[role="feed"] a.hfpxzc')
     prev, stale = 0, 0
@@ -908,6 +919,9 @@ async def scrape_query(page: Page, query: str, ctx=None,
             await page.wait_for_timeout(3000 + attempt * 2000)
             await handle_captcha(page)
 
+    single_place = total == -1
+    if single_place:
+        total = 1
     if stats is not None:
         stats['cards'] = total
         stats['capped'] = total >= 120
@@ -916,9 +930,12 @@ async def scrape_query(page: Page, query: str, ctx=None,
         return []
 
     # Harvest every card's canonical href upfront — stable place URLs.
-    raw_hrefs = await page.locator('div[role="feed"] a.hfpxzc').evaluate_all(
-        "els => els.map(e => e.href).filter(Boolean)"
-    )
+    if single_place:
+        raw_hrefs = [page.url]
+    else:
+        raw_hrefs = await page.locator('div[role="feed"] a.hfpxzc').evaluate_all(
+            "els => els.map(e => e.href).filter(Boolean)"
+        )
     seen_local: set[str] = set()
     hrefs: list[str] = []
     district_ids: set[str] = set()
