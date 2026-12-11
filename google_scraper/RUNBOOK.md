@@ -353,6 +353,53 @@ run_after_jalna_dharashiv_rerun.cmd 4 20261210
 
 Chain log: `_logs\after_jalna_dharashiv_20261210.log`.
 
+### 4.9 Nanded (chained after the current queue)
+
+Polygon is already in `maharashtra/polygons/nanded.geojson`. **34 strips**,
+468 clipped cells — one of the larger districts.
+
+`run_after_chain_nanded.ps1` waits until task `EvaaraAfterSindhudurgNext4`
+is no longer Running and no scraper python remains, then runs Nanded with
+the full pipeline:
+
+```powershell
+run_after_chain_nanded.cmd 4 20261211   # chained, waits for current queue
+.\run_after_chain_nanded.ps1 -DryRun    # preview only
+run_nanded_strips.cmd                   # scrape only, 4 workers
+python progress_report.py nanded_strips_20261211
+```
+
+Outputs: `nanded_mobile_all.xlsx`, `nanded_mobile_recovered.xlsx`,
+`nanded_mobile_full.xlsx` (tag `20261211` folder). Chain log:
+`_logs\after_chain_nanded_20261211.log`.
+
+### 4.10 Force-fill rerun of incomplete strips (after Nanded)
+
+A full log audit (2026-12-11) of every finished district found promoted
+strips with unsearched cells. `run_after_nanded_forcefill.ps1` waits for
+Nanded (task `EvaaraAfterChainNanded`), then force-fills them — the runner
+resumes from each strip's checkpoint + cell journal, so only missing cells
+are searched:
+
+| District (folder tag) | Strips |
+|---|---|
+| Dharashiv (`20261210`) | 02, 09, 13, 14, 03, 10 |
+| Akola (`20261208`) | 15, 07, 14 |
+| Buldhana (`20261209`) | 16, 06 |
+| Chandrapur (`20261208`) | 11 (splits only, runs last) |
+
+Per district: `--force` pass -> fresh-profile retry pass if needed ->
+`finalize_district.py --promote --upgrade` (checkpoint wins when it holds
+more rows) -> merge/recovery/combined rebuild.
+
+```powershell
+run_after_nanded_forcefill.cmd 4
+.\run_after_nanded_forcefill.ps1 -DryRun
+```
+
+Chain log: `_logs\after_nanded_forcefill.log`; per-district logs:
+`fill_pass1.log`, `fill_pass2.log`, `fill_finalize.log`, `fill_post.log`.
+
 
 ---
 

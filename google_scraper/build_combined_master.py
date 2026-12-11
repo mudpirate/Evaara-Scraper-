@@ -50,7 +50,7 @@ if sys.platform == 'win32':
         except Exception:
             pass
 
-DISTRICTS = ('latur', 'chandrapur', 'akola', 'yavatmal', 'beed', 'buldhana', 'sindhudurg', 'dharashiv', 'ratnagiri', 'parbhani', 'jalna')
+DISTRICTS = ('latur', 'chandrapur', 'akola', 'yavatmal', 'beed', 'buldhana', 'sindhudurg', 'dharashiv', 'ratnagiri', 'parbhani', 'jalna', 'nanded')
 HEADER_FILL = 'DDDDDD'
 RECOVERED_FILL = 'E2EFDA'
 BASE = Path(__file__).resolve().parent

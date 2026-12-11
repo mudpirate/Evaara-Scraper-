@@ -1,0 +1,20 @@
+﻿2026-12-11 01:55:40  ================ next districts queue ================
+2026-12-11 01:55:40  python : C:\Users\nom\AppData\Local\Programs\Python\Python313\python.exe
+2026-12-11 01:55:40  workers: 4   tag: 20261211   retry rounds: 2
+2026-12-11 01:55:40  order  : nanded
+2026-12-11 01:55:48  DISTRICT nanded: 34 strips -> C:\Users\nom\Evaara-Scraper-\google_scraper\nanded_strips_20261211
+2026-12-11 01:55:48  RUN python run_talukas_5q.py --district nanded --workers 4 --out-dir C:\Users\nom\Evaara-Scraper-\google_scraper\nanded_strips_20261211
+2026-12-11 08:29:17  DISTRICT nanded: main run exit=1
+2026-12-11 08:29:18  DISTRICT nanded: retry round 1/2 for strip_30,strip_31
+2026-12-11 08:30:03  RUN python run_talukas_5q.py --district nanded --workers 4 --only strip_30,strip_31 --profile-prefix profile_nanded_retry1_w --out-dir C:\Users\nom\Evaara-Scraper-\google_scraper\nanded_strips_20261211
+2026-12-11 08:37:53  DISTRICT nanded: retry round 1 exit=1
+2026-12-11 08:37:53  DISTRICT nanded: retry round 2/2 for strip_31
+2026-12-11 08:38:38  RUN python run_talukas_5q.py --district nanded --workers 4 --only strip_31 --profile-prefix profile_nanded_retry2_w --out-dir C:\Users\nom\Evaara-Scraper-\google_scraper\nanded_strips_20261211
+2026-12-11 08:39:06  DISTRICT nanded: retry round 2 exit=0
+2026-12-11 08:39:07  RUN python finalize_district.py --dir C:\Users\nom\Evaara-Scraper-\google_scraper\nanded_strips_20261211 --strips 34 --promote
+2026-12-11 08:39:07  RUN python merge_taluka_runs.py --dir C:\Users\nom\Evaara-Scraper-\google_scraper\nanded_strips_20261211 --out C:\Users\nom\Evaara-Scraper-\google_scraper\nanded_mobile_all.xlsx
+2026-12-11 08:39:09  RUN python recover_filtered_mobile.py --dir C:\Users\nom\Evaara-Scraper-\google_scraper\nanded_strips_20261211 --out C:\Users\nom\Evaara-Scraper-\google_scraper\nanded_mobile_recovered.xlsx
+2026-12-11 08:39:11  RUN python build_combined_master.py --district nanded
+2026-12-11 08:39:13  DISTRICT nanded: combined master exit=0
+2026-12-11 08:39:13  DISTRICT nanded: done (shops=1095, phone=681, missing=0)
+2026-12-11 08:39:13  ================ queue complete ================
