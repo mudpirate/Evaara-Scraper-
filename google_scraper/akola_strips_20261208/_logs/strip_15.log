@@ -622,3 +622,303 @@ patchright._impl._errors.TargetClosedError: Page.goto: Target page, context or b
 Call log:
   - navigating to "https://www.google.com/", waiting until "commit"
 
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ GPS grid search                                                             │
+│ Area: custom bounding box                                                   │
+│ BBox: S 20.95620  W 76.69147  N 21.00483  E 77.61995                        │
+│ (5.4 km tall x 96.5 km wide)                                                │
+│ Cells: 1 x 19 = 9 of 19 (polygon-clipped, akola.geojson) (step 0.05° ≈ 5.6  │
+│ km)                                                                         │
+│ Zoom: auto → 14z                                                            │
+│ Searches: 9 cells x 5 keywords = 45                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+Cells that hit Google's 120-result cap are split into 4 smaller cells 
+automatically (down to --min-step 0.00125° or --max-zoom 18, whichever comes 
+first).
+Zero-yield guard: stop refinement after 50 split cells with at most 1 new 
+shop(s). Base cells always finish.
+Deep-split guard: at z17+, split only when at least 1 fresh in-band place(s) 
+are found.
+profile: C:\Users\nom\.cache\maps-scraper\profile_akola_strip_w2
+Seeded 5 rows from strip_15_mobile_all_partial.xlsx (5 place IDs already known 
+- their pages will be skipped)
+Cell progress: 43 searches already done in a previous run - skipping them 
+(strip_15_mobile_all.progress.jsonl)
+→ मोबाईल दुकान @ 20.9805,77.0580 z14
+  ↳ 5 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 1: +0 new | total 5 | 2 queued
+→ मोबाईल दुकान @ 20.9805,77.1557 z14
+! result list never appeared (page title: Om mobile and electrical shop - 
+Google Maps) (attempt 1/2)
+! result list never appeared (page title: Om mobile and electrical shop - 
+Google Maps) (attempt 2/2)
+✗ cell 2: result list never appeared (page title: Om mobile and electrical shop
+- Google Maps) (not marked done)
+✗ cell 2: unrecovered (result list never appeared (page title: Om mobile and 
+electrical shop - Google Maps)); not marked done
+1 result-list failure(s) and 1 unrecovered cell failure(s). Saving the 
+checkpoint only; the strip runner will retry this workbook instead of keeping 
+an incomplete one.
+Partial save: 5 rows → 
+C:\Users\nom\Evaara-Scraper-\google_scraper\akola_strips_20261208\strip_15_mobi
+le_all_partial.xlsx
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ GPS grid search                                                             │
+│ Area: custom bounding box                                                   │
+│ BBox: S 20.95620  W 76.69147  N 21.00483  E 77.61995                        │
+│ (5.4 km tall x 96.5 km wide)                                                │
+│ Cells: 1 x 19 = 9 of 19 (polygon-clipped, akola.geojson) (step 0.05° ≈ 5.6  │
+│ km)                                                                         │
+│ Zoom: auto → 14z                                                            │
+│ Searches: 9 cells x 5 keywords = 45                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+Cells that hit Google's 120-result cap are split into 4 smaller cells 
+automatically (down to --min-step 0.00125° or --max-zoom 18, whichever comes 
+first).
+Zero-yield guard: stop refinement after 50 split cells with at most 1 new 
+shop(s). Base cells always finish.
+Deep-split guard: at z17+, split only when at least 1 fresh in-band place(s) 
+are found.
+profile: C:\Users\nom\.cache\maps-scraper\profile_akola_strip_w2
+Seeded 5 rows from strip_15_mobile_all_partial.xlsx (5 place IDs already known 
+- their pages will be skipped)
+Cell progress: 44 searches already done in a previous run - skipping them 
+(strip_15_mobile_all.progress.jsonl)
+→ मोबाईल दुकान @ 20.9805,77.1557 z14
+! result list never appeared (page title: Om mobile and electrical shop - 
+Google Maps) (attempt 1/2)
+! result list never appeared (page title: Om mobile and electrical shop - 
+Google Maps) (attempt 2/2)
+✗ cell 1: result list never appeared (page title: Om mobile and electrical shop
+- Google Maps) (not marked done)
+✗ cell 1: unrecovered (result list never appeared (page title: Om mobile and 
+electrical shop - Google Maps)); not marked done
+1 result-list failure(s) and 1 unrecovered cell failure(s). Saving the 
+checkpoint only; the strip runner will retry this workbook instead of keeping 
+an incomplete one.
+Partial save: 5 rows → 
+C:\Users\nom\Evaara-Scraper-\google_scraper\akola_strips_20261208\strip_15_mobi
+le_all_partial.xlsx
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ GPS grid search                                                             │
+│ Area: custom bounding box                                                   │
+│ BBox: S 20.95620  W 76.69147  N 21.00483  E 77.61995                        │
+│ (5.4 km tall x 96.5 km wide)                                                │
+│ Cells: 1 x 19 = 9 of 19 (polygon-clipped, akola.geojson) (step 0.05° ≈ 5.6  │
+│ km)                                                                         │
+│ Zoom: auto → 14z                                                            │
+│ Searches: 9 cells x 5 keywords = 45                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+Cells that hit Google's 120-result cap are split into 4 smaller cells 
+automatically (down to --min-step 0.00125° or --max-zoom 18, whichever comes 
+first).
+Zero-yield guard: stop refinement after 50 split cells with at most 1 new 
+shop(s). Base cells always finish.
+Deep-split guard: at z17+, split only when at least 1 fresh in-band place(s) 
+are found.
+profile: C:\Users\nom\.cache\maps-scraper\profile_akola_strip_w2
+Seeded 5 rows from strip_15_mobile_all_partial.xlsx (5 place IDs already known 
+- their pages will be skipped)
+Cell progress: 44 searches already done in a previous run - skipping them 
+(strip_15_mobile_all.progress.jsonl)
+→ मोबाईल दुकान @ 20.9805,77.1557 z14
+! result list never appeared (page title: Om mobile and electrical shop - 
+Google Maps) (attempt 1/2)
+! result list never appeared (page title: Om mobile and electrical shop - 
+Google Maps) (attempt 2/2)
+✗ cell 1: result list never appeared (page title: Om mobile and electrical shop
+- Google Maps) (not marked done)
+✗ cell 1: unrecovered (result list never appeared (page title: Om mobile and 
+electrical shop - Google Maps)); not marked done
+1 result-list failure(s) and 1 unrecovered cell failure(s). Saving the 
+checkpoint only; the strip runner will retry this workbook instead of keeping 
+an incomplete one.
+Partial save: 5 rows → 
+C:\Users\nom\Evaara-Scraper-\google_scraper\akola_strips_20261208\strip_15_mobi
+le_all_partial.xlsx
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ GPS grid search                                                             │
+│ Area: custom bounding box                                                   │
+│ BBox: S 20.95620  W 76.69147  N 21.00483  E 77.61995                        │
+│ (5.4 km tall x 96.5 km wide)                                                │
+│ Cells: 1 x 19 = 9 of 19 (polygon-clipped, akola.geojson) (step 0.05° ≈ 5.6  │
+│ km)                                                                         │
+│ Zoom: auto → 14z                                                            │
+│ Searches: 9 cells x 5 keywords = 45                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+Cells that hit Google's 120-result cap are split into 4 smaller cells 
+automatically (down to --min-step 0.00125° or --max-zoom 18, whichever comes 
+first).
+Zero-yield guard: stop refinement after 50 split cells with at most 1 new 
+shop(s). Base cells always finish.
+Deep-split guard: at z17+, split only when at least 1 fresh in-band place(s) 
+are found.
+profile: C:\Users\nom\.cache\maps-scraper\profile_akola_strip_w2
+Seeded 5 rows from strip_15_mobile_all_partial.xlsx (5 place IDs already known 
+- their pages will be skipped)
+Cell progress: 44 searches already done in a previous run - skipping them 
+(strip_15_mobile_all.progress.jsonl)
+→ मोबाईल दुकान @ 20.9805,77.1557 z14
+! result list never appeared (page title: Om mobile and electrical shop - 
+Google Maps) (attempt 1/2)
+! result list never appeared (page title: Om mobile and electrical shop - 
+Google Maps) (attempt 2/2)
+✗ cell 1: result list never appeared (page title: Om mobile and electrical shop
+- Google Maps) (not marked done)
+✗ cell 1: unrecovered (result list never appeared (page title: Om mobile and 
+electrical shop - Google Maps)); not marked done
+1 result-list failure(s) and 1 unrecovered cell failure(s). Saving the 
+checkpoint only; the strip runner will retry this workbook instead of keeping 
+an incomplete one.
+Partial save: 5 rows → 
+C:\Users\nom\Evaara-Scraper-\google_scraper\akola_strips_20261208\strip_15_mobi
+le_all_partial.xlsx
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ GPS grid search                                                             │
+│ Area: custom bounding box                                                   │
+│ BBox: S 20.95620  W 76.69147  N 21.00483  E 77.61995                        │
+│ (5.4 km tall x 96.5 km wide)                                                │
+│ Cells: 1 x 19 = 9 of 19 (polygon-clipped, akola.geojson) (step 0.05° ≈ 5.6  │
+│ km)                                                                         │
+│ Zoom: auto → 14z                                                            │
+│ Searches: 9 cells x 5 keywords = 45                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+Cells that hit Google's 120-result cap are split into 4 smaller cells 
+automatically (down to --min-step 0.00125° or --max-zoom 18, whichever comes 
+first).
+Zero-yield guard: stop refinement after 50 split cells with at most 1 new 
+shop(s). Base cells always finish.
+Deep-split guard: at z17+, split only when at least 1 fresh in-band place(s) 
+are found.
+profile: C:\Users\nom\.cache\maps-scraper\profile_akola_fillretry1_w2
+Seeded 5 rows from strip_15_mobile_all_partial.xlsx (5 place IDs already known 
+- their pages will be skipped)
+Cell progress: 44 searches already done in a previous run - skipping them 
+(strip_15_mobile_all.progress.jsonl)
+→ मोबाईल दुकान @ 20.9805,77.1557 z14
+! result list never appeared (page title: Om mobile and electrical shop - 
+Google Maps) (attempt 1/2)
+! result list never appeared (page title: Om mobile and electrical shop - 
+Google Maps) (attempt 2/2)
+✗ cell 1: result list never appeared (page title: Om mobile and electrical shop
+- Google Maps) (not marked done)
+✗ cell 1: unrecovered (result list never appeared (page title: Om mobile and 
+electrical shop - Google Maps)); not marked done
+1 result-list failure(s) and 1 unrecovered cell failure(s). Saving the 
+checkpoint only; the strip runner will retry this workbook instead of keeping 
+an incomplete one.
+Partial save: 5 rows → 
+C:\Users\nom\Evaara-Scraper-\google_scraper\akola_strips_20261208\strip_15_mobi
+le_all_partial.xlsx
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ GPS grid search                                                             │
+│ Area: custom bounding box                                                   │
+│ BBox: S 20.95620  W 76.69147  N 21.00483  E 77.61995                        │
+│ (5.4 km tall x 96.5 km wide)                                                │
+│ Cells: 1 x 19 = 9 of 19 (polygon-clipped, akola.geojson) (step 0.05° ≈ 5.6  │
+│ km)                                                                         │
+│ Zoom: auto → 14z                                                            │
+│ Searches: 9 cells x 5 keywords = 45                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+Cells that hit Google's 120-result cap are split into 4 smaller cells 
+automatically (down to --min-step 0.00125° or --max-zoom 18, whichever comes 
+first).
+Zero-yield guard: stop refinement after 50 split cells with at most 1 new 
+shop(s). Base cells always finish.
+Deep-split guard: at z17+, split only when at least 1 fresh in-band place(s) 
+are found.
+profile: C:\Users\nom\.cache\maps-scraper\profile_akola_fillretry1_w2
+Seeded 5 rows from strip_15_mobile_all_partial.xlsx (5 place IDs already known 
+- their pages will be skipped)
+Cell progress: 44 searches already done in a previous run - skipping them 
+(strip_15_mobile_all.progress.jsonl)
+→ मोबाईल दुकान @ 20.9805,77.1557 z14
+! result list never appeared (page title: Om mobile and electrical shop - 
+Google Maps) (attempt 1/2)
+! result list never appeared (page title: Om mobile and electrical shop - 
+Google Maps) (attempt 2/2)
+✗ cell 1: result list never appeared (page title: Om mobile and electrical shop
+- Google Maps) (not marked done)
+✗ cell 1: unrecovered (result list never appeared (page title: Om mobile and 
+electrical shop - Google Maps)); not marked done
+1 result-list failure(s) and 1 unrecovered cell failure(s). Saving the 
+checkpoint only; the strip runner will retry this workbook instead of keeping 
+an incomplete one.
+Partial save: 5 rows → 
+C:\Users\nom\Evaara-Scraper-\google_scraper\akola_strips_20261208\strip_15_mobi
+le_all_partial.xlsx
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ GPS grid search                                                             │
+│ Area: custom bounding box                                                   │
+│ BBox: S 20.95620  W 76.69147  N 21.00483  E 77.61995                        │
+│ (5.4 km tall x 96.5 km wide)                                                │
+│ Cells: 1 x 19 = 9 of 19 (polygon-clipped, akola.geojson) (step 0.05° ≈ 5.6  │
+│ km)                                                                         │
+│ Zoom: auto → 14z                                                            │
+│ Searches: 9 cells x 5 keywords = 45                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+Cells that hit Google's 120-result cap are split into 4 smaller cells 
+automatically (down to --min-step 0.00125° or --max-zoom 18, whichever comes 
+first).
+Zero-yield guard: stop refinement after 50 split cells with at most 1 new 
+shop(s). Base cells always finish.
+Deep-split guard: at z17+, split only when at least 1 fresh in-band place(s) 
+are found.
+profile: C:\Users\nom\.cache\maps-scraper\profile_akola_fillretry1_w2
+Seeded 5 rows from strip_15_mobile_all_partial.xlsx (5 place IDs already known 
+- their pages will be skipped)
+Cell progress: 44 searches already done in a previous run - skipping them 
+(strip_15_mobile_all.progress.jsonl)
+→ मोबाईल दुकान @ 20.9805,77.1557 z14
+! result list never appeared (page title: Om mobile and electrical shop - 
+Google Maps) (attempt 1/2)
+! result list never appeared (page title: Om mobile and electrical shop - 
+Google Maps) (attempt 2/2)
+✗ cell 1: result list never appeared (page title: Om mobile and electrical shop
+- Google Maps) (not marked done)
+✗ cell 1: unrecovered (result list never appeared (page title: Om mobile and 
+electrical shop - Google Maps)); not marked done
+1 result-list failure(s) and 1 unrecovered cell failure(s). Saving the 
+checkpoint only; the strip runner will retry this workbook instead of keeping 
+an incomplete one.
+Partial save: 5 rows → 
+C:\Users\nom\Evaara-Scraper-\google_scraper\akola_strips_20261208\strip_15_mobi
+le_all_partial.xlsx
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ GPS grid search                                                             │
+│ Area: custom bounding box                                                   │
+│ BBox: S 20.95620  W 76.69147  N 21.00483  E 77.61995                        │
+│ (5.4 km tall x 96.5 km wide)                                                │
+│ Cells: 1 x 19 = 9 of 19 (polygon-clipped, akola.geojson) (step 0.05° ≈ 5.6  │
+│ km)                                                                         │
+│ Zoom: auto → 14z                                                            │
+│ Searches: 9 cells x 5 keywords = 45                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+Cells that hit Google's 120-result cap are split into 4 smaller cells 
+automatically (down to --min-step 0.00125° or --max-zoom 18, whichever comes 
+first).
+Zero-yield guard: stop refinement after 50 split cells with at most 1 new 
+shop(s). Base cells always finish.
+Deep-split guard: at z17+, split only when at least 1 fresh in-band place(s) 
+are found.
+profile: C:\Users\nom\.cache\maps-scraper\profile_akola_fillretry1_w2
+Seeded 5 rows from strip_15_mobile_all_partial.xlsx (5 place IDs already known 
+- their pages will be skipped)
+Cell progress: 44 searches already done in a previous run - skipping them 
+(strip_15_mobile_all.progress.jsonl)
+→ मोबाईल दुकान @ 20.9805,77.1557 z14
+! result list never appeared (page title: Om mobile and electrical shop - 
+Google Maps) (attempt 1/2)
+! result list never appeared (page title: Om mobile and electrical shop - 
+Google Maps) (attempt 2/2)
+✗ cell 1: result list never appeared (page title: Om mobile and electrical shop
+- Google Maps) (not marked done)
+✗ cell 1: unrecovered (result list never appeared (page title: Om mobile and 
+electrical shop - Google Maps)); not marked done
+1 result-list failure(s) and 1 unrecovered cell failure(s). Saving the 
+checkpoint only; the strip runner will retry this workbook instead of keeping 
+an incomplete one.
+Partial save: 5 rows → 
+C:\Users\nom\Evaara-Scraper-\google_scraper\akola_strips_20261208\strip_15_mobi
+le_all_partial.xlsx

@@ -52,6 +52,8 @@ def main() -> int:
                     help='expected strip count (0 = infer from the files)')
     ap.add_argument('--promote', action='store_true',
                     help='copy each non-empty checkpoint to its final name')
+    ap.add_argument('--upgrade', action='store_true',
+                    help='copy a checkpoint over an existing final when it holds more rows')
     ap.add_argument('--all', action='store_true',
                     help='also print strips that are already present')
     args = ap.parse_args()
@@ -108,8 +110,26 @@ def main() -> int:
             promoted += 1
             print(f'promoted {slug} rows={rows}')
 
+    upgraded = 0
+    if args.upgrade:
+        for i in range(1, total + 1):
+            slug = f'strip_{i:02d}'
+            final = finals.get(slug)
+            partial = partials.get(slug)
+            if final is None or partial is None:
+                continue
+            if not final.exists() or not partial.exists():
+                continue
+            final_rows = shop_rows(final)
+            partial_rows = shop_rows(partial)
+            if isinstance(partial_rows, int) and isinstance(final_rows, int) \
+                    and partial_rows > final_rows:
+                shutil.copyfile(partial, final)
+                upgraded += 1
+                print(f'upgraded {slug} rows={partial_rows} (was {final_rows})')
+
     print(f'total={total} present={present} missing={len(missing)} '
-          f'promoted={promoted} stuck={len(stuck)}')
+          f'promoted={promoted} upgraded={upgraded} stuck={len(stuck)}')
     if stuck:
         print('stuck ' + ','.join(stuck))
     return 0

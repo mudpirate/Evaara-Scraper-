@@ -61,3 +61,53 @@
 2026-12-10 19:25:48  DISTRICT parbhani: done (shops=697, phone=441, missing=0)
 2026-12-10 19:25:49  DISTRICT jalna: 26 strips -> C:\Users\nom\Evaara-Scraper-\google_scraper\jalna_strips_20261210
 2026-12-10 19:25:49  RUN python run_talukas_5q.py --district jalna --workers 4 --out-dir C:\Users\nom\Evaara-Scraper-\google_scraper\jalna_strips_20261210
+2026-12-10 23:47:12  DISTRICT jalna: main run exit=0
+2026-12-10 23:47:13  RUN python finalize_district.py --dir C:\Users\nom\Evaara-Scraper-\google_scraper\jalna_strips_20261210 --strips 26 --promote
+2026-12-10 23:47:14  RUN python merge_taluka_runs.py --dir C:\Users\nom\Evaara-Scraper-\google_scraper\jalna_strips_20261210 --out C:\Users\nom\Evaara-Scraper-\google_scraper\jalna_mobile_all.xlsx
+2026-12-10 23:47:15  RUN python recover_filtered_mobile.py --dir C:\Users\nom\Evaara-Scraper-\google_scraper\jalna_strips_20261210 --out C:\Users\nom\Evaara-Scraper-\google_scraper\jalna_mobile_recovered.xlsx
+2026-12-10 23:47:16  RUN python build_combined_master.py --district jalna
+2026-12-10 23:47:18  DISTRICT jalna: combined master exit=0
+2026-12-10 23:47:18  DISTRICT jalna: done (shops=959, phone=611, missing=0)
+2026-12-10 23:47:18  ================ queue complete ================
+2026-12-10 23:47:18  Some strips or post-processing steps failed - inspect the district _logs folders.
+2026-12-10 23:59:01  ================ next districts queue ================
+2026-12-10 23:59:01  python : C:\Users\nom\AppData\Local\Programs\Python\Python313\python.exe
+2026-12-10 23:59:01  workers: 4   tag: 20261210   retry rounds: 2
+2026-12-10 23:59:01  order  : sindhudurg
+2026-12-10 23:59:03  DISTRICT sindhudurg: 22 strips -> C:\Users\nom\Evaara-Scraper-\google_scraper\sindhudurg_strips_20261210
+2026-12-10 23:59:03  RUN python run_talukas_5q.py --district sindhudurg --workers 4 --out-dir C:\Users\nom\Evaara-Scraper-\google_scraper\sindhudurg_strips_20261210
+2026-12-11 00:09:58  DISTRICT sindhudurg: main run exit=1
+2026-12-11 00:09:58  RUN python finalize_district.py --dir C:\Users\nom\Evaara-Scraper-\google_scraper\sindhudurg_strips_20261210 --strips 22 --promote
+2026-12-11 00:09:59  RUN python merge_taluka_runs.py --dir C:\Users\nom\Evaara-Scraper-\google_scraper\sindhudurg_strips_20261210 --out C:\Users\nom\Evaara-Scraper-\google_scraper\sindhudurg_mobile_all.xlsx
+2026-12-11 00:10:00  RUN python recover_filtered_mobile.py --dir C:\Users\nom\Evaara-Scraper-\google_scraper\sindhudurg_strips_20261210 --out C:\Users\nom\Evaara-Scraper-\google_scraper\sindhudurg_mobile_recovered.xlsx
+2026-12-11 00:10:01  RUN python build_combined_master.py --district sindhudurg
+2026-12-11 00:10:02  DISTRICT sindhudurg: combined master exit=0
+2026-12-11 00:10:02  DISTRICT sindhudurg: done (shops=341, phone=229, missing=0)
+2026-12-11 00:10:02  ================ queue complete ================
+2026-12-11 00:10:13  ================ next districts queue ================
+2026-12-11 00:10:13  python : C:\Users\nom\AppData\Local\Programs\Python\Python313\python.exe
+2026-12-11 00:10:13  workers: 4   tag: 20261210   retry rounds: 2
+2026-12-11 00:10:13  order  : dharashiv -> ratnagiri -> parbhani -> jalna
+2026-12-11 00:10:15  DISTRICT dharashiv: 22 strips -> C:\Users\nom\Evaara-Scraper-\google_scraper\dharashiv_strips_20261210
+2026-12-11 00:10:15  RUN python run_talukas_5q.py --district dharashiv --workers 4 --out-dir C:\Users\nom\Evaara-Scraper-\google_scraper\dharashiv_strips_20261210
+2026-12-11 01:08:54  DISTRICT dharashiv: main run exit=1
+2026-12-11 01:08:55  DISTRICT dharashiv: retry round 1/2 for strip_10
+2026-12-11 01:09:40  RUN python run_talukas_5q.py --district dharashiv --workers 4 --only strip_10 --profile-prefix profile_dharashiv_retry1_w --out-dir C:\Users\nom\Evaara-Scraper-\google_scraper\dharashiv_strips_20261210
+2026-12-11 01:09:57  DISTRICT dharashiv: retry round 1 exit=1
+2026-12-11 01:09:57  RUN python finalize_district.py --dir C:\Users\nom\Evaara-Scraper-\google_scraper\dharashiv_strips_20261210 --strips 22 --promote
+2026-12-11 01:09:58  RUN python merge_taluka_runs.py --dir C:\Users\nom\Evaara-Scraper-\google_scraper\dharashiv_strips_20261210 --out C:\Users\nom\Evaara-Scraper-\google_scraper\dharashiv_mobile_all.xlsx
+2026-12-11 01:09:59  RUN python recover_filtered_mobile.py --dir C:\Users\nom\Evaara-Scraper-\google_scraper\dharashiv_strips_20261210 --out C:\Users\nom\Evaara-Scraper-\google_scraper\dharashiv_mobile_recovered.xlsx
+2026-12-11 01:10:00  RUN python build_combined_master.py --district dharashiv
+2026-12-11 01:10:02  DISTRICT dharashiv: combined master exit=0
+2026-12-11 01:10:02  DISTRICT dharashiv: done (shops=673, phone=435, missing=0)
+2026-12-11 01:10:04  DISTRICT ratnagiri: 32 strips -> C:\Users\nom\Evaara-Scraper-\google_scraper\ratnagiri_strips_20261210
+2026-12-11 01:10:04  RUN python run_talukas_5q.py --district ratnagiri --workers 4 --out-dir C:\Users\nom\Evaara-Scraper-\google_scraper\ratnagiri_strips_20261210
+2026-12-11 01:36:24  DISTRICT ratnagiri: main run exit=1
+2026-12-11 01:36:24  RUN python finalize_district.py --dir C:\Users\nom\Evaara-Scraper-\google_scraper\ratnagiri_strips_20261210 --strips 32 --promote
+2026-12-11 01:36:25  RUN python merge_taluka_runs.py --dir C:\Users\nom\Evaara-Scraper-\google_scraper\ratnagiri_strips_20261210 --out C:\Users\nom\Evaara-Scraper-\google_scraper\ratnagiri_mobile_all.xlsx
+2026-12-11 01:36:27  RUN python recover_filtered_mobile.py --dir C:\Users\nom\Evaara-Scraper-\google_scraper\ratnagiri_strips_20261210 --out C:\Users\nom\Evaara-Scraper-\google_scraper\ratnagiri_mobile_recovered.xlsx
+2026-12-11 01:36:28  RUN python build_combined_master.py --district ratnagiri
+2026-12-11 01:36:29  DISTRICT ratnagiri: combined master exit=0
+2026-12-11 01:36:29  DISTRICT ratnagiri: done (shops=576, phone=410, missing=0)
+2026-12-11 01:36:30  DISTRICT parbhani: 22 strips -> C:\Users\nom\Evaara-Scraper-\google_scraper\parbhani_strips_20261210
+2026-12-11 01:36:30  RUN python run_talukas_5q.py --district parbhani --workers 4 --out-dir C:\Users\nom\Evaara-Scraper-\google_scraper\parbhani_strips_20261210

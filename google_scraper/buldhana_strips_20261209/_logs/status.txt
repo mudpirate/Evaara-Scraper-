@@ -460,3 +460,51 @@
 2026-12-10 00:08:36    EMPTY   Strip 29         rows=0
 2026-12-10 00:08:36    EMPTY   Strip 30         rows=0
 2026-12-10 00:08:36  28/30 strip workbooks written with shops
+2026-12-11 10:36:21  ======================================================================
+2026-12-11 10:36:21  RUN START district=buldhana method=strips workers=4 parallel-tabs=3 units=2 queries=5
+2026-12-11 10:36:21  polygon: C:\Users\nom\Evaara-Scraper-\google_scraper\maharashtra\polygons\buldhana.geojson
+2026-12-11 10:36:21  out: C:\Users\nom\Evaara-Scraper-\google_scraper\buldhana_strips_20261209
+2026-12-11 10:36:21    Strip 06         20.079462,75.923190,20.127827,76.826266 rows=6-6 cells=15
+2026-12-11 10:36:21    Strip 16         20.563112,75.923190,20.611477,76.826266 rows=16-16 cells=17
+2026-12-11 10:36:21  queries: cell phone store | smartphone accessories | mobile phone repair shop | मोबाईल दुकान | मोबाईल रिपेयरिंग
+2026-12-11 10:36:21  LOCK  acquired evaara_scraper_b9ca816a1202.lock
+2026-12-11 10:36:21  RESET Strip 16 (old workbook kept as strip_16_mobile_all.prev.xlsx)
+2026-12-11 10:36:21  RESET Strip 06 (old workbook kept as strip_06_mobile_all.prev.xlsx)
+2026-12-11 10:36:21  START Strip 16 attempt 1/4 worker 0 seed=partial -> strip_16_mobile_all.xlsx
+2026-12-11 10:36:21  START Strip 06 attempt 1/4 worker 1 seed=partial -> strip_06_mobile_all.xlsx
+2026-12-11 10:36:55  DONE  Strip 16 code=0
+2026-12-11 10:37:32  FAIL  Strip 06 code=4 attempt 1/4
+2026-12-11 10:38:02  START Strip 06 attempt 2/4 worker 1 seed=partial -> strip_06_mobile_all.xlsx
+2026-12-11 10:39:11  FAIL  Strip 06 code=4 attempt 2/4
+2026-12-11 10:40:11  START Strip 06 attempt 3/4 worker 1 seed=partial -> strip_06_mobile_all.xlsx
+2026-12-11 10:41:20  FAIL  Strip 06 code=4 attempt 3/4
+2026-12-11 10:42:50  START Strip 06 attempt 4/4 worker 1 seed=partial -> strip_06_mobile_all.xlsx
+2026-12-11 10:43:59  FAIL  Strip 06 code=4 attempt 4/4
+2026-12-11 10:43:59  GIVE UP Strip 06 after 4 attempts
+2026-12-11 10:43:59  LOCK  released
+2026-12-11 10:43:59  RUN FINISHED
+2026-12-11 10:43:59    MISSING Strip 06         rows=0
+2026-12-11 10:43:59    OK      Strip 16         rows=5
+2026-12-11 10:43:59  1/2 strip workbooks written with shops
+2026-12-11 10:44:01  ======================================================================
+2026-12-11 10:44:01  RUN START district=buldhana method=strips workers=4 parallel-tabs=3 units=2 queries=5
+2026-12-11 10:44:01  polygon: C:\Users\nom\Evaara-Scraper-\google_scraper\maharashtra\polygons\buldhana.geojson
+2026-12-11 10:44:01  out: C:\Users\nom\Evaara-Scraper-\google_scraper\buldhana_strips_20261209
+2026-12-11 10:44:01    Strip 06         20.079462,75.923190,20.127827,76.826266 rows=6-6 cells=15
+2026-12-11 10:44:01    Strip 16         20.563112,75.923190,20.611477,76.826266 rows=16-16 cells=17
+2026-12-11 10:44:01  queries: cell phone store | smartphone accessories | mobile phone repair shop | मोबाईल दुकान | मोबाईल रिपेयरिंग
+2026-12-11 10:44:01  LOCK  acquired evaara_scraper_b9ca816a1202.lock
+2026-12-11 10:44:01  RESET Strip 16 (old workbook kept as strip_16_mobile_all.prev.xlsx)
+2026-12-11 10:44:01  START Strip 16 attempt 1/4 worker 0 seed=none -> strip_16_mobile_all.xlsx
+2026-12-11 10:44:01  START Strip 06 attempt 1/4 worker 1 seed=partial -> strip_06_mobile_all.xlsx
+2026-12-11 10:45:10  FAIL  Strip 06 code=4 attempt 1/4
+2026-12-11 10:45:40  START Strip 06 attempt 2/4 worker 1 seed=partial -> strip_06_mobile_all.xlsx
+2026-12-11 10:46:50  FAIL  Strip 06 code=4 attempt 2/4
+2026-12-11 10:47:51  START Strip 06 attempt 3/4 worker 1 seed=partial -> strip_06_mobile_all.xlsx
+2026-12-11 10:48:22  DONE  Strip 06 code=0
+2026-12-11 11:06:59  DONE  Strip 16 code=0
+2026-12-11 11:06:59  LOCK  released
+2026-12-11 11:06:59  RUN FINISHED
+2026-12-11 11:06:59    OK      Strip 06         rows=18
+2026-12-11 11:06:59    OK      Strip 16         rows=5
+2026-12-11 11:06:59  2/2 strip workbooks written with shops
