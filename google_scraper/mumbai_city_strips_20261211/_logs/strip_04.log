@@ -1,0 +1,101 @@
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ GPS grid search                                                             │
+│ Area: custom bounding box                                                   │
+│ BBox: S 19.01248  W 72.79168  N 19.05259  E 72.90681                        │
+│ (4.5 km tall x 12.1 km wide)                                                │
+│ Cells: 1 x 3 = 3 of 3 (polygon-clipped, mumbai_city.geojson) (step 0.05° ≈  │
+│ 5.6 km)                                                                     │
+│ Zoom: auto → 14z                                                            │
+│ Searches: 3 cells x 5 keywords = 15                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+Cells that hit Google's 120-result cap are split into 4 smaller cells 
+automatically (down to --min-step 0.00125° or --max-zoom 18, whichever comes 
+first).
+Zero-yield guard: stop refinement after 50 split cells with at most 1 new 
+shop(s). Base cells always finish.
+Deep-split guard: at z17+, split only when at least 1 fresh in-band place(s) 
+are found.
+profile: C:\Users\Nom\.cache\maps-scraper\profile_mumbai_city_strip_w1
+→ cell phone store @ 19.0325,72.8109 z14
+  ↳ 6 result(s) outside the grid area skipped
+  ↳ 2 result(s) outside the district boundary skipped
+✓ 10 unique places (from 18 cards)
+  Top 10 Store | Mobiles, TV, Laptop, Ac ----------------- 100% 0:00:14 0:00:00
+  cell 1: +10 new | total 10 | 2 queued
+→ cell phone store @ 19.0325,72.8492 z14
+  ↳ 5 result(s) outside the grid area skipped
+  ↳ 2 result(s) outside the district boundary skipped
+✓ 12 unique places (from 19 cards) · 9 already collected
+  Top 10 Store | Mobiles, TV, Laptop, Ac ----------------- 100% 0:00:05 0:00:00
+  cell 2: +3 new | total 13 | 1 queued
+→ cell phone store @ 19.0325,72.8876 z14
+  ↳ 51 result(s) outside the grid area skipped
+  ↳ 14 result(s) outside the district boundary skipped
+✓ 47 unique places (from 114 cards) · 6 already collected
+  Hiba Mobile Shop --------------------------------------- 100% 0:01:09 0:00:00
+  cell 3: +41 new | total 54 | 0 queued
+→ smartphone accessories @ 19.0325,72.8109 z14
+  ↳ 63 result(s) outside the grid area skipped
+  ↳ 9 result(s) outside the district boundary skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 48 unique places (from 120 cards) · 16 already collected
+  Mahadev Mobile Cover Mahadeo Saw ----------------------- 100% 0:00:34 0:00:00
+  cell 1: +32 new | total 86 | 2 queued
+  ↳ 120-result cap (48 in-band, 78 in-district): splitting into 1 sub-cells at 
+zoom 15
+→ smartphone accessories @ 19.0325,72.8492 z14
+  ↳ 52 result(s) outside the grid area skipped
+  ↳ 16 result(s) outside the district boundary skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 50 unique places (from 120 cards) · 45 already collected
+  Mahaveer mobile & accessories -------------------------- 100% 0:00:12 0:00:00
+  cell 2: +5 new | total 91 | 2 queued
+  ↳ 120-result cap (50 in-band, 68 in-district): splitting into 4 sub-cells at 
+zoom 15
+→ smartphone accessories @ 19.0325,72.8876 z14
+  ↳ 66 result(s) outside the grid area skipped
+  ↳ 13 result(s) outside the district boundary skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 41 unique places (from 120 cards) · 39 already collected
+  RASHID MOBILE ACCESSORIES ------------------------------ 100% 0:00:05 0:00:00
+  cell 3: +2 new | total 93 | 5 queued
+  ↳ 120-result cap (41 in-band, 45 in-district): splitting into 2 sub-cells at 
+zoom 15
+→ smartphone accessories @ 19.0225,72.8205 z15
+  ↳ 52 result(s) outside the grid area skipped
+  ↳ 2 result(s) outside the district boundary skipped
+✓ 40 unique places (from 94 cards) · 39 already collected
+  Shubh Mobile ---------------------------------------- 100% 0:00:05 0:00:00
+  cell 4: +1 new | total 94 | 6 queued
+→ smartphone accessories @ 19.0225,72.8397 z15
+  ↳ 54 result(s) outside the grid area skipped
+  ↳ 1 result(s) outside the district boundary skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 60 unique places (from 120 cards) · 53 already collected
+  My Jio Store ---------------------------------------- 100% 0:00:11 0:00:00
+  cell 5: +7 new | total 101 | 5 queued
+  ↳ 120-result cap (60 in-band, 81 in-district): splitting into 4 sub-cells at 
+zoom 16
+→ smartphone accessories @ 19.0225,72.8588 z15
+  ↳ 23 result(s) outside the grid area skipped
+  ↳ 2 result(s) outside the district boundary skipped
+✓ 48 unique places (from 74 cards) · 41 already collected
+  LUXURIA MOBILE ACCESSORIES ----------------------------- 100% 0:00:08 0:00:00
+  cell 6: +7 new | total 108 | 8 queued
+→ smartphone accessories @ 19.0426,72.8397 z15
+  ↳ 42 result(s) outside the grid area skipped
+  ↳ 11 result(s) outside the district boundary skipped
+✓ 41 unique places (from 94 cards) · 41 already collected
+  no new places in this cell
+  cell 7: +0 new | total 108 | 7 queued
+→ smartphone accessories @ 19.0426,72.8588 z15
+  ↳ 28 result(s) outside the grid area skipped
+  ↳ 8 result(s) outside the district boundary skipped
+✓ 44 unique places (from 80 cards) · 42 already collected
+  NO-1 Mobile ---------------------------------------- 100% 0:00:03 0:00:00
+  cell 8: +2 new | total 110 | 6 queued
+→ smartphone accessories @ 19.0225,72.8780 z15

@@ -1,0 +1,113 @@
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ GPS grid search                                                             │
+│ Area: custom bounding box                                                   │
+│ BBox: S 18.89216  W 72.79168  N 18.93227  E 72.90681                        │
+│ (4.5 km tall x 12.1 km wide)                                                │
+│ Cells: 1 x 3 = 2 of 3 (polygon-clipped, mumbai_city.geojson) (step 0.05° ≈  │
+│ 5.6 km)                                                                     │
+│ Zoom: auto → 14z                                                            │
+│ Searches: 2 cells x 5 keywords = 10                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+Cells that hit Google's 120-result cap are split into 4 smaller cells 
+automatically (down to --min-step 0.00125° or --max-zoom 18, whichever comes 
+first).
+Zero-yield guard: stop refinement after 50 split cells with at most 1 new 
+shop(s). Base cells always finish.
+Deep-split guard: at z17+, split only when at least 1 fresh in-band place(s) 
+are found.
+profile: C:\Users\Nom\.cache\maps-scraper\profile_mumbai_city_strip_w2
+→ cell phone store @ 18.9122,72.8109 z14
+  ↳ 74 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 46 unique places (from 120 cards)
+  AZ Stores ---------------------------------------- 100% 0:01:02 0:00:00
+  cell 1: +46 new | total 46 | 1 queued
+  ↳ 120-result cap (46 in-band, 113 in-district): splitting into 3 sub-cells at
+zoom 15
+→ cell phone store @ 18.9122,72.8492 z14
+  ↳ 75 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 45 unique places (from 120 cards) · 45 already collected
+  no new places in this cell
+  cell 2: +0 new | total 46 | 3 queued
+  ↳ 120-result cap (45 in-band, 112 in-district): splitting into 1 sub-cells at
+zoom 15
+→ cell phone store @ 18.9022,72.8013 z15
+  ↳ 88 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 30 unique places (from 120 cards) · 20 already collected
+  Jain Communication Centre ------------------------------ 100% 0:00:13 0:00:00
+  cell 3: +10 new | total 56 | 3 queued
+  ↳ cap had only 30 in-band (43 in-district) result(s); not splitting this cell
+→ cell phone store @ 18.9022,72.8205 z15
+  ↳ 58 result(s) outside the grid area skipped
+✓ 36 unique places (from 94 cards) · 30 already collected
+  Garden Gen Store --------------------------------------- 100% 0:00:07 0:00:00
+  cell 4: +6 new | total 62 | 2 queued
+→ cell phone store @ 18.9222,72.8205 z15
+  ↳ 46 result(s) outside the grid area skipped
+✓ 47 unique places (from 94 cards) · 44 already collected
+  K.G.N. Telecom ---------------------------------------- 100% 0:00:04 0:00:00
+  cell 5: +3 new | total 65 | 1 queued
+→ cell phone store @ 18.9222,72.8397 z15
+  ↳ 68 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 52 unique places (from 120 cards) · 51 already collected
+  Custom Tales Mobile Cover and Customiz ----------------- 100% 0:00:04 0:00:00
+  cell 6: +1 new | total 66 | 0 queued
+  ↳ 120-result cap (52 in-band, 110 in-district): splitting into 4 sub-cells at
+zoom 16
+→ cell phone store @ 18.9172,72.8349 z16
+  ↳ 74 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 44 unique places (from 120 cards) · 40 already collected
+  George Handicraft & George Communicati ----------------- 100% 0:00:13 0:00:00
+  cell 7: +4 new | total 70 | 3 queued
+  ↳ 120-result cap (44 in-band, 65 in-district): splitting into 3 sub-cells at 
+zoom 17
+→ cell phone store @ 18.9172,72.8444 z16
+  ↳ 87 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 32 unique places (from 120 cards) · 31 already collected
+  Bell Spin ---------------------------------------- 100% 0:00:03 0:00:00
+  cell 8: +1 new | total 71 | 5 queued
+  ↳ cap had only 32 in-band (58 in-district) result(s); not splitting this cell
+→ cell phone store @ 18.9273,72.8349 z16
+  ↳ 60 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 60 unique places (from 120 cards) · 48 already collected
+  Star Mobile ---------------------------------------- 100% 0:00:14 0:00:00
+  cell 9: +12 new | total 83 | 4 queued
+  ↳ 120-result cap (60 in-band, 101 in-district): splitting into 4 sub-cells at
+zoom 17
+→ cell phone store @ 18.9273,72.8444 z16
+  ↳ 71 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 48 unique places (from 120 cards) · 46 already collected
+  Mega Collection ---------------------------------------- 100% 0:00:03 0:00:00
+  cell 10: +2 new | total 85 | 7 queued
+  ↳ 120-result cap (48 in-band, 80 in-district): splitting into 2 sub-cells at 
+zoom 17
+→ cell phone store @ 18.9147,72.8325 z17
+  ↳ 63 result(s) outside the grid area skipped
+✓ 30 unique places (from 94 cards) · 27 already collected
+  DESI CHAI ---------------------------------------- 100% 0:00:04 0:00:00
+  cell 11: +3 new | total 88 | 8 queued
+→ cell phone store @ 18.9197,72.8325 z17
+  ↳ 77 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 42 unique places (from 120 cards) · 41 already collected
+  Ajay Kumar Collection AJAYKUMARGUPTA ------------------- 100% 0:00:02 0:00:00
+  cell 12: +1 new | total 89 | 7 queued
+  ↳ 120-result cap (42 in-band, 60 in-district): splitting into 4 sub-cells at 
+zoom 18
+→ cell phone store @ 18.9197,72.8373 z17

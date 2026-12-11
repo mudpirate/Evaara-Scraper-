@@ -1,0 +1,3856 @@
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ GPS grid search                                                             │
+│ Area: custom bounding box                                                   │
+│ BBox: S 19.73270  W 72.65261  N 19.78223  E 73.50451                        │
+│ (5.5 km tall x 89.3 km wide)                                                │
+│ Cells: 1 x 18 = 18 of 18 (polygon-clipped, palghar.geojson) (step 0.05° ≈   │
+│ 5.6 km)                                                                     │
+│ Zoom: auto → 14z                                                            │
+│ Searches: 18 cells x 5 keywords = 90                                        │
+└─────────────────────────────────────────────────────────────────────────────┘
+Cells that hit Google's 120-result cap are split into 4 smaller cells 
+automatically (down to --min-step 0.00125° or --max-zoom 18, whichever comes 
+first).
+Zero-yield guard: stop refinement after 50 split cells with at most 1 new 
+shop(s). Base cells always finish.
+Deep-split guard: at z17+, split only when at least 1 fresh in-band place(s) 
+are found.
+profile: C:\Users\Nom\.cache\maps-scraper\profile_palghar_strip_w1
+→ cell phone store @ 19.7575,72.6763 z14
+  ↳ 19 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 1: +0 new | total 0 | 17 queued
+→ cell phone store @ 19.7575,72.7236 z14
+  ↳ 16 result(s) outside the grid area skipped
+✓ 3 unique places (from 19 cards)
+  MOBILE CONNECT ---------------------------------------- 100% 0:00:08 0:00:00
+  cell 2: +3 new | total 3 | 16 queued
+→ cell phone store @ 19.7575,72.7709 z14
+  ↳ 10 result(s) outside the grid area skipped
+✓ 9 unique places (from 19 cards) · 3 already collected
+  Radha Krishna Telecom Boisar --------------------------- 100% 0:00:09 0:00:00
+  cell 3: +6 new | total 9 | 15 queued
+→ cell phone store @ 19.7575,72.8183 z14
+  ↳ 10 result(s) outside the grid area skipped
+✓ 8 unique places (from 18 cards) · 7 already collected
+  Maharani Bhatiyani Mobile ------------------------------ 100% 0:00:02 0:00:00
+  cell 4: +1 new | total 10 | 14 queued
+→ cell phone store @ 19.7575,72.8656 z14
+  ↳ 18 result(s) outside the grid area skipped
+✓ 1 unique places (from 19 cards) · 1 already collected
+  no new places in this cell
+  cell 5: +0 new | total 10 | 13 queued
+→ cell phone store @ 19.7575,72.9129 z14
+  ↳ 18 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 6: +0 new | total 10 | 12 queued
+→ cell phone store @ 19.7575,72.9602 z14
+  ↳ 18 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 7: +0 new | total 10 | 11 queued
+→ cell phone store @ 19.7575,73.0076 z14
+  ↳ 16 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 8: +0 new | total 10 | 10 queued
+→ cell phone store @ 19.7575,73.0549 z14
+  ↳ 17 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 9: +0 new | total 10 | 9 queued
+→ cell phone store @ 19.7575,73.1022 z14
+  ↳ 17 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 10: +0 new | total 10 | 8 queued
+→ cell phone store @ 19.7575,73.1496 z14
+  ↳ 17 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 11: +0 new | total 10 | 7 queued
+→ cell phone store @ 19.7575,73.1969 z14
+  ↳ 16 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 12: +0 new | total 10 | 6 queued
+→ cell phone store @ 19.7575,73.2442 z14
+  ↳ 16 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 13: +0 new | total 10 | 5 queued
+→ cell phone store @ 19.7575,73.2915 z14
+  ↳ 17 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 14: +0 new | total 10 | 4 queued
+→ cell phone store @ 19.7575,73.3389 z14
+  ↳ 16 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 15: +0 new | total 10 | 3 queued
+→ cell phone store @ 19.7575,73.3862 z14
+  ↳ 16 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 16: +0 new | total 10 | 2 queued
+→ cell phone store @ 19.7575,73.4335 z14
+  ↳ 16 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 17: +0 new | total 10 | 1 queued
+→ cell phone store @ 19.7575,73.4808 z14
+  ↳ 15 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 18: +0 new | total 10 | 0 queued
+→ smartphone accessories @ 19.7575,72.6763 z14
+  ↳ 119 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 1 unique places (from 120 cards)
+  Top 10 Store | Mobiles, TV, Laptop, Ac ----------------- 100% 0:00:01 0:00:00
+  cell 1: +1 new | total 11 | 17 queued
+  ↳ cap had only 1 in-band (42 in-district) result(s); not splitting this cell
+→ smartphone accessories @ 19.7575,72.7236 z14
+  ↳ 89 result(s) outside the grid area skipped
+✓ 5 unique places (from 94 cards) · 5 already collected
+  no new places in this cell
+  cell 2: +0 new | total 11 | 16 queued
+→ smartphone accessories @ 19.7575,72.7709 z14
+  ↳ 113 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 7 unique places (from 120 cards) · 7 already collected
+  no new places in this cell
+  cell 3: +0 new | total 11 | 15 queued
+  ↳ cap had only 7 in-band (52 in-district) result(s); not splitting this cell
+→ smartphone accessories @ 19.7575,72.8183 z14
+  ↳ 115 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 5 unique places (from 120 cards) · 5 already collected
+  no new places in this cell
+  cell 4: +0 new | total 11 | 14 queued
+  ↳ cap had only 5 in-band (47 in-district) result(s); not splitting this cell
+→ smartphone accessories @ 19.7575,72.8656 z14
+  ↳ 119 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 1 unique places (from 120 cards) · 1 already collected
+  no new places in this cell
+  cell 5: +0 new | total 11 | 13 queued
+  ↳ cap had only 1 in-band (37 in-district) result(s); not splitting this cell
+→ smartphone accessories @ 19.7575,72.9129 z14
+  ↳ 79 result(s) outside the grid area skipped
+✓ 1 unique places (from 80 cards) · 1 already collected
+  no new places in this cell
+  cell 6: +0 new | total 11 | 12 queued
+→ smartphone accessories @ 19.7575,72.9602 z14
+  ↳ 119 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 1 unique places (from 120 cards) · 1 already collected
+  no new places in this cell
+  cell 7: +0 new | total 11 | 11 queued
+  ↳ cap had only 1 in-band (28 in-district) result(s); not splitting this cell
+→ smartphone accessories @ 19.7575,73.0076 z14
+  ↳ 119 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 1 unique places (from 120 cards) · 1 already collected
+  no new places in this cell
+  cell 8: +0 new | total 11 | 10 queued
+  ↳ cap had only 1 in-band (19 in-district) result(s); not splitting this cell
+→ smartphone accessories @ 19.7575,73.0549 z14
+  ↳ 119 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 1 unique places (from 120 cards) · 1 already collected
+  no new places in this cell
+  cell 9: +0 new | total 11 | 9 queued
+  ↳ cap had only 1 in-band (16 in-district) result(s); not splitting this cell
+→ smartphone accessories @ 19.7575,73.1022 z14
+  ↳ 119 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 1 unique places (from 120 cards) · 1 already collected
+  no new places in this cell
+  cell 10: +0 new | total 11 | 8 queued
+  ↳ cap had only 1 in-band (15 in-district) result(s); not splitting this cell
+→ smartphone accessories @ 19.7575,73.1496 z14
+  ↳ 119 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 1 unique places (from 120 cards) · 1 already collected
+  no new places in this cell
+  cell 11: +0 new | total 11 | 7 queued
+  ↳ cap had only 1 in-band (15 in-district) result(s); not splitting this cell
+→ smartphone accessories @ 19.7575,73.1969 z14
+  ↳ 120 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 12: +0 new | total 11 | 6 queued
+  ↳ cap had only 0 in-band (9 in-district) result(s); not splitting this cell
+→ smartphone accessories @ 19.7575,73.2442 z14
+  ↳ 120 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 13: +0 new | total 11 | 5 queued
+  ↳ cap had only 0 in-band (7 in-district) result(s); not splitting this cell
+→ smartphone accessories @ 19.7575,73.2915 z14
+  ↳ 120 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 14: +0 new | total 11 | 4 queued
+  ↳ cap had only 0 in-band (13 in-district) result(s); not splitting this cell
+→ smartphone accessories @ 19.7575,73.3389 z14
+  ↳ 120 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 15: +0 new | total 11 | 3 queued
+  ↳ cap had only 0 in-band (12 in-district) result(s); not splitting this cell
+→ smartphone accessories @ 19.7575,73.3862 z14
+  ↳ 99 result(s) outside the grid area skipped
+✓ 1 unique places (from 100 cards) · 1 already collected
+  no new places in this cell
+  cell 16: +0 new | total 11 | 2 queued
+→ smartphone accessories @ 19.7575,73.4335 z14
+  ↳ 119 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 1 unique places (from 120 cards) · 1 already collected
+  no new places in this cell
+  cell 17: +0 new | total 11 | 1 queued
+  ↳ cap had only 1 in-band (12 in-district) result(s); not splitting this cell
+→ smartphone accessories @ 19.7575,73.4808 z14
+  ↳ 120 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 18: +0 new | total 11 | 0 queued
+  ↳ cap had only 0 in-band (0 in-district) result(s); not splitting this cell
+→ mobile phone repair shop @ 19.7575,72.6763 z14
+  ↳ 118 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 2 unique places (from 120 cards) · 1 already collected
+  ST COMMUNICATION --------------------------------------- 100% 0:00:02 0:00:00
+  cell 1: +1 new | total 12 | 17 queued
+  ↳ cap had only 2 in-band (46 in-district) result(s); not splitting this cell
+→ mobile phone repair shop @ 19.7575,72.7236 z14
+  ↳ 112 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 8 unique places (from 120 cards) · 4 already collected
+  Patil Mobile Shop -------------------------------------- 100% 0:00:07 0:00:00
+  cell 2: +4 new | total 16 | 16 queued
+  ↳ cap had only 8 in-band (70 in-district) result(s); not splitting this cell
+→ mobile phone repair shop @ 19.7575,72.7709 z14
+  ↳ 111 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 9 unique places (from 120 cards) · 8 already collected
+  Sirgiram Baba ---------------------------------------- 100% 0:00:02 0:00:00
+  cell 3: +1 new | total 17 | 15 queued
+  ↳ cap had only 9 in-band (74 in-district) result(s); not splitting this cell
+→ mobile phone repair shop @ 19.7575,72.8183 z14
+  ↳ 111 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 9 unique places (from 120 cards) · 8 already collected
+  Smartphone Repair -------------------------------------- 100% 0:00:03 0:00:00
+  cell 4: +1 new | total 18 | 14 queued
+  ↳ cap had only 9 in-band (53 in-district) result(s); not splitting this cell
+→ mobile phone repair shop @ 19.7575,72.8656 z14
+  ↳ 116 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 4 unique places (from 120 cards) · 3 already collected
+  Tohit mobile shop -------------------------------------- 100% 0:00:02 0:00:00
+  cell 5: +1 new | total 19 | 13 queued
+  ↳ cap had only 4 in-band (35 in-district) result(s); not splitting this cell
+→ mobile phone repair shop @ 19.7575,72.9129 z14
+  ↳ 119 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 1 unique places (from 120 cards) · 1 already collected
+  no new places in this cell
+  cell 6: +0 new | total 19 | 12 queued
+  ↳ cap had only 1 in-band (19 in-district) result(s); not splitting this cell
+→ mobile phone repair shop @ 19.7575,72.9602 z14
+  ↳ 119 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 1 unique places (from 120 cards) · 1 already collected
+  no new places in this cell
+  cell 7: +0 new | total 19 | 11 queued
+  ↳ cap had only 1 in-band (15 in-district) result(s); not splitting this cell
+→ mobile phone repair shop @ 19.7575,73.0076 z14
+  ↳ 120 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 8: +0 new | total 19 | 10 queued
+  ↳ cap had only 0 in-band (7 in-district) result(s); not splitting this cell
+→ mobile phone repair shop @ 19.7575,73.0549 z14
+  ↳ 120 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 9: +0 new | total 19 | 9 queued
+  ↳ cap had only 0 in-band (8 in-district) result(s); not splitting this cell
+→ mobile phone repair shop @ 19.7575,73.1022 z14
+  ↳ 120 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 10: +0 new | total 19 | 8 queued
+  ↳ cap had only 0 in-band (4 in-district) result(s); not splitting this cell
+→ mobile phone repair shop @ 19.7575,73.1496 z14
+  ↳ 120 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 11: +0 new | total 19 | 7 queued
+  ↳ cap had only 0 in-band (3 in-district) result(s); not splitting this cell
+→ mobile phone repair shop @ 19.7575,73.1969 z14
+  ↳ 119 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 1 unique places (from 120 cards)
+  कुमार मालक ---------------------------------------- 100% 0:00:02 0:00:00
+  cell 12: +1 new | total 20 | 6 queued
+  ↳ cap had only 1 in-band (7 in-district) result(s); not splitting this cell
+→ mobile phone repair shop @ 19.7575,73.2442 z14
+  ↳ 119 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 1 unique places (from 120 cards) · 1 already collected
+  no new places in this cell
+  cell 13: +0 new | total 20 | 5 queued
+  ↳ cap had only 1 in-band (6 in-district) result(s); not splitting this cell
+→ mobile phone repair shop @ 19.7575,73.2915 z14
+  ↳ 120 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 14: +0 new | total 20 | 4 queued
+  ↳ cap had only 0 in-band (7 in-district) result(s); not splitting this cell
+→ mobile phone repair shop @ 19.7575,73.3389 z14
+  ↳ 120 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 15: +0 new | total 20 | 3 queued
+  ↳ cap had only 0 in-band (4 in-district) result(s); not splitting this cell
+→ mobile phone repair shop @ 19.7575,73.3862 z14
+  ↳ 120 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 16: +0 new | total 20 | 2 queued
+  ↳ cap had only 0 in-band (4 in-district) result(s); not splitting this cell
+→ mobile phone repair shop @ 19.7575,73.4335 z14
+  ↳ 120 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 17: +0 new | total 20 | 1 queued
+  ↳ cap had only 0 in-band (4 in-district) result(s); not splitting this cell
+→ mobile phone repair shop @ 19.7575,73.4808 z14
+  ↳ 120 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 18: +0 new | total 20 | 0 queued
+  ↳ cap had only 0 in-band (0 in-district) result(s); not splitting this cell
+→ मोबाईल दुकान @ 19.7575,72.6763 z14
+  ↳ 19 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 1: +0 new | total 20 | 17 queued
+→ मोबाईल दुकान @ 19.7575,72.7236 z14
+  ↳ 90 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 29 unique places (from 120 cards) · 9 already collected
+  Fashion Bazaar Trending Wear --------------------------- 100% 0:00:31 0:00:00
+  cell 2: +20 new | total 40 | 16 queued
+  ↳ cap had only 29 in-band (89 in-district) result(s); not splitting this cell
+→ मोबाईल दुकान @ 19.7575,72.7709 z14
+  ↳ 73 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 47 unique places (from 120 cards) · 37 already collected
+  Care eyes ---------------------------------------- 100% 0:00:17 0:00:00
+  cell 3: +10 new | total 50 | 15 queued
+  ↳ 120-result cap (47 in-band, 98 in-district): splitting into 4 sub-cells at 
+zoom 15
+→ मोबाईल दुकान @ 19.7575,72.8183 z14
+  ↳ 74 result(s) outside the grid area skipped
+✓ 20 unique places (from 94 cards) · 18 already collected
+  Shree Automobiles -------------------------------------- 100% 0:00:04 0:00:00
+  cell 4: +2 new | total 52 | 18 queued
+→ मोबाईल दुकान @ 19.7575,72.8656 z14
+  ↳ 111 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 9 unique places (from 120 cards) · 7 already collected
+  Dhanvantri Electric And Hardware Store ----------------- 100% 0:00:03 0:00:00
+  cell 5: +2 new | total 54 | 17 queued
+  ↳ cap had only 9 in-band (56 in-district) result(s); not splitting this cell
+→ मोबाईल दुकान @ 19.7575,72.9129 z14
+  ↳ 116 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 4 unique places (from 120 cards) · 2 already collected
+  Nisarg Gharguti Khanaval ------------------------------- 100% 0:00:03 0:00:00
+  cell 6: +2 new | total 56 | 16 queued
+  ↳ cap had only 4 in-band (50 in-district) result(s); not splitting this cell
+→ मोबाईल दुकान @ 19.7575,72.9602 z14
+  ↳ 116 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 4 unique places (from 120 cards) · 4 already collected
+  no new places in this cell
+  cell 7: +0 new | total 56 | 15 queued
+  ↳ cap had only 4 in-band (41 in-district) result(s); not splitting this cell
+→ मोबाईल दुकान @ 19.7575,73.0076 z14
+  ↳ 116 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 4 unique places (from 120 cards) · 2 already collected
+  Pooja mobile ---------------------------------------- 100% 0:00:04 0:00:00
+  cell 8: +2 new | total 58 | 14 queued
+  ↳ cap had only 4 in-band (21 in-district) result(s); not splitting this cell
+→ मोबाईल दुकान @ 19.7575,73.0549 z14
+  ↳ 12 result(s) outside the grid area skipped
+✓ 4 unique places (from 16 cards)
+  Sre ganesh mobile shop --------------------------------- 100% 0:00:07 0:00:00
+  cell 9: +4 new | total 62 | 13 queued
+→ मोबाईल दुकान @ 19.7575,73.1022 z14
+  ↳ 87 result(s) outside the grid area skipped
+✓ 6 unique places (from 94 cards) · 5 already collected
+  मंथन चहा ---------------------------------------- 100% 0:00:02 0:00:00
+  cell 10: +1 new | total 63 | 12 queued
+→ मोबाईल दुकान @ 19.7575,73.1496 z14
+  ↳ 17 result(s) outside the grid area skipped
+✓ 2 unique places (from 19 cards)
+  Rohit Mobile Repering ---------------------------------- 100% 0:00:03 0:00:00
+  cell 11: +2 new | total 65 | 11 queued
+→ मोबाईल दुकान @ 19.7575,73.1969 z14
+  ↳ 11 result(s) outside the grid area skipped
+✓ 4 unique places (from 15 cards) · 3 already collected
+  Krushna taral ---------------------------------------- 100% 0:00:02 0:00:00
+  cell 12: +1 new | total 66 | 10 queued
+→ मोबाईल दुकान @ 19.7575,73.2442 z14
+  ↳ 11 result(s) outside the grid area skipped
+✓ 2 unique places (from 13 cards) · 2 already collected
+  no new places in this cell
+  cell 13: +0 new | total 66 | 9 queued
+→ मोबाईल दुकान @ 19.7575,73.2915 z14
+  ↳ 118 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 2 unique places (from 120 cards) · 2 already collected
+  no new places in this cell
+  cell 14: +0 new | total 66 | 8 queued
+  ↳ cap had only 2 in-band (11 in-district) result(s); not splitting this cell
+→ मोबाईल दुकान @ 19.7575,73.3389 z14
+  ↳ 117 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 3 unique places (from 120 cards) · 2 already collected
+  Bone Joint Natural Medicine Wanganpada ----------------- 100% 0:00:02 0:00:00
+  cell 15: +1 new | total 67 | 7 queued
+  ↳ cap had only 3 in-band (10 in-district) result(s); not splitting this cell
+→ मोबाईल दुकान @ 19.7575,73.3862 z14
+  ↳ 117 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 3 unique places (from 120 cards) · 3 already collected
+  no new places in this cell
+  cell 16: +0 new | total 67 | 6 queued
+  ↳ cap had only 3 in-band (14 in-district) result(s); not splitting this cell
+→ मोबाईल दुकान @ 19.7575,73.4335 z14
+  ↳ 100 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 17: +0 new | total 67 | 5 queued
+→ मोबाईल दुकान @ 19.7575,73.4808 z14
+! result list never appeared (page title: Google Maps) (attempt 1/2)
+✗ cell 18: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%A6%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%A8/@19.757465,73.480847,
+14z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल दुकान @ 19.7575,73.4808 z14
+✗ cell 18: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%A6%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%A8/@19.757465,73.480847,
+14z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल दुकान @ 19.7575,73.4808 z14
+✗ cell 18: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%A6%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%A8/@19.757465,73.480847,
+14z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 18: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%A6%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%A8/@19.757465,73.480847,
+14z", waiting until "domcontentloaded"
+); not marked done
+→ मोबाईल दुकान @ 19.7451,72.7591 z15
+✗ cell 19: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%A6%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%A8/@19.745084,72.759098,
+15z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल दुकान @ 19.7451,72.7591 z15
+✗ cell 19: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%A6%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%A8/@19.745084,72.759098,
+15z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल दुकान @ 19.7451,72.7591 z15
+✗ cell 19: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%A6%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%A8/@19.745084,72.759098,
+15z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 19: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%A6%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%A8/@19.745084,72.759098,
+15z", waiting until "domcontentloaded"
+); not marked done
+→ मोबाईल दुकान @ 19.7451,72.7828 z15
+✗ cell 20: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%A6%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%A8/@19.745084,72.782762,
+15z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल दुकान @ 19.7451,72.7828 z15
+✗ cell 20: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%A6%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%A8/@19.745084,72.782762,
+15z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल दुकान @ 19.7451,72.7828 z15
+✗ cell 20: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%A6%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%A8/@19.745084,72.782762,
+15z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 20: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%A6%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%A8/@19.745084,72.782762,
+15z", waiting until "domcontentloaded"
+); not marked done
+→ मोबाईल दुकान @ 19.7698,72.7591 z15
+✗ cell 21: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%A6%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%A8/@19.769846,72.759098,
+15z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल दुकान @ 19.7698,72.7591 z15
+✗ cell 21: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%A6%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%A8/@19.769846,72.759098,
+15z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल दुकान @ 19.7698,72.7591 z15
+✗ cell 21: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%A6%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%A8/@19.769846,72.759098,
+15z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 21: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%A6%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%A8/@19.769846,72.759098,
+15z", waiting until "domcontentloaded"
+); not marked done
+→ मोबाईल दुकान @ 19.7698,72.7828 z15
+✗ cell 22: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%A6%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%A8/@19.769846,72.782762,
+15z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल दुकान @ 19.7698,72.7828 z15
+! result list never appeared (page title: Google Maps) (attempt 1/2)
+✗ cell 22: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%A6%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%A8/@19.769846,72.782762,
+15z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल दुकान @ 19.7698,72.7828 z15
+✗ cell 22: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%A6%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%A8/@19.769846,72.782762,
+15z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 22: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%A6%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%A8/@19.769846,72.782762,
+15z", waiting until "domcontentloaded"
+); not marked done
+→ मोबाईल रिपेयरिंग @ 19.7575,72.6763 z14
+✗ cell 1: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.676275,14z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल रिपेयरिंग @ 19.7575,72.6763 z14
+✗ cell 1: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.676275,14z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल रिपेयरिंग @ 19.7575,72.6763 z14
+✗ cell 1: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.676275,14z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 1: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.676275,14z", waiting until "domcontentloaded"
+); not marked done
+→ मोबाईल रिपेयरिंग @ 19.7575,72.7236 z14
+✗ cell 2: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.723603,14z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल रिपेयरिंग @ 19.7575,72.7236 z14
+✗ cell 2: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.723603,14z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल रिपेयरिंग @ 19.7575,72.7236 z14
+✗ cell 2: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.723603,14z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 2: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.723603,14z", waiting until "domcontentloaded"
+); not marked done
+→ मोबाईल रिपेयरिंग @ 19.7575,72.7709 z14
+✗ cell 3: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.770930,14z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल रिपेयरिंग @ 19.7575,72.7709 z14
+✗ cell 3: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.770930,14z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल रिपेयरिंग @ 19.7575,72.7709 z14
+✗ cell 3: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.770930,14z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 3: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.770930,14z", waiting until "domcontentloaded"
+); not marked done
+→ मोबाईल रिपेयरिंग @ 19.7575,72.8183 z14
+✗ cell 4: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.818258,14z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल रिपेयरिंग @ 19.7575,72.8183 z14
+✗ cell 4: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.818258,14z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल रिपेयरिंग @ 19.7575,72.8183 z14
+✗ cell 4: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.818258,14z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 4: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.818258,14z", waiting until "domcontentloaded"
+); not marked done
+→ मोबाईल रिपेयरिंग @ 19.7575,72.8656 z14
+! result list never appeared (page title: Google Maps) (attempt 1/2)
+✗ cell 5: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.865586,14z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल रिपेयरिंग @ 19.7575,72.8656 z14
+✗ cell 5: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.865586,14z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल रिपेयरिंग @ 19.7575,72.8656 z14
+✗ cell 5: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.865586,14z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 5: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.865586,14z", waiting until "domcontentloaded"
+); not marked done
+→ मोबाईल रिपेयरिंग @ 19.7575,72.9129 z14
+✗ cell 6: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.912914,14z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल रिपेयरिंग @ 19.7575,72.9129 z14
+! result list never appeared (page title: Google Maps) (attempt 1/2)
+✗ cell 6: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.912914,14z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल रिपेयरिंग @ 19.7575,72.9129 z14
+✗ cell 6: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.912914,14z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 6: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.912914,14z", waiting until "domcontentloaded"
+); not marked done
+→ मोबाईल रिपेयरिंग @ 19.7575,72.9602 z14
+✗ cell 7: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.960242,14z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल रिपेयरिंग @ 19.7575,72.9602 z14
+✗ cell 7: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.960242,14z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल रिपेयरिंग @ 19.7575,72.9602 z14
+✗ cell 7: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.960242,14z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 7: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.960242,14z", waiting until "domcontentloaded"
+); not marked done
+→ मोबाईल रिपेयरिंग @ 19.7575,73.0076 z14
+✗ cell 8: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.007569,14z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल रिपेयरिंग @ 19.7575,73.0076 z14
+✗ cell 8: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.007569,14z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल रिपेयरिंग @ 19.7575,73.0076 z14
+✗ cell 8: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.007569,14z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 8: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.007569,14z", waiting until "domcontentloaded"
+); not marked done
+→ मोबाईल रिपेयरिंग @ 19.7575,73.0549 z14
+✗ cell 9: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.054897,14z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल रिपेयरिंग @ 19.7575,73.0549 z14
+✗ cell 9: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.054897,14z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल रिपेयरिंग @ 19.7575,73.0549 z14
+✗ cell 9: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.054897,14z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 9: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.054897,14z", waiting until "domcontentloaded"
+); not marked done
+→ मोबाईल रिपेयरिंग @ 19.7575,73.1022 z14
+✗ cell 10: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.102225,14z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल रिपेयरिंग @ 19.7575,73.1022 z14
+✗ cell 10: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.102225,14z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल रिपेयरिंग @ 19.7575,73.1022 z14
+✗ cell 10: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.102225,14z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 10: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.102225,14z", waiting until "domcontentloaded"
+); not marked done
+→ मोबाईल रिपेयरिंग @ 19.7575,73.1496 z14
+✗ cell 11: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.149553,14z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल रिपेयरिंग @ 19.7575,73.1496 z14
+✗ cell 11: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.149553,14z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल रिपेयरिंग @ 19.7575,73.1496 z14
+✗ cell 11: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.149553,14z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 11: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.149553,14z", waiting until "domcontentloaded"
+); not marked done
+→ मोबाईल रिपेयरिंग @ 19.7575,73.1969 z14
+✗ cell 12: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.196880,14z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल रिपेयरिंग @ 19.7575,73.1969 z14
+✗ cell 12: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.196880,14z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल रिपेयरिंग @ 19.7575,73.1969 z14
+✗ cell 12: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.196880,14z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 12: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.196880,14z", waiting until "domcontentloaded"
+); not marked done
+→ मोबाईल रिपेयरिंग @ 19.7575,73.2442 z14
+✗ cell 13: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.244208,14z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल रिपेयरिंग @ 19.7575,73.2442 z14
+✗ cell 13: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.244208,14z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल रिपेयरिंग @ 19.7575,73.2442 z14
+✗ cell 13: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.244208,14z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 13: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.244208,14z", waiting until "domcontentloaded"
+); not marked done
+→ मोबाईल रिपेयरिंग @ 19.7575,73.2915 z14
+✗ cell 14: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.291536,14z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल रिपेयरिंग @ 19.7575,73.2915 z14
+✗ cell 14: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.291536,14z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल रिपेयरिंग @ 19.7575,73.2915 z14
+✗ cell 14: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.291536,14z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 14: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.291536,14z", waiting until "domcontentloaded"
+); not marked done
+→ मोबाईल रिपेयरिंग @ 19.7575,73.3389 z14
+✗ cell 15: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.338864,14z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल रिपेयरिंग @ 19.7575,73.3389 z14
+✗ cell 15: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.338864,14z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल रिपेयरिंग @ 19.7575,73.3389 z14
+✗ cell 15: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.338864,14z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 15: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.338864,14z", waiting until "domcontentloaded"
+); not marked done
+→ मोबाईल रिपेयरिंग @ 19.7575,73.3862 z14
+✗ cell 16: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.386192,14z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल रिपेयरिंग @ 19.7575,73.3862 z14
+✗ cell 16: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.386192,14z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल रिपेयरिंग @ 19.7575,73.3862 z14
+✗ cell 16: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.386192,14z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 16: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.386192,14z", waiting until "domcontentloaded"
+); not marked done
+→ मोबाईल रिपेयरिंग @ 19.7575,73.4335 z14
+✗ cell 17: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.433519,14z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल रिपेयरिंग @ 19.7575,73.4335 z14
+✗ cell 17: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.433519,14z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल रिपेयरिंग @ 19.7575,73.4335 z14
+✗ cell 17: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.433519,14z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 17: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.433519,14z", waiting until "domcontentloaded"
+); not marked done
+→ मोबाईल रिपेयरिंग @ 19.7575,73.4808 z14
+✗ cell 18: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.480847,14z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल रिपेयरिंग @ 19.7575,73.4808 z14
+✗ cell 18: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.480847,14z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल रिपेयरिंग @ 19.7575,73.4808 z14
+✗ cell 18: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.480847,14z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 18: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.480847,14z", waiting until "domcontentloaded"
+); not marked done
+23 unrecovered cell failure(s). Saving the checkpoint only; the strip runner 
+will retry this workbook instead of keeping an incomplete one.
+Partial save: 67 rows → 
+C:\Users\Nom\Evaara-Scraper-\google_scraper\palghar_strips_20261208\strip_10_mo
+bile_all_partial.xlsx
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ GPS grid search                                                             │
+│ Area: custom bounding box                                                   │
+│ BBox: S 19.73270  W 72.65261  N 19.78223  E 73.50451                        │
+│ (5.5 km tall x 89.3 km wide)                                                │
+│ Cells: 1 x 18 = 18 of 18 (polygon-clipped, palghar.geojson) (step 0.05° ≈   │
+│ 5.6 km)                                                                     │
+│ Zoom: auto → 14z                                                            │
+│ Searches: 18 cells x 5 keywords = 90                                        │
+└─────────────────────────────────────────────────────────────────────────────┘
+Cells that hit Google's 120-result cap are split into 4 smaller cells 
+automatically (down to --min-step 0.00125° or --max-zoom 18, whichever comes 
+first).
+Zero-yield guard: stop refinement after 50 split cells with at most 1 new 
+shop(s). Base cells always finish.
+Deep-split guard: at z17+, split only when at least 1 fresh in-band place(s) 
+are found.
+profile: C:\Users\Nom\.cache\maps-scraper\profile_palghar_strip_w1
+Seeded 67 rows from strip_10_mobile_all_partial.xlsx (67 place IDs already 
+known - their pages will be skipped)
+Cell progress: 71 searches already done in a previous run - skipping them 
+(strip_10_mobile_all.progress.jsonl)
+→ मोबाईल दुकान @ 19.7575,73.4808 z14
+✗ cell 1: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%A6%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%A8/@19.757465,73.480847,
+14z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल दुकान @ 19.7575,73.4808 z14
+✗ cell 1: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%A6%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%A8/@19.757465,73.480847,
+14z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल दुकान @ 19.7575,73.4808 z14
+✗ cell 1: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%A6%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%A8/@19.757465,73.480847,
+14z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 1: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%A6%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%A8/@19.757465,73.480847,
+14z", waiting until "domcontentloaded"
+); not marked done
+→ मोबाईल दुकान @ 19.7451,72.7591 z15
+✗ cell 2: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%A6%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%A8/@19.745084,72.759098,
+15z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल दुकान @ 19.7451,72.7591 z15
+✗ cell 2: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%A6%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%A8/@19.745084,72.759098,
+15z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल दुकान @ 19.7451,72.7591 z15
+! result list never appeared (page title: Google Maps) (attempt 1/2)
+✗ cell 2: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%A6%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%A8/@19.745084,72.759098,
+15z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 2: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%A6%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%A8/@19.745084,72.759098,
+15z", waiting until "domcontentloaded"
+); not marked done
+→ मोबाईल दुकान @ 19.7451,72.7828 z15
+✗ cell 3: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%A6%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%A8/@19.745084,72.782762,
+15z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल दुकान @ 19.7451,72.7828 z15
+✗ cell 3: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%A6%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%A8/@19.745084,72.782762,
+15z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल दुकान @ 19.7451,72.7828 z15
+✗ cell 3: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%A6%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%A8/@19.745084,72.782762,
+15z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 3: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%A6%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%A8/@19.745084,72.782762,
+15z", waiting until "domcontentloaded"
+); not marked done
+→ मोबाईल दुकान @ 19.7698,72.7591 z15
+✗ cell 4: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%A6%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%A8/@19.769846,72.759098,
+15z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल दुकान @ 19.7698,72.7591 z15
+✗ cell 4: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%A6%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%A8/@19.769846,72.759098,
+15z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल दुकान @ 19.7698,72.7591 z15
+✗ cell 4: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%A6%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%A8/@19.769846,72.759098,
+15z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 4: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%A6%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%A8/@19.769846,72.759098,
+15z", waiting until "domcontentloaded"
+); not marked done
+→ मोबाईल दुकान @ 19.7698,72.7828 z15
+✗ cell 5: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%A6%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%A8/@19.769846,72.782762,
+15z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल दुकान @ 19.7698,72.7828 z15
+✗ cell 5: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%A6%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%A8/@19.769846,72.782762,
+15z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल दुकान @ 19.7698,72.7828 z15
+✗ cell 5: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%A6%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%A8/@19.769846,72.782762,
+15z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 5: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%A6%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%A8/@19.769846,72.782762,
+15z", waiting until "domcontentloaded"
+); not marked done
+→ मोबाईल रिपेयरिंग @ 19.7575,72.6763 z14
+✗ cell 1: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.676275,14z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल रिपेयरिंग @ 19.7575,72.6763 z14
+✗ cell 1: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.676275,14z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल रिपेयरिंग @ 19.7575,72.6763 z14
+✗ cell 1: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.676275,14z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 1: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.676275,14z", waiting until "domcontentloaded"
+); not marked done
+→ मोबाईल रिपेयरिंग @ 19.7575,72.7236 z14
+✗ cell 2: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.723603,14z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल रिपेयरिंग @ 19.7575,72.7236 z14
+✗ cell 2: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.723603,14z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल रिपेयरिंग @ 19.7575,72.7236 z14
+✗ cell 2: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.723603,14z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 2: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.723603,14z", waiting until "domcontentloaded"
+); not marked done
+→ मोबाईल रिपेयरिंग @ 19.7575,72.7709 z14
+✗ cell 3: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.770930,14z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल रिपेयरिंग @ 19.7575,72.7709 z14
+✗ cell 3: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.770930,14z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल रिपेयरिंग @ 19.7575,72.7709 z14
+! result list never appeared (page title: Google Maps) (attempt 1/2)
+✗ cell 3: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.770930,14z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 3: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.770930,14z", waiting until "domcontentloaded"
+); not marked done
+→ मोबाईल रिपेयरिंग @ 19.7575,72.8183 z14
+✗ cell 4: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.818258,14z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल रिपेयरिंग @ 19.7575,72.8183 z14
+! result list never appeared (page title: Google Maps) (attempt 1/2)
+✗ cell 4: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.818258,14z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल रिपेयरिंग @ 19.7575,72.8183 z14
+✗ cell 4: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.818258,14z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 4: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.818258,14z", waiting until "domcontentloaded"
+); not marked done
+→ मोबाईल रिपेयरिंग @ 19.7575,72.8656 z14
+! result list never appeared (page title: Google Maps) (attempt 1/2)
+✗ cell 5: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.865586,14z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल रिपेयरिंग @ 19.7575,72.8656 z14
+✗ cell 5: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.865586,14z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल रिपेयरिंग @ 19.7575,72.8656 z14
+✗ cell 5: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.865586,14z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 5: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.865586,14z", waiting until "domcontentloaded"
+); not marked done
+→ मोबाईल रिपेयरिंग @ 19.7575,72.9129 z14
+✗ cell 6: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.912914,14z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल रिपेयरिंग @ 19.7575,72.9129 z14
+✗ cell 6: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.912914,14z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल रिपेयरिंग @ 19.7575,72.9129 z14
+✗ cell 6: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.912914,14z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 6: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.912914,14z", waiting until "domcontentloaded"
+); not marked done
+→ मोबाईल रिपेयरिंग @ 19.7575,72.9602 z14
+✗ cell 7: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.960242,14z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल रिपेयरिंग @ 19.7575,72.9602 z14
+✗ cell 7: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.960242,14z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल रिपेयरिंग @ 19.7575,72.9602 z14
+✗ cell 7: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.960242,14z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 7: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.960242,14z", waiting until "domcontentloaded"
+); not marked done
+→ मोबाईल रिपेयरिंग @ 19.7575,73.0076 z14
+✗ cell 8: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.007569,14z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल रिपेयरिंग @ 19.7575,73.0076 z14
+✗ cell 8: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.007569,14z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल रिपेयरिंग @ 19.7575,73.0076 z14
+✗ cell 8: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.007569,14z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 8: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.007569,14z", waiting until "domcontentloaded"
+); not marked done
+→ मोबाईल रिपेयरिंग @ 19.7575,73.0549 z14
+✗ cell 9: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.054897,14z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल रिपेयरिंग @ 19.7575,73.0549 z14
+✗ cell 9: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.054897,14z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल रिपेयरिंग @ 19.7575,73.0549 z14
+✗ cell 9: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.054897,14z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 9: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.054897,14z", waiting until "domcontentloaded"
+); not marked done
+→ मोबाईल रिपेयरिंग @ 19.7575,73.1022 z14
+✗ cell 10: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.102225,14z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल रिपेयरिंग @ 19.7575,73.1022 z14
+✗ cell 10: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.102225,14z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल रिपेयरिंग @ 19.7575,73.1022 z14
+✗ cell 10: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.102225,14z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 10: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.102225,14z", waiting until "domcontentloaded"
+); not marked done
+→ मोबाईल रिपेयरिंग @ 19.7575,73.1496 z14
+✗ cell 11: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.149553,14z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल रिपेयरिंग @ 19.7575,73.1496 z14
+✗ cell 11: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.149553,14z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल रिपेयरिंग @ 19.7575,73.1496 z14
+✗ cell 11: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.149553,14z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 11: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.149553,14z", waiting until "domcontentloaded"
+); not marked done
+→ मोबाईल रिपेयरिंग @ 19.7575,73.1969 z14
+✗ cell 12: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.196880,14z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल रिपेयरिंग @ 19.7575,73.1969 z14
+✗ cell 12: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.196880,14z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल रिपेयरिंग @ 19.7575,73.1969 z14
+✗ cell 12: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.196880,14z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 12: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.196880,14z", waiting until "domcontentloaded"
+); not marked done
+→ मोबाईल रिपेयरिंग @ 19.7575,73.2442 z14
+✗ cell 13: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.244208,14z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल रिपेयरिंग @ 19.7575,73.2442 z14
+✗ cell 13: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.244208,14z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल रिपेयरिंग @ 19.7575,73.2442 z14
+✗ cell 13: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.244208,14z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 13: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.244208,14z", waiting until "domcontentloaded"
+); not marked done
+→ मोबाईल रिपेयरिंग @ 19.7575,73.2915 z14
+✗ cell 14: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.291536,14z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल रिपेयरिंग @ 19.7575,73.2915 z14
+✗ cell 14: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.291536,14z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल रिपेयरिंग @ 19.7575,73.2915 z14
+✗ cell 14: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.291536,14z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 14: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.291536,14z", waiting until "domcontentloaded"
+); not marked done
+→ मोबाईल रिपेयरिंग @ 19.7575,73.3389 z14
+✗ cell 15: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.338864,14z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल रिपेयरिंग @ 19.7575,73.3389 z14
+✗ cell 15: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.338864,14z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल रिपेयरिंग @ 19.7575,73.3389 z14
+✗ cell 15: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.338864,14z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 15: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.338864,14z", waiting until "domcontentloaded"
+); not marked done
+→ मोबाईल रिपेयरिंग @ 19.7575,73.3862 z14
+✗ cell 16: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.386192,14z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल रिपेयरिंग @ 19.7575,73.3862 z14
+✗ cell 16: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.386192,14z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल रिपेयरिंग @ 19.7575,73.3862 z14
+✗ cell 16: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.386192,14z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 16: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.386192,14z", waiting until "domcontentloaded"
+); not marked done
+→ मोबाईल रिपेयरिंग @ 19.7575,73.4335 z14
+✗ cell 17: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.433519,14z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल रिपेयरिंग @ 19.7575,73.4335 z14
+✗ cell 17: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.433519,14z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल रिपेयरिंग @ 19.7575,73.4335 z14
+✗ cell 17: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.433519,14z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 17: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.433519,14z", waiting until "domcontentloaded"
+); not marked done
+→ मोबाईल रिपेयरिंग @ 19.7575,73.4808 z14
+✗ cell 18: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.480847,14z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल रिपेयरिंग @ 19.7575,73.4808 z14
+✗ cell 18: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.480847,14z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल रिपेयरिंग @ 19.7575,73.4808 z14
+✗ cell 18: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.480847,14z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 18: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.480847,14z", waiting until "domcontentloaded"
+); not marked done
+23 unrecovered cell failure(s). Saving the checkpoint only; the strip runner 
+will retry this workbook instead of keeping an incomplete one.
+Partial save: 67 rows → 
+C:\Users\Nom\Evaara-Scraper-\google_scraper\palghar_strips_20261208\strip_10_mo
+bile_all_partial.xlsx
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ GPS grid search                                                             │
+│ Area: custom bounding box                                                   │
+│ BBox: S 19.73270  W 72.65261  N 19.78223  E 73.50451                        │
+│ (5.5 km tall x 89.3 km wide)                                                │
+│ Cells: 1 x 18 = 18 of 18 (polygon-clipped, palghar.geojson) (step 0.05° ≈   │
+│ 5.6 km)                                                                     │
+│ Zoom: auto → 14z                                                            │
+│ Searches: 18 cells x 5 keywords = 90                                        │
+└─────────────────────────────────────────────────────────────────────────────┘
+Cells that hit Google's 120-result cap are split into 4 smaller cells 
+automatically (down to --min-step 0.00125° or --max-zoom 18, whichever comes 
+first).
+Zero-yield guard: stop refinement after 50 split cells with at most 1 new 
+shop(s). Base cells always finish.
+Deep-split guard: at z17+, split only when at least 1 fresh in-band place(s) 
+are found.
+profile: C:\Users\Nom\.cache\maps-scraper\profile_palghar_strip_w1
+Seeded 67 rows from strip_10_mobile_all_partial.xlsx (67 place IDs already 
+known - their pages will be skipped)
+Cell progress: 71 searches already done in a previous run - skipping them 
+(strip_10_mobile_all.progress.jsonl)
+→ मोबाईल दुकान @ 19.7575,73.4808 z14
+✗ cell 1: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%A6%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%A8/@19.757465,73.480847,
+14z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल दुकान @ 19.7575,73.4808 z14
+✗ cell 1: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%A6%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%A8/@19.757465,73.480847,
+14z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल दुकान @ 19.7575,73.4808 z14
+✗ cell 1: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%A6%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%A8/@19.757465,73.480847,
+14z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 1: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%A6%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%A8/@19.757465,73.480847,
+14z", waiting until "domcontentloaded"
+); not marked done
+→ मोबाईल दुकान @ 19.7451,72.7591 z15
+✗ cell 2: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%A6%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%A8/@19.745084,72.759098,
+15z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल दुकान @ 19.7451,72.7591 z15
+✗ cell 2: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%A6%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%A8/@19.745084,72.759098,
+15z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल दुकान @ 19.7451,72.7591 z15
+✗ cell 2: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%A6%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%A8/@19.745084,72.759098,
+15z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 2: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%A6%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%A8/@19.745084,72.759098,
+15z", waiting until "domcontentloaded"
+); not marked done
+→ मोबाईल दुकान @ 19.7451,72.7828 z15
+✗ cell 3: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%A6%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%A8/@19.745084,72.782762,
+15z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल दुकान @ 19.7451,72.7828 z15
+✗ cell 3: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%A6%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%A8/@19.745084,72.782762,
+15z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल दुकान @ 19.7451,72.7828 z15
+✗ cell 3: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%A6%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%A8/@19.745084,72.782762,
+15z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 3: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%A6%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%A8/@19.745084,72.782762,
+15z", waiting until "domcontentloaded"
+); not marked done
+→ मोबाईल दुकान @ 19.7698,72.7591 z15
+✗ cell 4: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%A6%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%A8/@19.769846,72.759098,
+15z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल दुकान @ 19.7698,72.7591 z15
+✗ cell 4: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%A6%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%A8/@19.769846,72.759098,
+15z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल दुकान @ 19.7698,72.7591 z15
+✗ cell 4: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%A6%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%A8/@19.769846,72.759098,
+15z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 4: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%A6%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%A8/@19.769846,72.759098,
+15z", waiting until "domcontentloaded"
+); not marked done
+→ मोबाईल दुकान @ 19.7698,72.7828 z15
+✗ cell 5: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%A6%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%A8/@19.769846,72.782762,
+15z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल दुकान @ 19.7698,72.7828 z15
+✗ cell 5: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%A6%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%A8/@19.769846,72.782762,
+15z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल दुकान @ 19.7698,72.7828 z15
+✗ cell 5: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%A6%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%A8/@19.769846,72.782762,
+15z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 5: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%A6%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%A8/@19.769846,72.782762,
+15z", waiting until "domcontentloaded"
+); not marked done
+→ मोबाईल रिपेयरिंग @ 19.7575,72.6763 z14
+✗ cell 1: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.676275,14z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल रिपेयरिंग @ 19.7575,72.6763 z14
+✗ cell 1: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.676275,14z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल रिपेयरिंग @ 19.7575,72.6763 z14
+✗ cell 1: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.676275,14z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 1: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.676275,14z", waiting until "domcontentloaded"
+); not marked done
+→ मोबाईल रिपेयरिंग @ 19.7575,72.7236 z14
+✗ cell 2: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.723603,14z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल रिपेयरिंग @ 19.7575,72.7236 z14
+✗ cell 2: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.723603,14z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल रिपेयरिंग @ 19.7575,72.7236 z14
+✗ cell 2: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.723603,14z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 2: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.723603,14z", waiting until "domcontentloaded"
+); not marked done
+→ मोबाईल रिपेयरिंग @ 19.7575,72.7709 z14
+✗ cell 3: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.770930,14z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल रिपेयरिंग @ 19.7575,72.7709 z14
+✗ cell 3: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.770930,14z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल रिपेयरिंग @ 19.7575,72.7709 z14
+✗ cell 3: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.770930,14z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 3: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.770930,14z", waiting until "domcontentloaded"
+); not marked done
+→ मोबाईल रिपेयरिंग @ 19.7575,72.8183 z14
+✗ cell 4: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.818258,14z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल रिपेयरिंग @ 19.7575,72.8183 z14
+✗ cell 4: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.818258,14z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल रिपेयरिंग @ 19.7575,72.8183 z14
+✗ cell 4: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.818258,14z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 4: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.818258,14z", waiting until "domcontentloaded"
+); not marked done
+→ मोबाईल रिपेयरिंग @ 19.7575,72.8656 z14
+✗ cell 5: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.865586,14z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल रिपेयरिंग @ 19.7575,72.8656 z14
+✗ cell 5: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.865586,14z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल रिपेयरिंग @ 19.7575,72.8656 z14
+✗ cell 5: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.865586,14z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 5: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.865586,14z", waiting until "domcontentloaded"
+); not marked done
+→ मोबाईल रिपेयरिंग @ 19.7575,72.9129 z14
+✗ cell 6: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.912914,14z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल रिपेयरिंग @ 19.7575,72.9129 z14
+✗ cell 6: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.912914,14z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल रिपेयरिंग @ 19.7575,72.9129 z14
+✗ cell 6: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.912914,14z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 6: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.912914,14z", waiting until "domcontentloaded"
+); not marked done
+→ मोबाईल रिपेयरिंग @ 19.7575,72.9602 z14
+✗ cell 7: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.960242,14z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल रिपेयरिंग @ 19.7575,72.9602 z14
+✗ cell 7: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.960242,14z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल रिपेयरिंग @ 19.7575,72.9602 z14
+✗ cell 7: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.960242,14z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 7: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.960242,14z", waiting until "domcontentloaded"
+); not marked done
+→ मोबाईल रिपेयरिंग @ 19.7575,73.0076 z14
+✗ cell 8: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.007569,14z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल रिपेयरिंग @ 19.7575,73.0076 z14
+✗ cell 8: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.007569,14z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल रिपेयरिंग @ 19.7575,73.0076 z14
+✗ cell 8: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.007569,14z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 8: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.007569,14z", waiting until "domcontentloaded"
+); not marked done
+→ मोबाईल रिपेयरिंग @ 19.7575,73.0549 z14
+✗ cell 9: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.054897,14z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल रिपेयरिंग @ 19.7575,73.0549 z14
+✗ cell 9: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.054897,14z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल रिपेयरिंग @ 19.7575,73.0549 z14
+✗ cell 9: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.054897,14z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 9: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.054897,14z", waiting until "domcontentloaded"
+); not marked done
+→ मोबाईल रिपेयरिंग @ 19.7575,73.1022 z14
+✗ cell 10: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.102225,14z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल रिपेयरिंग @ 19.7575,73.1022 z14
+✗ cell 10: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.102225,14z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल रिपेयरिंग @ 19.7575,73.1022 z14
+✗ cell 10: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.102225,14z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 10: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.102225,14z", waiting until "domcontentloaded"
+); not marked done
+→ मोबाईल रिपेयरिंग @ 19.7575,73.1496 z14
+✗ cell 11: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.149553,14z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल रिपेयरिंग @ 19.7575,73.1496 z14
+✗ cell 11: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.149553,14z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल रिपेयरिंग @ 19.7575,73.1496 z14
+✗ cell 11: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.149553,14z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 11: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.149553,14z", waiting until "domcontentloaded"
+); not marked done
+→ मोबाईल रिपेयरिंग @ 19.7575,73.1969 z14
+✗ cell 12: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.196880,14z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल रिपेयरिंग @ 19.7575,73.1969 z14
+✗ cell 12: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.196880,14z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल रिपेयरिंग @ 19.7575,73.1969 z14
+✗ cell 12: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.196880,14z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 12: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.196880,14z", waiting until "domcontentloaded"
+); not marked done
+→ मोबाईल रिपेयरिंग @ 19.7575,73.2442 z14
+✗ cell 13: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.244208,14z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल रिपेयरिंग @ 19.7575,73.2442 z14
+✗ cell 13: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.244208,14z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल रिपेयरिंग @ 19.7575,73.2442 z14
+✗ cell 13: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.244208,14z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 13: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.244208,14z", waiting until "domcontentloaded"
+); not marked done
+→ मोबाईल रिपेयरिंग @ 19.7575,73.2915 z14
+✗ cell 14: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.291536,14z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल रिपेयरिंग @ 19.7575,73.2915 z14
+✗ cell 14: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.291536,14z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल रिपेयरिंग @ 19.7575,73.2915 z14
+✗ cell 14: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.291536,14z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 14: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.291536,14z", waiting until "domcontentloaded"
+); not marked done
+→ मोबाईल रिपेयरिंग @ 19.7575,73.3389 z14
+✗ cell 15: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.338864,14z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल रिपेयरिंग @ 19.7575,73.3389 z14
+✗ cell 15: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.338864,14z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल रिपेयरिंग @ 19.7575,73.3389 z14
+✗ cell 15: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.338864,14z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 15: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.338864,14z", waiting until "domcontentloaded"
+); not marked done
+→ मोबाईल रिपेयरिंग @ 19.7575,73.3862 z14
+✗ cell 16: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.386192,14z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल रिपेयरिंग @ 19.7575,73.3862 z14
+✗ cell 16: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.386192,14z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल रिपेयरिंग @ 19.7575,73.3862 z14
+✗ cell 16: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.386192,14z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 16: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.386192,14z", waiting until "domcontentloaded"
+); not marked done
+→ मोबाईल रिपेयरिंग @ 19.7575,73.4335 z14
+✗ cell 17: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.433519,14z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल रिपेयरिंग @ 19.7575,73.4335 z14
+✗ cell 17: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.433519,14z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल रिपेयरिंग @ 19.7575,73.4335 z14
+✗ cell 17: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.433519,14z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 17: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.433519,14z", waiting until "domcontentloaded"
+); not marked done
+→ मोबाईल रिपेयरिंग @ 19.7575,73.4808 z14
+✗ cell 18: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.480847,14z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल रिपेयरिंग @ 19.7575,73.4808 z14
+✗ cell 18: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.480847,14z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल रिपेयरिंग @ 19.7575,73.4808 z14
+✗ cell 18: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.480847,14z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 18: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.480847,14z", waiting until "domcontentloaded"
+); not marked done
+23 unrecovered cell failure(s). Saving the checkpoint only; the strip runner 
+will retry this workbook instead of keeping an incomplete one.
+Partial save: 67 rows → 
+C:\Users\Nom\Evaara-Scraper-\google_scraper\palghar_strips_20261208\strip_10_mo
+bile_all_partial.xlsx
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ GPS grid search                                                             │
+│ Area: custom bounding box                                                   │
+│ BBox: S 19.73270  W 72.65261  N 19.78223  E 73.50451                        │
+│ (5.5 km tall x 89.3 km wide)                                                │
+│ Cells: 1 x 18 = 18 of 18 (polygon-clipped, palghar.geojson) (step 0.05° ≈   │
+│ 5.6 km)                                                                     │
+│ Zoom: auto → 14z                                                            │
+│ Searches: 18 cells x 5 keywords = 90                                        │
+└─────────────────────────────────────────────────────────────────────────────┘
+Cells that hit Google's 120-result cap are split into 4 smaller cells 
+automatically (down to --min-step 0.00125° or --max-zoom 18, whichever comes 
+first).
+Zero-yield guard: stop refinement after 50 split cells with at most 1 new 
+shop(s). Base cells always finish.
+Deep-split guard: at z17+, split only when at least 1 fresh in-band place(s) 
+are found.
+profile: C:\Users\Nom\.cache\maps-scraper\profile_palghar_strip_w1
+Seeded 67 rows from strip_10_mobile_all_partial.xlsx (67 place IDs already 
+known - their pages will be skipped)
+Cell progress: 71 searches already done in a previous run - skipping them 
+(strip_10_mobile_all.progress.jsonl)
+→ मोबाईल दुकान @ 19.7575,73.4808 z14
+✗ cell 1: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%A6%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%A8/@19.757465,73.480847,
+14z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल दुकान @ 19.7575,73.4808 z14
+✗ cell 1: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%A6%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%A8/@19.757465,73.480847,
+14z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल दुकान @ 19.7575,73.4808 z14
+✗ cell 1: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%A6%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%A8/@19.757465,73.480847,
+14z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 1: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%A6%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%A8/@19.757465,73.480847,
+14z", waiting until "domcontentloaded"
+); not marked done
+→ मोबाईल दुकान @ 19.7451,72.7591 z15
+✗ cell 2: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%A6%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%A8/@19.745084,72.759098,
+15z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल दुकान @ 19.7451,72.7591 z15
+✗ cell 2: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%A6%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%A8/@19.745084,72.759098,
+15z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल दुकान @ 19.7451,72.7591 z15
+✗ cell 2: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%A6%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%A8/@19.745084,72.759098,
+15z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 2: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%A6%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%A8/@19.745084,72.759098,
+15z", waiting until "domcontentloaded"
+); not marked done
+→ मोबाईल दुकान @ 19.7451,72.7828 z15
+✗ cell 3: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%A6%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%A8/@19.745084,72.782762,
+15z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल दुकान @ 19.7451,72.7828 z15
+✗ cell 3: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%A6%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%A8/@19.745084,72.782762,
+15z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल दुकान @ 19.7451,72.7828 z15
+✗ cell 3: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%A6%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%A8/@19.745084,72.782762,
+15z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 3: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%A6%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%A8/@19.745084,72.782762,
+15z", waiting until "domcontentloaded"
+); not marked done
+→ मोबाईल दुकान @ 19.7698,72.7591 z15
+✗ cell 4: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%A6%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%A8/@19.769846,72.759098,
+15z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल दुकान @ 19.7698,72.7591 z15
+✗ cell 4: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%A6%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%A8/@19.769846,72.759098,
+15z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल दुकान @ 19.7698,72.7591 z15
+✗ cell 4: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%A6%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%A8/@19.769846,72.759098,
+15z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 4: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%A6%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%A8/@19.769846,72.759098,
+15z", waiting until "domcontentloaded"
+); not marked done
+→ मोबाईल दुकान @ 19.7698,72.7828 z15
+✗ cell 5: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%A6%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%A8/@19.769846,72.782762,
+15z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल दुकान @ 19.7698,72.7828 z15
+✗ cell 5: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%A6%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%A8/@19.769846,72.782762,
+15z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल दुकान @ 19.7698,72.7828 z15
+✗ cell 5: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%A6%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%A8/@19.769846,72.782762,
+15z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 5: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%A6%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%A8/@19.769846,72.782762,
+15z", waiting until "domcontentloaded"
+); not marked done
+→ मोबाईल रिपेयरिंग @ 19.7575,72.6763 z14
+✗ cell 1: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.676275,14z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल रिपेयरिंग @ 19.7575,72.6763 z14
+✗ cell 1: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.676275,14z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल रिपेयरिंग @ 19.7575,72.6763 z14
+✗ cell 1: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.676275,14z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 1: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.676275,14z", waiting until "domcontentloaded"
+); not marked done
+→ मोबाईल रिपेयरिंग @ 19.7575,72.7236 z14
+✗ cell 2: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.723603,14z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल रिपेयरिंग @ 19.7575,72.7236 z14
+✗ cell 2: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.723603,14z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल रिपेयरिंग @ 19.7575,72.7236 z14
+✗ cell 2: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.723603,14z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 2: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.723603,14z", waiting until "domcontentloaded"
+); not marked done
+→ मोबाईल रिपेयरिंग @ 19.7575,72.7709 z14
+✗ cell 3: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.770930,14z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल रिपेयरिंग @ 19.7575,72.7709 z14
+✗ cell 3: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.770930,14z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल रिपेयरिंग @ 19.7575,72.7709 z14
+✗ cell 3: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.770930,14z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 3: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.770930,14z", waiting until "domcontentloaded"
+); not marked done
+→ मोबाईल रिपेयरिंग @ 19.7575,72.8183 z14
+✗ cell 4: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.818258,14z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल रिपेयरिंग @ 19.7575,72.8183 z14
+✗ cell 4: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.818258,14z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल रिपेयरिंग @ 19.7575,72.8183 z14
+✗ cell 4: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.818258,14z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 4: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.818258,14z", waiting until "domcontentloaded"
+); not marked done
+→ मोबाईल रिपेयरिंग @ 19.7575,72.8656 z14
+✗ cell 5: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.865586,14z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल रिपेयरिंग @ 19.7575,72.8656 z14
+✗ cell 5: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.865586,14z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल रिपेयरिंग @ 19.7575,72.8656 z14
+✗ cell 5: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.865586,14z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 5: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.865586,14z", waiting until "domcontentloaded"
+); not marked done
+→ मोबाईल रिपेयरिंग @ 19.7575,72.9129 z14
+✗ cell 6: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.912914,14z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल रिपेयरिंग @ 19.7575,72.9129 z14
+✗ cell 6: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.912914,14z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल रिपेयरिंग @ 19.7575,72.9129 z14
+✗ cell 6: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.912914,14z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 6: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.912914,14z", waiting until "domcontentloaded"
+); not marked done
+→ मोबाईल रिपेयरिंग @ 19.7575,72.9602 z14
+! result list never appeared (page title: Google Maps) (attempt 1/2)
+✗ cell 7: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.960242,14z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल रिपेयरिंग @ 19.7575,72.9602 z14
+! result list never appeared (page title: Google Maps) (attempt 1/2)
+✗ cell 7: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.960242,14z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल रिपेयरिंग @ 19.7575,72.9602 z14
+✗ cell 7: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.960242,14z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 7: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,72.960242,14z", waiting until "domcontentloaded"
+); not marked done
+→ मोबाईल रिपेयरिंग @ 19.7575,73.0076 z14
+✗ cell 8: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.007569,14z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल रिपेयरिंग @ 19.7575,73.0076 z14
+✗ cell 8: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.007569,14z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल रिपेयरिंग @ 19.7575,73.0076 z14
+! result list never appeared (page title: Google Maps) (attempt 1/2)
+✗ cell 8: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.007569,14z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 8: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.007569,14z", waiting until "domcontentloaded"
+); not marked done
+→ मोबाईल रिपेयरिंग @ 19.7575,73.0549 z14
+✗ cell 9: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.054897,14z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल रिपेयरिंग @ 19.7575,73.0549 z14
+✗ cell 9: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.054897,14z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल रिपेयरिंग @ 19.7575,73.0549 z14
+✗ cell 9: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.054897,14z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 9: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.054897,14z", waiting until "domcontentloaded"
+); not marked done
+→ मोबाईल रिपेयरिंग @ 19.7575,73.1022 z14
+✗ cell 10: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.102225,14z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल रिपेयरिंग @ 19.7575,73.1022 z14
+✗ cell 10: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.102225,14z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल रिपेयरिंग @ 19.7575,73.1022 z14
+✗ cell 10: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.102225,14z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 10: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.102225,14z", waiting until "domcontentloaded"
+); not marked done
+→ मोबाईल रिपेयरिंग @ 19.7575,73.1496 z14
+✗ cell 11: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.149553,14z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल रिपेयरिंग @ 19.7575,73.1496 z14
+✗ cell 11: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.149553,14z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल रिपेयरिंग @ 19.7575,73.1496 z14
+✗ cell 11: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.149553,14z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 11: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.149553,14z", waiting until "domcontentloaded"
+); not marked done
+→ मोबाईल रिपेयरिंग @ 19.7575,73.1969 z14
+✗ cell 12: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.196880,14z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल रिपेयरिंग @ 19.7575,73.1969 z14
+! result list never appeared (page title: Google Maps) (attempt 1/2)
+✗ cell 12: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.196880,14z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल रिपेयरिंग @ 19.7575,73.1969 z14
+✗ cell 12: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.196880,14z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 12: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.196880,14z", waiting until "domcontentloaded"
+); not marked done
+→ मोबाईल रिपेयरिंग @ 19.7575,73.2442 z14
+✗ cell 13: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.244208,14z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल रिपेयरिंग @ 19.7575,73.2442 z14
+✗ cell 13: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.244208,14z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल रिपेयरिंग @ 19.7575,73.2442 z14
+✗ cell 13: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.244208,14z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 13: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.244208,14z", waiting until "domcontentloaded"
+); not marked done
+→ मोबाईल रिपेयरिंग @ 19.7575,73.2915 z14
+✗ cell 14: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.291536,14z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल रिपेयरिंग @ 19.7575,73.2915 z14
+✗ cell 14: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.291536,14z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल रिपेयरिंग @ 19.7575,73.2915 z14
+✗ cell 14: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.291536,14z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 14: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.291536,14z", waiting until "domcontentloaded"
+); not marked done
+→ मोबाईल रिपेयरिंग @ 19.7575,73.3389 z14
+✗ cell 15: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.338864,14z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल रिपेयरिंग @ 19.7575,73.3389 z14
+! result list never appeared (page title: Google Maps) (attempt 1/2)
+✗ cell 15: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.338864,14z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल रिपेयरिंग @ 19.7575,73.3389 z14
+✗ cell 15: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.338864,14z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 15: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.338864,14z", waiting until "domcontentloaded"
+); not marked done
+→ मोबाईल रिपेयरिंग @ 19.7575,73.3862 z14
+! result list never appeared (page title: Google Maps) (attempt 1/2)
+✗ cell 16: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.386192,14z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल रिपेयरिंग @ 19.7575,73.3862 z14
+! result list never appeared (page title: Google Maps) (attempt 1/2)
+✗ cell 16: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.386192,14z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल रिपेयरिंग @ 19.7575,73.3862 z14
+✗ cell 16: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.386192,14z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 16: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.386192,14z", waiting until "domcontentloaded"
+); not marked done
+→ मोबाईल रिपेयरिंग @ 19.7575,73.4335 z14
+✗ cell 17: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.433519,14z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल रिपेयरिंग @ 19.7575,73.4335 z14
+✗ cell 17: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.433519,14z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल रिपेयरिंग @ 19.7575,73.4335 z14
+! result list never appeared (page title: Google Maps) (attempt 1/2)
+✗ cell 17: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.433519,14z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 17: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.433519,14z", waiting until "domcontentloaded"
+); not marked done
+→ मोबाईल रिपेयरिंग @ 19.7575,73.4808 z14
+✗ cell 18: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.480847,14z", waiting until "domcontentloaded"
+ (attempt 1/3)
+→ मोबाईल रिपेयरिंग @ 19.7575,73.4808 z14
+✗ cell 18: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.480847,14z", waiting until "domcontentloaded"
+ (attempt 2/3)
+↻ recovering browser Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0
+✓ browser page recovered
+→ मोबाईल रिपेयरिंग @ 19.7575,73.4808 z14
+✗ cell 18: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.480847,14z", waiting until "domcontentloaded"
+ (attempt 3/3)
+✗ cell 18: unrecovered (Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to 
+"https://www.google.com/maps/search/%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%
+88%E0%A4%B2+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%
+A4%82%E0%A4%97/@19.757465,73.480847,14z", waiting until "domcontentloaded"
+); not marked done
+23 unrecovered cell failure(s). Saving the checkpoint only; the strip runner 
+will retry this workbook instead of keeping an incomplete one.
+Partial save: 67 rows → 
+C:\Users\Nom\Evaara-Scraper-\google_scraper\palghar_strips_20261208\strip_10_mo
+bile_all_partial.xlsx

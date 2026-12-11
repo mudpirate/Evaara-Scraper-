@@ -1,0 +1,68 @@
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ GPS grid search                                                             │
+│ Area: custom bounding box                                                   │
+│ BBox: S 18.93227  W 72.79168  N 18.97237  E 72.90681                        │
+│ (4.5 km tall x 12.1 km wide)                                                │
+│ Cells: 1 x 3 = 2 of 3 (polygon-clipped, mumbai_city.geojson) (step 0.05° ≈  │
+│ 5.6 km)                                                                     │
+│ Zoom: auto → 14z                                                            │
+│ Searches: 2 cells x 5 keywords = 10                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+Cells that hit Google's 120-result cap are split into 4 smaller cells 
+automatically (down to --min-step 0.00125° or --max-zoom 18, whichever comes 
+first).
+Zero-yield guard: stop refinement after 50 split cells with at most 1 new 
+shop(s). Base cells always finish.
+Deep-split guard: at z17+, split only when at least 1 fresh in-band place(s) 
+are found.
+profile: C:\Users\Nom\.cache\maps-scraper\profile_mumbai_city_strip_w3
+→ cell phone store @ 18.9523,72.8109 z14
+✓ 18 unique places (from 18 cards)
+  Gadgets Paradise --------------------------------------- 100% 0:00:25 0:00:00
+  cell 1: +18 new | total 18 | 1 queued
+→ cell phone store @ 18.9523,72.8492 z14
+✓ 18 unique places (from 18 cards) · 18 already collected
+  no new places in this cell
+  cell 2: +0 new | total 18 | 0 queued
+→ smartphone accessories @ 18.9523,72.8109 z14
+  ↳ 8 result(s) outside the grid area skipped
+✓ 85 unique places (from 94 cards) · 11 already collected
+  A collection mobile cases ------------------------------ 100% 0:01:36 0:00:00
+  cell 1: +74 new | total 92 | 1 queued
+→ smartphone accessories @ 18.9523,72.8492 z14
+  ↳ 4 result(s) outside the grid area skipped
+✓ 70 unique places (from 74 cards) · 69 already collected
+  New Delhi mobile asoseres ------------------------------ 100% 0:00:03 0:00:00
+  cell 2: +1 new | total 93 | 0 queued
+→ mobile phone repair shop @ 18.9523,72.8109 z14
+  ↳ 2 result(s) outside the grid area skipped
+✓ 15 unique places (from 17 cards) · 5 already collected
+  Imtiyaz Telecom | Mobile Repair Shop ------------------- 100% 0:00:12 0:00:00
+  cell 1: +10 new | total 103 | 1 queued
+→ mobile phone repair shop @ 18.9523,72.8492 z14
+  ↳ 2 result(s) outside the grid area skipped
+✓ 15 unique places (from 17 cards) · 15 already collected
+  no new places in this cell
+  cell 2: +0 new | total 103 | 0 queued
+→ मोबाईल दुकान @ 18.9523,72.8109 z14
+  ↳ 16 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 104 unique places (from 120 cards) · 25 already collected
+  SK Mobile Shop ---------------------------------------- 100% 0:01:37 0:00:00
+  cell 1: +79 new | total 182 | 1 queued
+  ↳ 120-result cap (104 in-band, 115 in-district): splitting into 4 sub-cells 
+at zoom 15
+→ मोबाईल दुकान @ 18.9523,72.8492 z14
+  ↳ 6 result(s) outside the grid area skipped
+✓ 74 unique places (from 80 cards) · 74 already collected
+  no new places in this cell
+  cell 2: +0 new | total 182 | 4 queued
+→ मोबाईल दुकान @ 18.9423,72.8013 z15
+  ↳ 30 result(s) outside the grid area skipped
+✓ 64 unique places (from 94 cards) · 42 already collected
+  Samsung SmartPlaza - Vijay Radio ----------------------- 100% 0:00:24 0:00:00
+  cell 3: +22 new | total 204 | 3 queued
+→ मोबाईल दुकान @ 18.9423,72.8205 z15
+  ↳ 6 result(s) outside the grid area skipped
+✓ 88 unique places (from 94 cards) · 69 already collected
