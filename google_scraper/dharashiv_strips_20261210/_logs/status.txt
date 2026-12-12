@@ -506,3 +506,94 @@
 2026-12-11 10:10:12    MISSING Strip 13         rows=0
 2026-12-11 10:10:12    OK      Strip 14         rows=29
 2026-12-11 10:10:12  4/6 strip workbooks written with shops
+2026-12-12 01:46:59  ======================================================================
+2026-12-12 01:46:59  RUN START district=dharashiv method=strips workers=4 parallel-tabs=3 units=6 queries=5
+2026-12-12 01:46:59  polygon: C:\Users\nom\Evaara-Scraper-\google_scraper\maharashtra\polygons\dharashiv.geojson
+2026-12-12 01:46:59  out: C:\Users\nom\Evaara-Scraper-\google_scraper\dharashiv_strips_20261210
+2026-12-12 01:46:59    Strip 02         17.689616,75.285405,17.737646,76.790794 rows=2-2 cells=13
+2026-12-12 01:46:59    Strip 03         17.737646,75.285405,17.785676,76.790794 rows=3-3 cells=17
+2026-12-12 01:46:59    Strip 09         18.025826,75.285405,18.073856,76.790794 rows=9-9 cells=14
+2026-12-12 01:46:59    Strip 10         18.073856,75.285405,18.121886,76.790794 rows=10-10 cells=10
+2026-12-12 01:46:59    Strip 13         18.217945,75.285405,18.265975,76.790794 rows=13-13 cells=15
+2026-12-12 01:46:59    Strip 14         18.265975,75.285405,18.314005,76.790794 rows=14-14 cells=15
+2026-12-12 01:46:59  queries: cell phone store | smartphone accessories | mobile phone repair shop | मोबाईल दुकान | मोबाईल रिपेयरिंग
+2026-12-12 01:46:59  LOCK  acquired evaara_scraper_b9ca816a1202.lock
+2026-12-12 01:46:59  RESET Strip 03 (old workbook kept as strip_03_mobile_all.prev.xlsx)
+2026-12-12 01:46:59  START Strip 03 attempt 1/4 worker 0 seed=none -> strip_03_mobile_all.xlsx
+2026-12-12 01:46:59  RESET Strip 13 (old workbook kept as strip_13_mobile_all.prev.xlsx)
+2026-12-12 01:46:59  RESET Strip 09 (old workbook kept as strip_09_mobile_all.prev.xlsx)
+2026-12-12 01:46:59  RESET Strip 14 (old workbook kept as strip_14_mobile_all.prev.xlsx)
+2026-12-12 01:46:59  START Strip 09 attempt 1/4 worker 3 seed=none -> strip_09_mobile_all.xlsx
+2026-12-12 01:46:59  START Strip 14 attempt 1/4 worker 2 seed=none -> strip_14_mobile_all.xlsx
+2026-12-12 01:46:59  START Strip 13 attempt 1/4 worker 1 seed=partial -> strip_13_mobile_all.xlsx
+2026-12-12 01:47:10  DONE  Strip 13 code=0
+2026-12-12 01:47:10  RESET Strip 02 (old workbook kept as strip_02_mobile_all.prev.xlsx)
+2026-12-12 01:47:10  START Strip 02 attempt 1/4 worker 1 seed=none -> strip_02_mobile_all.xlsx
+2026-12-12 02:22:20  DONE  Strip 02 code=0
+2026-12-12 02:22:20  RESET Strip 10 (old workbook kept as strip_10_mobile_all.prev.xlsx)
+2026-12-12 02:22:20  START Strip 10 attempt 1/4 worker 1 seed=none -> strip_10_mobile_all.xlsx
+2026-12-12 02:27:22  FAIL  Strip 09 code=4 attempt 1/4
+2026-12-12 02:27:53  START Strip 09 attempt 2/4 worker 3 seed=partial -> strip_09_mobile_all.xlsx
+2026-12-12 02:29:04  DONE  Strip 03 code=0
+2026-12-12 02:30:14  FAIL  Strip 09 code=4 attempt 2/4
+2026-12-12 02:31:14  START Strip 09 attempt 3/4 worker 3 seed=partial -> strip_09_mobile_all.xlsx
+2026-12-12 02:32:22  FAIL  Strip 14 code=4 attempt 1/4
+2026-12-12 02:32:52  START Strip 14 attempt 2/4 worker 2 seed=partial -> strip_14_mobile_all.xlsx
+2026-12-12 02:33:33  FAIL  Strip 09 code=4 attempt 3/4
+2026-12-12 02:34:01  FAIL  Strip 14 code=4 attempt 2/4
+2026-12-12 02:35:02  START Strip 14 attempt 3/4 worker 2 seed=partial -> strip_14_mobile_all.xlsx
+2026-12-12 02:35:04  START Strip 09 attempt 4/4 worker 3 seed=partial -> strip_09_mobile_all.xlsx
+2026-12-12 02:36:12  FAIL  Strip 14 code=4 attempt 3/4
+2026-12-12 02:37:23  FAIL  Strip 09 code=4 attempt 4/4
+2026-12-12 02:37:23  GIVE UP Strip 09 after 4 attempts
+2026-12-12 02:37:42  START Strip 14 attempt 4/4 worker 2 seed=partial -> strip_14_mobile_all.xlsx
+2026-12-12 02:38:52  FAIL  Strip 14 code=4 attempt 4/4
+2026-12-12 02:38:52  GIVE UP Strip 14 after 4 attempts
+2026-12-12 02:40:21  FAIL  Strip 10 code=4 attempt 1/4
+2026-12-12 02:40:52  START Strip 10 attempt 2/4 worker 1 seed=partial -> strip_10_mobile_all.xlsx
+2026-12-12 02:42:01  FAIL  Strip 10 code=4 attempt 2/4
+2026-12-12 02:43:01  START Strip 10 attempt 3/4 worker 1 seed=partial -> strip_10_mobile_all.xlsx
+2026-12-12 02:44:11  FAIL  Strip 10 code=4 attempt 3/4
+2026-12-12 02:45:41  START Strip 10 attempt 4/4 worker 1 seed=partial -> strip_10_mobile_all.xlsx
+2026-12-12 02:46:50  FAIL  Strip 10 code=4 attempt 4/4
+2026-12-12 02:46:50  GIVE UP Strip 10 after 4 attempts
+2026-12-12 02:46:50  LOCK  released
+2026-12-12 02:46:50  RUN FINISHED
+2026-12-12 02:46:50    OK      Strip 02         rows=7
+2026-12-12 02:46:50    OK      Strip 03         rows=19
+2026-12-12 02:46:50    MISSING Strip 09         rows=0
+2026-12-12 02:46:50    MISSING Strip 10         rows=0
+2026-12-12 02:46:50    OK      Strip 13         rows=18
+2026-12-12 02:46:50    MISSING Strip 14         rows=0
+2026-12-12 02:46:50  3/6 strip workbooks written with shops
+2026-12-12 02:46:51  ======================================================================
+2026-12-12 02:46:51  RUN START district=dharashiv method=strips workers=4 parallel-tabs=3 units=6 queries=5
+2026-12-12 02:46:51  polygon: C:\Users\nom\Evaara-Scraper-\google_scraper\maharashtra\polygons\dharashiv.geojson
+2026-12-12 02:46:51  out: C:\Users\nom\Evaara-Scraper-\google_scraper\dharashiv_strips_20261210
+2026-12-12 02:46:51    Strip 02         17.689616,75.285405,17.737646,76.790794 rows=2-2 cells=13
+2026-12-12 02:46:51    Strip 03         17.737646,75.285405,17.785676,76.790794 rows=3-3 cells=17
+2026-12-12 02:46:51    Strip 09         18.025826,75.285405,18.073856,76.790794 rows=9-9 cells=14
+2026-12-12 02:46:51    Strip 10         18.073856,75.285405,18.121886,76.790794 rows=10-10 cells=10
+2026-12-12 02:46:51    Strip 13         18.217945,75.285405,18.265975,76.790794 rows=13-13 cells=15
+2026-12-12 02:46:51    Strip 14         18.265975,75.285405,18.314005,76.790794 rows=14-14 cells=15
+2026-12-12 02:46:51  queries: cell phone store | smartphone accessories | mobile phone repair shop | मोबाईल दुकान | मोबाईल रिपेयरिंग
+2026-12-12 02:46:51  LOCK  acquired evaara_scraper_b9ca816a1202.lock
+2026-12-12 02:46:51  RESET Strip 03 (old workbook kept as strip_03_mobile_all.prev.xlsx)
+2026-12-12 02:46:51  START Strip 03 attempt 1/4 worker 0 seed=none -> strip_03_mobile_all.xlsx
+2026-12-12 02:46:51  RESET Strip 13 (old workbook kept as strip_13_mobile_all.prev.xlsx)
+2026-12-12 02:46:51  START Strip 13 attempt 1/4 worker 1 seed=none -> strip_13_mobile_all.xlsx
+2026-12-12 02:46:52  START Strip 09 attempt 1/4 worker 3 seed=partial -> strip_09_mobile_all.xlsx
+2026-12-12 02:46:52  START Strip 14 attempt 1/4 worker 2 seed=partial -> strip_14_mobile_all.xlsx
+2026-12-12 02:47:13  DONE  Strip 14 code=0
+2026-12-12 02:47:13  RESET Strip 02 (old workbook kept as strip_02_mobile_all.prev.xlsx)
+2026-12-12 02:47:13  START Strip 02 attempt 1/4 worker 2 seed=none -> strip_02_mobile_all.xlsx
+2026-12-12 02:47:15  DONE  Strip 09 code=0
+2026-12-12 02:47:15  START Strip 10 attempt 1/4 worker 3 seed=partial -> strip_10_mobile_all.xlsx
+2026-12-12 02:48:34  FAIL  Strip 10 code=4 attempt 1/4
+2026-12-12 02:49:05  START Strip 10 attempt 2/4 worker 3 seed=partial -> strip_10_mobile_all.xlsx
+2026-12-12 02:50:21  FAIL  Strip 10 code=4 attempt 2/4
+2026-12-12 02:51:21  START Strip 10 attempt 3/4 worker 3 seed=partial -> strip_10_mobile_all.xlsx
+2026-12-12 02:52:40  FAIL  Strip 10 code=4 attempt 3/4
+2026-12-12 02:54:11  START Strip 10 attempt 4/4 worker 3 seed=partial -> strip_10_mobile_all.xlsx
+2026-12-12 02:55:40  FAIL  Strip 10 code=4 attempt 4/4
+2026-12-12 02:55:40  GIVE UP Strip 10 after 4 attempts

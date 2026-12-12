@@ -1240,3 +1240,210 @@ an incomplete one.
 Partial save: 47 rows → 
 C:\Users\nom\Evaara-Scraper-\google_scraper\dharashiv_strips_20261210\strip_13_
 mobile_all_partial.xlsx
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ GPS grid search                                                             │
+│ Area: custom bounding box                                                   │
+│ BBox: S 18.21795  W 75.28540  N 18.26598  E 76.79079                        │
+│ (5.3 km tall x 159.2 km wide)                                               │
+│ Cells: 1 x 31 = 15 of 31 (polygon-clipped, dharashiv.geojson) (step 0.05° ≈ │
+│ 5.6 km)                                                                     │
+│ Zoom: auto → 14z                                                            │
+│ Searches: 15 cells x 5 keywords = 75                                        │
+└─────────────────────────────────────────────────────────────────────────────┘
+Cells that hit Google's 120-result cap are split into 4 smaller cells 
+automatically (down to --min-step 0.00125° or --max-zoom 18, whichever comes 
+first).
+Zero-yield guard: stop refinement after 50 split cells with at most 1 new 
+shop(s). Base cells always finish.
+Deep-split guard: at z17+, split only when at least 1 fresh in-band place(s) 
+are found.
+profile: C:\Users\nom\.cache\maps-scraper\profile_dharashiv_strip_w1
+Seeded 47 rows from strip_13_mobile_all_partial.xlsx (47 place IDs already 
+known - their pages will be skipped)
+Cell progress: 73 searches already done in a previous run - skipping them 
+(strip_13_mobile_all.progress.jsonl)
+→ मोबाईल दुकान @ 18.2420,76.1352 z14
+  ↳ 2 result(s) outside the grid area skipped
+✓ 1 unique places (from 3 cards) · 1 already collected
+  no new places in this cell
+  cell 1: +0 new | total 47 | 4 queued
+→ मोबाईल दुकान @ 18.2420,76.1838 z14
+  ↳ 16 result(s) outside the grid area skipped
+✓ 2 unique places (from 18 cards) · 2 already collected
+  no new places in this cell
+  cell 2: +0 new | total 47 | 3 queued
+
+Total: 47 scraped → 47 unique (0 dupes removed)
+Grid: 15 initial cells, step 0.05°, 0 cap split(s)
+Filter: intent='mobile' → 18 kept, 29 filtered (category allowlist + junk 
+exclusion; KEEP_ALL=1 to disable)
+top filtered categories:
+  ✗ (none): 7
+  ✗ Computer store: 4
+  ✗ General store: 3
+  ✗ Store: 2
+  ✗ Clothing store: 2
+  ✗ Grocery store: 2
+  ✗ Sporting goods store: 1
+  ✗ Home improvement store: 1
+✓ saved 18 → 
+C:\Users\nom\Evaara-Scraper-\google_scraper\dharashiv_strips_20261210\strip_13_
+mobile_all.xlsx (shops + filtered_out)
+FILE_PATH: 
+C:\Users\nom\Evaara-Scraper-\google_scraper\dharashiv_strips_20261210\strip_13_
+mobile_all.xlsx
+✨ 1 chain-store rows highlighted green | 2 rows with NO phone highlighted 
+yellow
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ GPS grid search                                                             │
+│ Area: custom bounding box                                                   │
+│ BBox: S 18.21795  W 75.28540  N 18.26598  E 76.79079                        │
+│ (5.3 km tall x 159.2 km wide)                                               │
+│ Cells: 1 x 31 = 15 of 31 (polygon-clipped, dharashiv.geojson) (step 0.05° ≈ │
+│ 5.6 km)                                                                     │
+│ Zoom: auto → 14z                                                            │
+│ Searches: 15 cells x 5 keywords = 75                                        │
+└─────────────────────────────────────────────────────────────────────────────┘
+Cells that hit Google's 120-result cap are split into 4 smaller cells 
+automatically (down to --min-step 0.00125° or --max-zoom 18, whichever comes 
+first).
+Zero-yield guard: stop refinement after 50 split cells with at most 1 new 
+shop(s). Base cells always finish.
+Deep-split guard: at z17+, split only when at least 1 fresh in-band place(s) 
+are found.
+profile: C:\Users\nom\.cache\maps-scraper\profile_dharashiv_fillretry1_w1
+→ cell phone store @ 18.2420,75.4068 z14
+  ↳ 114 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 6 unique places (from 120 cards)
+  Super Mobile Shopee ------------------------------------ 100% 0:00:09 0:00:00
+  cell 1: +6 new | total 6 | 14 queued
+  ↳ cap had only 6 in-band (12 in-district) result(s); not splitting this cell
+→ cell phone store @ 18.2420,75.4554 z14
+  ↳ 63 result(s) outside the grid area skipped
+✓ 11 unique places (from 74 cards) · 6 already collected
+  JioMart Digital: Konain Mobile ------------------------- 100% 0:00:12 0:00:00
+  cell 2: +5 new | total 11 | 13 queued
+→ cell phone store @ 18.2420,75.5039 z14
+  ↳ 113 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 7 unique places (from 120 cards) · 7 already collected
+  no new places in this cell
+  cell 3: +0 new | total 11 | 12 queued
+  ↳ cap had only 7 in-band (29 in-district) result(s); not splitting this cell
+→ cell phone store @ 18.2420,75.5525 z14
+  ↳ 93 result(s) outside the grid area skipped
+✓ 1 unique places (from 94 cards) · 1 already collected
+  no new places in this cell
+  cell 4: +0 new | total 11 | 11 queued
+→ cell phone store @ 18.2420,75.6011 z14
+  ↳ 57 result(s) outside the grid area skipped
+  ↳ 17 result(s) outside the district boundary skipped
+  no places inside the selected area
+  cell 5: +0 new | total 11 | 10 queued
+→ cell phone store @ 18.2420,75.6496 z14
+  ↳ 59 result(s) outside the grid area skipped
+  ↳ 61 result(s) outside the district boundary skipped
+  no places inside the selected area
+  cell 6: +0 new | total 11 | 9 queued
+  ↳ cap had only 0 in-band (0 in-district) result(s); not splitting this cell
+→ cell phone store @ 18.2420,75.9410 z14
+  ↳ 105 result(s) outside the grid area skipped
+  ↳ 9 result(s) outside the district boundary skipped
+  no places inside the selected area
+  cell 7: +0 new | total 11 | 8 queued
+→ cell phone store @ 18.2420,75.9895 z14
+  ↳ 73 result(s) outside the grid area skipped
+✓ 1 unique places (from 74 cards)
+  Sumit Computers (Online) ------------------------------- 100% 0:00:04 0:00:00
+  cell 8: +1 new | total 12 | 7 queued
+→ cell phone store @ 18.2420,76.0381 z14
+  ↳ 116 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 4 unique places (from 120 cards) · 1 already collected
+  Kia Car Showroom - Celebrate Kia, Dhar ----------------- 100% 0:00:07 0:00:00
+  cell 9: +3 new | total 15 | 6 queued
+  ↳ cap had only 4 in-band (45 in-district) result(s); not splitting this cell
+→ cell phone store @ 18.2420,76.0867 z14
+  ↳ 118 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 2 unique places (from 120 cards) · 2 already collected
+  no new places in this cell
+  cell 10: +0 new | total 15 | 5 queued
+  ↳ cap had only 2 in-band (30 in-district) result(s); not splitting this cell
+→ cell phone store @ 18.2420,76.1352 z14
+  ↳ 112 result(s) outside the grid area skipped
+✓ 2 unique places (from 114 cards)
+  Vaibhav Mobile Shop ------------------------------------ 100% 0:00:04 0:00:00
+  cell 11: +2 new | total 17 | 4 queued
+→ cell phone store @ 18.2420,76.1838 z14
+  ↳ 119 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 1 unique places (from 120 cards) · 1 already collected
+  no new places in this cell
+  cell 12: +0 new | total 17 | 3 queued
+  ↳ cap had only 1 in-band (26 in-district) result(s); not splitting this cell
+→ cell phone store @ 18.2420,76.2323 z14
+  ↳ 59 result(s) outside the grid area skipped
+✓ 1 unique places (from 60 cards) · 1 already collected
+  no new places in this cell
+  cell 13: +0 new | total 17 | 2 queued
+→ cell phone store @ 18.2420,76.2809 z14
+  ↳ 80 result(s) outside the grid area skipped
+  no places inside the selected area
+  cell 14: +0 new | total 17 | 1 queued
+→ cell phone store @ 18.2420,76.3295 z14
+  ↳ 88 result(s) outside the grid area skipped
+  ↳ 5 result(s) outside the district boundary skipped
+✓ 1 unique places (from 94 cards) · 1 already collected
+  no new places in this cell
+  cell 15: +0 new | total 17 | 0 queued
+→ smartphone accessories @ 18.2420,75.4068 z14
+  ↳ 119 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 1 unique places (from 120 cards) · 1 already collected
+  no new places in this cell
+  cell 1: +0 new | total 17 | 14 queued
+  ↳ cap had only 1 in-band (2 in-district) result(s); not splitting this cell
+→ smartphone accessories @ 18.2420,75.4554 z14
+  ↳ 112 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 8 unique places (from 120 cards) · 7 already collected
+  Nazar Mobile Shop -------------------------------------- 100% 0:00:04 0:00:00
+  cell 2: +1 new | total 18 | 13 queued
+  ↳ cap had only 8 in-band (11 in-district) result(s); not splitting this cell
+→ smartphone accessories @ 18.2420,75.5039 z14
+node:events:505
+    throw er; // Unhandled 'error' event
+    ^
+
+Error: EPIPE: broken pipe, write
+    at Socket._write (node:internal/net:75:18)
+    at writeOrBuffer (node:internal/streams/writable:574:12)
+    at _write (node:internal/streams/writable:503:10)
+    at Writable.write (node:internal/streams/writable:512:10)
+    at PipeTransport.send (C:\Users\nom\AppData\Local\Programs\Python\Python313\Lib\site-packages\patchright\driver\package\lib\coreBundle.js:38060:25)
+    at dispatcherConnection.onmessage (C:\Users\nom\AppData\Local\Programs\Python\Python313\Lib\site-packages\patchright\driver\package\lib\coreBundle.js:74647:59)
+    at DispatcherConnection.sendCreate (C:\Users\nom\AppData\Local\Programs\Python\Python313\Lib\site-packages\patchright\driver\package\lib\coreBundle.js:27638:14)
+    at new Dispatcher (C:\Users\nom\AppData\Local\Programs\Python\Python313\Lib\site-packages\patchright\driver\package\lib\coreBundle.js:27528:27)
+    at new _ResponseDispatcher (C:\Users\nom\AppData\Local\Programs\Python\Python313\Lib\site-packages\patchright\driver\package\lib\coreBundle.js:58787:9)
+    at _ResponseDispatcher.from (C:\Users\nom\AppData\Local\Programs\Python\Python313\Lib\site-packages\patchright\driver\package\lib\coreBundle.js:58802:27)
+Emitted 'error' event on Socket instance at:
+    at emitErrorNT (node:internal/streams/destroy:170:8)
+    at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+    at processTicksAndRejections (node:internal/process/task_queues:90:21)
+    at runNextTicks (node:internal/process/task_queues:69:3)
+    at process.processImmediate (node:internal/timers:541:9) {
+  errno: -4047,
+  syscall: 'write',
+  code: 'EPIPE'
+}
+
+Node.js v24.22.1
