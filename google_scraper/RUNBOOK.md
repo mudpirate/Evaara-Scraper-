@@ -400,6 +400,43 @@ run_after_nanded_forcefill.cmd 4
 Chain log: `_logs\after_nanded_forcefill.log`; per-district logs:
 `fill_pass1.log`, `fill_pass2.log`, `fill_finalize.log`, `fill_post.log`.
 
+### 4.11 Mumbai Suburban (ready to run)
+
+Polygon is already in `maharashtra/polygons/mumbai_suburban.geojson`.
+**6 strips** over only 26 base cells (406 km²) — but this is a metro
+district, so every cell hits the 120-result cap and splits repeatedly
+(strip defaults: max-zoom 18, min-step 0.00125, zero-yield guard 50).
+Expect long strips despite the small cell count.
+
+```powershell
+run_mumbai_suburban_queue.cmd 4 20261211   # full pipeline
+run_mumbai_suburban_strips.cmd             # scrape only, 4 workers
+.\run_mumbai_suburban_queue.ps1 -DryRun    # preview only
+python progress_report.py mumbai_suburban_strips_20261211
+```
+
+Outputs: `mumbai_suburban_mobile_all.xlsx`,
+`mumbai_suburban_mobile_recovered.xlsx`, `mumbai_suburban_mobile_full.xlsx`
+(tag `20261211` folder).
+
+### 4.12 Nagpur (ready to run)
+
+Polygon is already in `maharashtra/polygons/nagpur.geojson`. **23 strips**,
+418 clipped cells, metro district (9,949 km² — city strips split deep).
+
+```powershell
+run_nagpur_queue.cmd 4 20261212        # full pipeline
+run_nagpur_strips.cmd                  # scrape only, 4 workers
+.\run_nagpur_queue.ps1 -DryRun         # preview only
+python progress_report.py nagpur_strips_20261212
+```
+
+Outputs: `nagpur_mobile_all.xlsx`, `nagpur_mobile_recovered.xlsx`,
+`nagpur_mobile_full.xlsx` (tag `20261212` folder). Note: schedule this task
+with a far-future trigger (e.g. `New-ScheduledTaskTrigger -Once -At
+(Get-Date).AddDays(30)`), **not** `/ST 23:59` — a same-day 23:59 trigger
+relaunches the queue after it finishes and rescrapes 0-row strips.
+
 
 ---
 

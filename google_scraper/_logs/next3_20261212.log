@@ -1,0 +1,20 @@
+﻿2026-12-12 02:58:32  ================ next districts queue ================
+2026-12-12 02:58:32  python : C:\Users\nom\AppData\Local\Programs\Python\Python313\python.exe
+2026-12-12 02:58:32  workers: 4   tag: 20261212   retry rounds: 2
+2026-12-12 02:58:32  order  : nagpur
+2026-12-12 02:58:35  DISTRICT nagpur: 23 strips -> C:\Users\nom\Evaara-Scraper-\google_scraper\nagpur_strips_20261212
+2026-12-12 02:58:35  RUN python run_talukas_5q.py --district nagpur --workers 4 --out-dir C:\Users\nom\Evaara-Scraper-\google_scraper\nagpur_strips_20261212
+2026-12-12 13:17:13  DISTRICT nagpur: main run exit=1
+2026-12-12 13:17:14  DISTRICT nagpur: retry round 1/2 for strip_11,strip_16,strip_17,strip_21
+2026-12-12 13:17:59  RUN python run_talukas_5q.py --district nagpur --workers 4 --only strip_11,strip_16,strip_17,strip_21 --profile-prefix profile_nagpur_retry1_w --out-dir C:\Users\nom\Evaara-Scraper-\google_scraper\nagpur_strips_20261212
+2026-12-12 13:30:07  DISTRICT nagpur: retry round 1 exit=1
+2026-12-12 13:30:07  DISTRICT nagpur: retry round 2/2 for strip_17,strip_21
+2026-12-12 13:30:52  RUN python run_talukas_5q.py --district nagpur --workers 4 --only strip_17,strip_21 --profile-prefix profile_nagpur_retry2_w --out-dir C:\Users\nom\Evaara-Scraper-\google_scraper\nagpur_strips_20261212
+2026-12-12 13:31:09  DISTRICT nagpur: retry round 2 exit=0
+2026-12-12 13:31:09  RUN python finalize_district.py --dir C:\Users\nom\Evaara-Scraper-\google_scraper\nagpur_strips_20261212 --strips 23 --promote
+2026-12-12 13:31:10  RUN python merge_taluka_runs.py --dir C:\Users\nom\Evaara-Scraper-\google_scraper\nagpur_strips_20261212 --out C:\Users\nom\Evaara-Scraper-\google_scraper\nagpur_mobile_all.xlsx
+2026-12-12 13:31:15  RUN python recover_filtered_mobile.py --dir C:\Users\nom\Evaara-Scraper-\google_scraper\nagpur_strips_20261212 --out C:\Users\nom\Evaara-Scraper-\google_scraper\nagpur_mobile_recovered.xlsx
+2026-12-12 13:31:17  RUN python build_combined_master.py --district nagpur
+2026-12-12 13:31:19  DISTRICT nagpur: combined master exit=0
+2026-12-12 13:31:19  DISTRICT nagpur: done (shops=2668, phone=1842, missing=0)
+2026-12-12 13:31:19  ================ queue complete ================

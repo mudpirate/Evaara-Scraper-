@@ -18,3 +18,31 @@
 2026-12-11 08:39:13  DISTRICT nanded: combined master exit=0
 2026-12-11 08:39:13  DISTRICT nanded: done (shops=1095, phone=681, missing=0)
 2026-12-11 08:39:13  ================ queue complete ================
+2026-12-11 15:15:14  ================ next districts queue ================
+2026-12-11 15:15:14  python : C:\Users\nom\AppData\Local\Programs\Python\Python313\python.exe
+2026-12-11 15:15:14  workers: 4   tag: 20261211   retry rounds: 2
+2026-12-11 15:15:14  order  : mumbai_suburban
+2026-12-11 15:15:15  DISTRICT mumbai_suburban: 6 strips -> C:\Users\nom\Evaara-Scraper-\google_scraper\mumbai_suburban_strips_20261211
+2026-12-11 15:15:15  RUN python run_talukas_5q.py --district mumbai_suburban --workers 4 --out-dir C:\Users\nom\Evaara-Scraper-\google_scraper\mumbai_suburban_strips_20261211
+2026-12-12 01:31:26  DISTRICT mumbai_suburban: main run exit=0
+2026-12-12 01:31:26  RUN python finalize_district.py --dir C:\Users\nom\Evaara-Scraper-\google_scraper\mumbai_suburban_strips_20261211 --strips 6 --promote
+2026-12-12 01:31:27  RUN python merge_taluka_runs.py --dir C:\Users\nom\Evaara-Scraper-\google_scraper\mumbai_suburban_strips_20261211 --out C:\Users\nom\Evaara-Scraper-\google_scraper\mumbai_suburban_mobile_all.xlsx
+2026-12-12 01:31:40  RUN python recover_filtered_mobile.py --dir C:\Users\nom\Evaara-Scraper-\google_scraper\mumbai_suburban_strips_20261211 --out C:\Users\nom\Evaara-Scraper-\google_scraper\mumbai_suburban_mobile_recovered.xlsx
+2026-12-12 01:31:42  RUN python build_combined_master.py --district mumbai_suburban
+2026-12-12 01:31:45  ================ next districts queue ================
+2026-12-12 01:31:45  python : C:\Users\nom\AppData\Local\Programs\Python\Python313\python.exe
+2026-12-12 01:31:45  workers: 4   tag: 20261211   retry rounds: 2
+2026-12-12 01:31:45  order  : nanded
+2026-12-12 01:31:47  DISTRICT mumbai_suburban: combined master exit=0
+2026-12-12 01:31:47  DISTRICT mumbai_suburban: done (shops=4391, phone=3380, missing=0)
+2026-12-12 01:31:47  ================ queue complete ================
+2026-12-12 01:31:50  DISTRICT nanded: 34 strips -> C:\Users\nom\Evaara-Scraper-\google_scraper\nanded_strips_20261211
+2026-12-12 01:31:50  RUN python run_talukas_5q.py --district nanded --workers 4 --out-dir C:\Users\nom\Evaara-Scraper-\google_scraper\nanded_strips_20261211
+2026-12-12 01:46:04  DISTRICT nanded: main run exit=1
+2026-12-12 01:46:05  RUN python finalize_district.py --dir C:\Users\nom\Evaara-Scraper-\google_scraper\nanded_strips_20261211 --strips 34 --promote
+2026-12-12 01:46:06  RUN python merge_taluka_runs.py --dir C:\Users\nom\Evaara-Scraper-\google_scraper\nanded_strips_20261211 --out C:\Users\nom\Evaara-Scraper-\google_scraper\nanded_mobile_all.xlsx
+2026-12-12 01:46:07  RUN python recover_filtered_mobile.py --dir C:\Users\nom\Evaara-Scraper-\google_scraper\nanded_strips_20261211 --out C:\Users\nom\Evaara-Scraper-\google_scraper\nanded_mobile_recovered.xlsx
+2026-12-12 01:46:09  RUN python build_combined_master.py --district nanded
+2026-12-12 01:46:11  DISTRICT nanded: combined master exit=0
+2026-12-12 01:46:11  DISTRICT nanded: done (shops=1095, phone=681, missing=0)
+2026-12-12 01:46:11  ================ queue complete ================
