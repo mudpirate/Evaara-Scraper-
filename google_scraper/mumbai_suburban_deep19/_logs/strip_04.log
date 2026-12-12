@@ -1,0 +1,110 @@
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ GPS grid search                                                             │
+│ Area: custom bounding box                                                   │
+│ BBox: S 19.13099  W 72.77323  N 19.17715  E 72.98175                        │
+│ (5.1 km tall x 21.9 km wide)                                                │
+│ Cells: 1 x 5 = 5 of 5 (polygon-clipped, mumbai_suburban.geojson) (step      │
+│ 0.05° ≈ 5.6 km)                                                             │
+│ Zoom: auto → 14z                                                            │
+│ Searches: 5 cells x 5 keywords = 25                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+Cells that hit Google's 120-result cap are split into 4 smaller cells 
+automatically (down to --min-step 0.00125° or --max-zoom 19, whichever comes 
+first).
+Zero-yield guard: stop refinement after 50 split cells with at most 1 new 
+shop(s). Base cells always finish.
+Deep-split guard: at z17+, split only when at least 1 fresh in-band place(s) 
+are found.
+profile: C:\Users\Nom\.cache\maps-scraper\profile_mumbai_suburban_strip_w1
+→ cell phone store @ 19.1541,72.7941 z14
+  ↳ 22 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 98 unique places (from 120 cards)
+  Top 10 Store | Mobiles, TV, Laptop, Ac ----------------- 100% 0:02:02 0:00:00
+  cell 1: +98 new | total 98 | 4 queued
+  ↳ 120-result cap (98 in-band, 120 in-district): splitting into 4 sub-cells at
+zoom 15
+→ cell phone store @ 19.1541,72.8358 z14
+  ↳ 24 result(s) outside the grid area skipped
+✓ 70 unique places (from 94 cards) · 38 already collected
+  GOKUL WATCH (THE COMPLETE MOBILE SHOP) ----------------- 100% 0:00:43 0:00:00
+  cell 2: +32 new | total 130 | 7 queued
+→ cell phone store @ 19.1541,72.8775 z14
+  ↳ 29 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 91 unique places (from 120 cards) · 59 already collected
+  OnePlus Service Center - Abhi Repair M ----------------- 100% 0:00:28 0:00:00
+  cell 3: +32 new | total 162 | 6 queued
+  ↳ 120-result cap (91 in-band, 120 in-district): splitting into 4 sub-cells at
+zoom 15
+→ cell phone store @ 19.1541,72.9192 z14
+  ↳ 23 result(s) outside the grid area skipped
+  ↳ 1 result(s) outside the district boundary skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 95 unique places (from 120 cards) · 6 already collected
+  vivo & iQOO Authorised Service Center  ----------------- 100% 0:02:08 0:00:00
+  cell 4: +89 new | total 251 | 9 queued
+  ↳ 120-result cap (95 in-band, 110 in-district): splitting into 4 sub-cells at
+zoom 15
+→ cell phone store @ 19.1541,72.9609 z14
+  ↳ 51 result(s) outside the grid area skipped
+  ↳ 1 result(s) outside the district boundary skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 68 unique places (from 120 cards) · 65 already collected
+  Kalyani Watch And Electronics -------------------------- 100% 0:00:04 0:00:00
+  cell 5: +3 new | total 254 | 12 queued
+  ↳ 120-result cap (68 in-band, 73 in-district): splitting into 4 sub-cells at 
+zoom 15
+→ cell phone store @ 19.1425,72.7837 z15
+  ↳ 59 result(s) outside the grid area skipped
+✓ 35 unique places (from 94 cards) · 27 already collected
+  RAMDEV MOBILE STORE ------------------------------------ 100% 0:00:09 0:00:00
+  cell 6: +8 new | total 262 | 15 queued
+→ cell phone store @ 19.1425,72.8045 z15
+  ↳ 26 result(s) outside the grid area skipped
+✓ 88 unique places (from 114 cards) · 58 already collected
+  Balson & Gaige Private Limited ------------------------- 100% 0:00:27 0:00:00
+  cell 7: +30 new | total 292 | 14 queued
+→ cell phone store @ 19.1656,72.7837 z15
+  ↳ 36 result(s) outside the grid area skipped
+✓ 57 unique places (from 94 cards) · 24 already collected
+  Zain telecom ---------------------------------------- 100% 0:00:35 0:00:00
+  cell 8: +33 new | total 325 | 13 queued
+→ cell phone store @ 19.1656,72.8045 z15
+  ↳ 35 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 85 unique places (from 120 cards) · 76 already collected
+  Shahrukh computer and laptop --------------------------- 100% 0:00:12 0:00:00
+  cell 9: +9 new | total 334 | 12 queued
+  ↳ 120-result cap (85 in-band, 110 in-district): splitting into 4 sub-cells at
+zoom 16
+→ cell phone store @ 19.1425,72.8671 z15
+  ↳ 17 result(s) outside the grid area skipped
+✓ 77 unique places (from 94 cards) · 38 already collected
+  Quba Optic Time ---------------------------------------- 100% 0:00:44 0:00:00
+  cell 10: +39 new | total 373 | 15 queued
+→ cell phone store @ 19.1425,72.8879 z15
+  ↳ 68 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 52 unique places (from 120 cards) · 37 already collected
+  Salasar Mobile ---------------------------------------- 100% 0:00:18 0:00:00
+  cell 11: +15 new | total 388 | 14 queued
+  ↳ 120-result cap (52 in-band, 103 in-district): splitting into 4 sub-cells at
+zoom 16
+→ cell phone store @ 19.1656,72.8671 z15
+  ↳ 17 result(s) outside the grid area skipped
+✓ 97 unique places (from 114 cards) · 62 already collected
+  Rajan mobile store ------------------------------------- 100% 0:00:39 0:00:00
+  cell 12: +35 new | total 423 | 17 queued
+→ cell phone store @ 19.1656,72.8879 z15
+  ↳ 23 result(s) outside the grid area skipped
+✓ 77 unique places (from 100 cards) · 46 already collected
+  Kambeshwar Mobile Store -------------------------------- 100% 0:00:31 0:00:00
+  cell 13: +31 new | total 454 | 16 queued
+→ cell phone store @ 19.1425,72.9088 z15

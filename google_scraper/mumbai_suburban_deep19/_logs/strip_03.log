@@ -1,0 +1,139 @@
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ GPS grid search                                                             │
+│ Area: custom bounding box                                                   │
+│ BBox: S 19.08482  W 72.77323  N 19.13099  E 72.98175                        │
+│ (5.1 km tall x 21.9 km wide)                                                │
+│ Cells: 1 x 5 = 5 of 5 (polygon-clipped, mumbai_suburban.geojson) (step      │
+│ 0.05° ≈ 5.6 km)                                                             │
+│ Zoom: auto → 14z                                                            │
+│ Searches: 5 cells x 5 keywords = 25                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+Cells that hit Google's 120-result cap are split into 4 smaller cells 
+automatically (down to --min-step 0.00125° or --max-zoom 19, whichever comes 
+first).
+Zero-yield guard: stop refinement after 50 split cells with at most 1 new 
+shop(s). Base cells always finish.
+Deep-split guard: at z17+, split only when at least 1 fresh in-band place(s) 
+are found.
+profile: C:\Users\Nom\.cache\maps-scraper\profile_mumbai_suburban_strip_w0
+→ cell phone store @ 19.1079,72.7941 z14
+  ↳ 31 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 89 unique places (from 120 cards)
+  The Mobile-Tech Store ---------------------------------- 100% 0:01:51 0:00:00
+  cell 1: +89 new | total 89 | 4 queued
+  ↳ 120-result cap (89 in-band, 112 in-district): splitting into 2 sub-cells at
+zoom 15
+→ cell phone store @ 19.1079,72.8358 z14
+  ↳ 10 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 110 unique places (from 120 cards) · 48 already collected
+  WMS The Mobile Store ----------------------------------- 100% 0:01:05 0:00:00
+  cell 2: +62 new | total 151 | 5 queued
+  ↳ 120-result cap (110 in-band, 120 in-district): splitting into 4 sub-cells 
+at zoom 15
+→ cell phone store @ 19.1079,72.8775 z14
+  ↳ 10 result(s) outside the grid area skipped
+✓ 101 unique places (from 114 cards) · 63 already collected
+  CeX ---------------------------------------- 100% 0:00:55 0:00:00
+  cell 3: +38 new | total 189 | 8 queued
+→ cell phone store @ 19.1079,72.9192 z14
+  ↳ 8 result(s) outside the grid area skipped
+✓ 84 unique places (from 94 cards) · 45 already collected
+  S G Mobile ---------------------------------------- 100% 0:00:52 0:00:00
+  cell 4: +39 new | total 228 | 7 queued
+→ cell phone store @ 19.1079,72.9609 z14
+  ↳ 75 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 45 unique places (from 120 cards) · 22 already collected
+  Mobile King Shiv Shena Shaka --------------------------- 100% 0:00:21 0:00:00
+  cell 5: +23 new | total 251 | 6 queued
+  ↳ 120-result cap (45 in-band, 51 in-district): splitting into 4 sub-cells at 
+zoom 15
+→ cell phone store @ 19.1194,72.7837 z15
+  ↳ 65 result(s) outside the grid area skipped
+✓ 29 unique places (from 94 cards) · 27 already collected
+  My Jio Store ---------------------------------------- 100% 0:00:02 0:00:00
+  cell 6: +2 new | total 253 | 9 queued
+→ cell phone store @ 19.1194,72.8045 z15
+  ↳ 21 result(s) outside the grid area skipped
+✓ 73 unique places (from 94 cards) · 55 already collected
+  Hi-tech Telecom ---------------------------------------- 100% 0:00:17 0:00:00
+  cell 7: +18 new | total 271 | 8 queued
+→ cell phone store @ 19.0964,72.8254 z15
+  ↳ 9 result(s) outside the grid area skipped
+✓ 91 unique places (from 100 cards) · 63 already collected
+  Sheetal Mobile ---------------------------------------- 100% 0:00:29 0:00:00
+  cell 8: +28 new | total 299 | 7 queued
+→ cell phone store @ 19.0964,72.8462 z15
+  ↳ 13 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 106 unique places (from 120 cards) · 89 already collected
+  Prajapati Mobile Shop ---------------------------------- 100% 0:00:18 0:00:00
+  cell 9: +17 new | total 316 | 6 queued
+  ↳ 120-result cap (106 in-band, 114 in-district): splitting into 4 sub-cells 
+at zoom 16
+→ cell phone store @ 19.1194,72.8254 z15
+  ↳ 17 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 103 unique places (from 120 cards) · 83 already collected
+  Raika Mobile ---------------------------------------- 100% 0:00:22 0:00:00
+  cell 10: +20 new | total 336 | 9 queued
+  ↳ 120-result cap (103 in-band, 113 in-district): splitting into 4 sub-cells 
+at zoom 16
+→ cell phone store @ 19.1194,72.8462 z15
+  ↳ 4 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 116 unique places (from 120 cards) · 110 already collected
+  TechGuide The I-T hub ---------------------------------- 100% 0:00:09 0:00:00
+  cell 11: +6 new | total 342 | 12 queued
+  ↳ 120-result cap (116 in-band, 120 in-district): splitting into 4 sub-cells 
+at zoom 16
+→ cell phone store @ 19.0964,72.9505 z15
+  ↳ 55 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 65 unique places (from 120 cards) · 46 already collected
+  Radhe Krishna Mobile Shop ------------------------------ 100% 0:00:22 0:00:00
+  cell 12: +19 new | total 361 | 15 queued
+  ↳ 120-result cap (65 in-band, 80 in-district): splitting into 4 sub-cells at 
+zoom 16
+→ cell phone store @ 19.0964,72.9713 z15
+  ↳ 91 result(s) outside the grid area skipped
+✓ 3 unique places (from 94 cards) · 3 already collected
+  no new places in this cell
+  cell 13: +0 new | total 361 | 18 queued
+→ cell phone store @ 19.1194,72.9505 z15
+  ↳ 39 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 81 unique places (from 120 cards) · 57 already collected
+  युनीक टेलिकॉम II ---------------------------------------- 100% 0:00:27 0:00:00
+  cell 14: +24 new | total 385 | 17 queued
+  ↳ 120-result cap (81 in-band, 93 in-district): splitting into 4 sub-cells at 
+zoom 16
+→ cell phone store @ 19.1194,72.9713 z15
+  ↳ 106 result(s) outside the grid area skipped
+✓ 8 unique places (from 114 cards) · 8 already collected
+  no new places in this cell
+  cell 15: +0 new | total 385 | 20 queued
+→ cell phone store @ 19.0906,72.8410 z16
+  ↳ 21 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 99 unique places (from 120 cards) · 78 already collected
+  Laxmi Tours ---------------------------------------- 100% 0:00:22 0:00:00
+  cell 16: +21 new | total 406 | 19 queued
+  ↳ 120-result cap (99 in-band, 112 in-district): splitting into 4 sub-cells at
+zoom 17
+→ cell phone store @ 19.0906,72.8514 z16
+  ↳ 18 result(s) outside the grid area skipped
+! 120-result cap reached; small shops may be missing in this area (grid mode 
+splits dense cells automatically).
+✓ 102 unique places (from 120 cards) · 99 already collected
