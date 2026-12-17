@@ -379,6 +379,7 @@ CATEGORY_TERMS = {
     'telecom':     MOBILE_CATEGORY_TERMS,
     'मोबाईल':      MOBILE_CATEGORY_TERMS,
     'मोबाइल':      MOBILE_CATEGORY_TERMS,
+    'ಮೊಬೈಲ್':      MOBILE_CATEGORY_TERMS,
     'electronic':  ELECTRONICS_CATEGORY_TERMS,
     'electronics': ELECTRONICS_CATEGORY_TERMS,
     'laptop':      ['computer', 'laptop', 'electronics'],
@@ -442,7 +443,8 @@ PHONE_NAME_SIGNALS = (
 
 # Only these searches get the junk exclusion. A restaurant search must not
 # drop restaurants, and a bank search must not drop banks.
-MOBILE_INTENTS = {'mobile', 'phone', 'telecom', 'electronic', 'electronics'}
+MOBILE_INTENTS = {'mobile', 'phone', 'telecom', 'electronic', 'electronics',
+                  'मोबाईल', 'मोबाइल', 'ಮೊಬೈಲ್'}
 
 
 def ensure_chromium() -> None:
