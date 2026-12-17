@@ -33,8 +33,24 @@ $districts = @(
     'koppal', 'mandya', 'mysuru', 'raichur', 'shivamogga', 'tumakuru',
     'udupi', 'uttara_kannada', 'vijayanagara', 'vijayapura', 'yadgir'
 )
+$aliases = @{
+    'bangalore' = 'bengaluru_urban'; 'bangalore_urban' = 'bengaluru_urban'
+    'bangalore_rural' = 'bengaluru_north'; 'bangalore_north' = 'bengaluru_north'
+    'bengaluru_rural' = 'bengaluru_north'; 'ramanagara' = 'bengaluru_south'
+    'ramanagar' = 'bengaluru_south'; 'bangalore_south' = 'bengaluru_south'
+    'bellary' = 'ballari'; 'belgaum' = 'belagavi'; 'bijapur' = 'vijayapura'
+    'chikmagalur' = 'chikkamagaluru'; 'chikballapur' = 'chikkaballapura'
+    'chamarajanagar' = 'chamarajanagara'; 'chamrajnagar' = 'chamarajanagara'
+    'coorg' = 'kodagu'; 'davangere' = 'davanagere'; 'gulbarga' = 'kalaburagi'
+    'karwar' = 'uttara_kannada'; 'mysore' = 'mysuru'; 'shimoga' = 'shivamogga'
+    'south_canara' = 'dakshina_kannada'; 'tumkur' = 'tumakuru'
+    'yadgiri' = 'yadgir'; 'vijayanagar' = 'vijayanagara'; 'hosapete' = 'vijayanagara'
+}
 if ($Only) {
-    $wanted = $Only.Split(',') | ForEach-Object { $_.Trim().ToLower().Replace(' ', '_') } | Where-Object { $_ }
+    $wanted = $Only.Split(',') | ForEach-Object {
+        $key = $_.Trim().ToLower().Replace(' ', '_')
+        if ($aliases.ContainsKey($key)) { $aliases[$key] } else { $key }
+    } | Where-Object { $_ }
     $districts = @($districts | Where-Object { $wanted -contains $_ })
     if ($districts.Count -eq 0) {
         Write-Error "No Karnataka districts matched -Only '$Only'."
