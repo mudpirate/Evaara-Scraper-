@@ -54,6 +54,37 @@ import grid
 
 ROOT = Path(__file__).resolve().parent
 POLY_DIR = ROOT / 'maharashtra' / 'polygons'
+STATE_DIRS = ('maharashtra', 'goa', 'karnataka')
+# Alternate district names accepted by --district (Karnataka renames).
+DISTRICT_ALIASES = {
+    'bangalore': 'bengaluru_urban',
+    'bangalore_urban': 'bengaluru_urban',
+    'bangalore_rural': 'bengaluru_north',
+    'bangalore_north': 'bengaluru_north',
+    'bangalore_south': 'bengaluru_south',
+    'bengaluru_rural': 'bengaluru_north',
+    'ramanagara': 'bengaluru_south',
+    'ramanagar': 'bengaluru_south',
+    'bellary': 'ballari',
+    'belgaum': 'belagavi',
+    'bijapur': 'vijayapura',
+    'chikmagalur': 'chikkamagaluru',
+    'chikballapur': 'chikkaballapura',
+    'chikkaballapur': 'chikkaballapura',
+    'chamarajanagar': 'chamarajanagara',
+    'chamrajnagar': 'chamarajanagara',
+    'coorg': 'kodagu',
+    'davangere': 'davanagere',
+    'gulbarga': 'kalaburagi',
+    'karwar': 'uttara_kannada',
+    'mysore': 'mysuru',
+    'shimoga': 'shivamogga',
+    'south_canara': 'dakshina_kannada',
+    'tumkur': 'tumakuru',
+    'yadgiri': 'yadgir',
+    'vijayanagar': 'vijayanagara',
+    'hosapete': 'vijayanagara',
+}
 RUN_SUFFIX = '_mobile_all'
 PARTIAL_SUFFIX = '_mobile_all_partial'
 PREV_SUFFIX = '_mobile_all.prev'
@@ -394,6 +425,15 @@ def discover_run_dir(slug: str) -> Path | None:
     return candidates[0] if candidates else None
 
 
+def find_district_polygon(slug: str) -> Path | None:
+    """District boundary in any state folder (maharashtra, goa, karnataka)."""
+    for state_dir in STATE_DIRS:
+        candidate = ROOT / state_dir / 'polygons' / f'{slug}.geojson'
+        if candidate.exists():
+            return candidate
+    return None
+
+
 def load_taluka_shapes(slug: str):
     folder = POLY_DIR / f'{slug}_talukas'
     if not folder.is_dir():
@@ -672,6 +712,7 @@ def main() -> int:
     args = ap.parse_args()
 
     slug = args.district.strip().lower().replace(' ', '_')
+    slug = DISTRICT_ALIASES.get(slug, slug)
     run_dir = args.run_dir
     if run_dir is None:
         run_dir = discover_run_dir(slug)
@@ -775,8 +816,8 @@ def main() -> int:
     # Optional district-polygon filter. Coordinates outside the district are
     # kept in their own sheet instead of being silently mixed into delivery.
     if not args.no_polygon:
-        polygon_path = POLY_DIR / f'{slug}.geojson'
-        if polygon_path.exists():
+        polygon_path = find_district_polygon(slug)
+        if polygon_path is not None:
             polygons = grid.load_polygon_geojson(polygon_path)
             kept = []
             for row in collected:

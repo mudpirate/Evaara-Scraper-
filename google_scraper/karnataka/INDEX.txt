@@ -1,0 +1,41 @@
+Karnataka district plan - generated 2026-12-17T07:28:40+00:00
+districts: 31  grid step: 0.05 deg
+
+District               Slug                    Area km2  Cells       HxW km          OSM
+--------------------------------------------------------------------------------------------
+Bagalkot               bagalkot                  6587.9    293 106.4x143.8  relation 2020666
+Ballari                ballari                   4276.1    198 109.0x86.7   relation 2020692
+Belagavi               belagavi                 13498.4    560 178.0x146.4  relation 2020648
+Bengaluru North        bengaluru_north           2316.5    118  70.5x84.8   relation 2020588
+Bengaluru South        bengaluru_south           3535.5    166 106.2x61.6   relation 4458921
+Bengaluru Urban        bengaluru_urban           2204.9    104  64.2x55.5   relation 2020589
+Bidar                  bidar                     5488.3    238  99.5x102.3  relation 2020723
+Chamarajanagara        chamarajanagara           5688.6    250  80.1x149.9  relation 2019940
+Chikkaballapura        chikkaballapura           4268.0    189  82.5x92.0   relation 4452723
+Chikkamagaluru         chikkamagaluru            7247.9    302 109.8x139.2  relation 2020603
+Chitradurga            chitradurga               8478.7    362 162.4x107.9  relation 2020623
+Dakshina Kannada       dakshina_kannada          4891.6    204  80.7x97.1   relation 2020528
+Davanagere             davanagere                4516.5    198 100.1x122.4  relation 4210083
+Dharwad                dharwad                   4283.9    191  73.9x88.8   relation 2020668
+Gadag                  gadag                     4686.3    211 105.0x82.8   relation 2020669
+Hassan                 hassan                    6854.1    291 115.3x117.0  relation 2020605
+Haveri                 haveri                    4854.3    210  98.8x86.7   relation 2020670
+Kalaburagi             kalaburagi               11030.8    461 118.1x172.9  relation 2020713
+Kodagu                 kodagu                    4131.1    191 100.5x89.6   relation 2020511
+Kolar                  kolar                     4002.6    172  93.1x81.1   relation 2020590
+Koppal                 koppal                    5607.6    238  97.3x111.4  relation 2020693
+Mandya                 mandya                    4992.7    220  93.2x109.1  relation 2020591
+Mysuru                 mysuru                    6346.7    266 102.2x133.4  relation 2020510
+Raichur                raichur                   8490.6    358 112.9x145.9  relation 2020694
+Shivamogga             shivamogga                8524.0    352 133.3x135.4  relation 2020649
+Tumakuru               tumakuru                 10663.2    446 177.8x126.7  relation 2020624
+Udupi                  udupi                     3602.6    162 101.4x67.4   relation 2020529
+Uttara Kannada         uttara_kannada           10345.2    409 178.0x112.9  relation 2020650
+Vijayanagara           vijayanagara              5670.8    250  97.4x116.0  relation 12255259
+Vijayapura             vijayapura               10556.6    433 147.7x121.2  relation 2020667
+Yadgir                 yadgir                    5298.5    236  84.6x126.7  relation 3686856
+
+total area: 192940.5 km2
+
+Run:  .\run_karnataka_districts.ps1
+One district:  python run_talukas_5q.py --district bengaluru_urban --dry-run

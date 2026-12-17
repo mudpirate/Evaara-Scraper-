@@ -29,9 +29,13 @@ for districts where an administrative split is wanted:
 No taluka polygons are involved in either method.
 
 Inputs (must exist):
-    maharashtra/polygons/<district>.geojson  district boundary
-    maharashtra/districts.json               district bbox (strip mode)
+    <state>/polygons/<district>.geojson      district boundary
+    <state>/districts.json                   district bbox (strip mode)
     maharashtra/talukas/<district>.json      taluka bboxes (taluka mode only)
+
+    <state> is one of STATE_DIRS below (maharashtra, goa, karnataka).
+    Queries follow the state: Marathi for Maharashtra/Goa, Kannada for
+    Karnataka, or override with --queries.
 
 Output:
     <out-dir>/<slug>_mobile_all.xlsx           final, one per strip/taluka
@@ -83,13 +87,33 @@ TALUKA_DIR = ROOT / 'maharashtra' / 'talukas'
 POLY_DIR = ROOT / 'maharashtra' / 'polygons'
 SCRAPE = ROOT / 'scrape.py'
 
-QUERIES = [
+# State folders searched for polygons and district bbox plans.
+STATE_DIRS = ('maharashtra', 'goa', 'karnataka')
+
+QUERIES_MARATHI = [
     'cell phone store',
     'smartphone accessories',
     'mobile phone repair shop',
     'मोबाईल दुकान',
     'मोबाईल रिपेयरिंग',
 ]
+
+QUERIES_KANNADA = [
+    'cell phone store',
+    'smartphone accessories',
+    'mobile phone repair shop',
+    'ಮೊಬೈಲ್ ಅಂಗಡಿ',
+    'ಮೊಬೈಲ್ ರಿಪೇರಿ',
+]
+
+QUERIES_BY_STATE = {
+    'maharashtra': QUERIES_MARATHI,
+    'goa': QUERIES_MARATHI,
+    'karnataka': QUERIES_KANNADA,
+}
+
+# Module default; main() replaces it from the district's state or --queries.
+QUERIES = QUERIES_MARATHI
 
 _print_lock = threading.Lock()
 _stop = threading.Event()
@@ -370,9 +394,50 @@ def load_talukas(district: str) -> tuple[dict, list[dict]]:
     return data, talukas
 
 
+# Old / alternate district names accepted by --district.
+DISTRICT_ALIASES = {
+    'bangalore': 'bengaluru_urban',
+    'bangalore_urban': 'bengaluru_urban',
+    'bangalore_rural': 'bengaluru_north',
+    'bangalore_north': 'bengaluru_north',
+    'bangalore_south': 'bengaluru_south',
+    'bengaluru_rural': 'bengaluru_north',
+    'ramanagara': 'bengaluru_south',
+    'ramanagar': 'bengaluru_south',
+    'bellary': 'ballari',
+    'belgaum': 'belagavi',
+    'bijapur': 'vijayapura',
+    'chikmagalur': 'chikkamagaluru',
+    'chikballapur': 'chikkaballapura',
+    'chikkaballapur': 'chikkaballapura',
+    'chamarajanagar': 'chamarajanagara',
+    'chamrajnagar': 'chamarajanagara',
+    'coorg': 'kodagu',
+    'davangere': 'davanagere',
+    'gulbarga': 'kalaburagi',
+    'karwar': 'uttara_kannada',
+    'mysore': 'mysuru',
+    'shimoga': 'shivamogga',
+    'south_canara': 'dakshina_kannada',
+    'tumkur': 'tumakuru',
+    'yadgiri': 'yadgir',
+    'vijayanagar': 'vijayanagara',
+    'hosapete': 'vijayanagara',
+}
+
+
+def find_polygon(slug: str) -> tuple[Path | None, str | None]:
+    """Return (polygon path, state folder) for a district slug."""
+    for state_dir in STATE_DIRS:
+        candidate = ROOT / state_dir / 'polygons' / f'{slug}.geojson'
+        if candidate.exists():
+            return candidate, state_dir
+    return None, None
+
+
 def district_bbox(slug: str, polygons) -> tuple[float, float, float, float]:
     """District bbox from districts.json, falling back to the polygon bbox."""
-    for state_dir in ('maharashtra', 'goa'):
+    for state_dir in STATE_DIRS:
         plan_path = ROOT / state_dir / 'districts.json'
         if plan_path.exists():
             try:
@@ -514,18 +579,47 @@ def main() -> int:
     ap.add_argument('--allow-concurrent', action='store_true',
                     help='skip the single-queue lock (only for a machine with '
                          'enough RAM for two browser sets)')
+    ap.add_argument('--queries', default='',
+                    help='comma-separated search queries; default depends on '
+                         'the district state (Marathi for Maharashtra/Goa, '
+                         'Kannada for Karnataka)')
     ap.add_argument('--dry-run', action='store_true')
     args = ap.parse_args()
 
-    global _DRY_RUN
+    global _DRY_RUN, QUERIES
     _DRY_RUN = args.dry_run
 
     slug = args.district.strip().lower().replace(' ', '_')
-    S.polygon = POLY_DIR / f'{slug}.geojson'
-    if not S.polygon.exists():
+    slug = DISTRICT_ALIASES.get(slug, slug)
+    S.polygon, state_dir = find_polygon(slug)
+    if S.polygon is None:
+        hint = ''
+        for candidate in STATE_DIRS:
+            plan_path = ROOT / candidate / 'districts.json'
+            if not plan_path.exists():
+                continue
+            try:
+                plan = json.loads(plan_path.read_text(encoding='utf-8'))
+            except (OSError, ValueError, TypeError):
+                continue
+            if any(d.get('slug') == slug for d in plan.get('districts') or []):
+                hint = (f'\nRun: python fetch_{candidate}_districts.py '
+                        f'--only {slug}')
+                break
+        if not hint:
+            hint = ('\nRun the district fetcher for your state first '
+                    '(fetch_maharashtra_districts.py, fetch_goa_districts.py, '
+                    'fetch_karnataka_districts.py)')
         raise SystemExit(
-            f'missing district polygon: {S.polygon}\n'
-            f'Run: python fetch_maharashtra_districts.py --only {slug}')
+            f'missing district polygon: {slug}.geojson in any of '
+            f'{", ".join(STATE_DIRS)}/polygons{hint}')
+
+    if args.queries:
+        QUERIES = [q.strip() for q in args.queries.split(',') if q.strip()]
+        if not QUERIES:
+            raise SystemExit('--queries is empty')
+    else:
+        QUERIES = QUERIES_BY_STATE.get(state_dir, QUERIES_MARATHI)
 
     if args.talukas and args.strips is not None:
         raise SystemExit('choose one: --talukas or --strips N')

@@ -673,6 +673,23 @@ in the name), `junk_removed` (other trade in the name), `summary`.
 - Run overnight; expect a CAPTCHA every few thousand searches. Re-run the same
   command to resume — nothing is lost.
 
+### Karnataka (31 districts)
+
+- Boundaries/plan: `python fetch_karnataka_districts.py` writes
+  `karnataka/polygons/*.geojson`, `karnataka/districts.json` and
+  `karnataka/INDEX.txt` (31 districts, 8,279 clipped cells, ×5 = 41,395 base
+  searches before cap splits).
+- `run_talukas_5q.py` finds the district polygon across
+  `maharashtra/`, `goa/` and `karnataka/` and picks the query language from the
+  state: Marathi for Maharashtra/Goa, Kannada (`ಮೊಬೈಲ್ ಅಂಗಡಿ`, `ಮೊಬೈಲ್ ರಿಪೇರಿ`)
+  for Karnataka. Override with `--queries`.
+- Queue: `.\run_karnataka_districts.ps1` (`-Only bengaluru_urban,mysuru`,
+  `-Workers 4 -ParallelTabs 2`, `-DryRun`). Merge step resolves the Karnataka
+  polygon too.
+- Bengaluru Rural is now **Bengaluru North** (slug `bengaluru_north`) and
+  Ramanagara is now **Bengaluru South** (`bengaluru_south`); the old names are
+  accepted as aliases by both the runner and the merger.
+
 ---
 
 ## 11. Troubleshooting
@@ -703,6 +720,10 @@ in the name), `junk_removed` (other trade in the name), `summary`.
 | `run_sangli_talukas.cmd` | detached launcher for Sangli |
 | `run_maharashtra_districts.ps1` | all-36 district queue |
 | `fetch_maharashtra_districts.py` | district polygons + `districts.json` |
+| `fetch_karnataka_districts.py` | Karnataka district polygons + `karnataka/districts.json` |
+| `run_karnataka_districts.ps1` | all-31 Karnataka district queue + merge |
+| `karnataka/districts.json` | 31 Karnataka districts, bboxes, cells, queries |
+| `karnataka/polygons/*.geojson` | Karnataka district boundaries (clipping) |
 | `fetch_talukas.py` | taluka bboxes → `maharashtra/talukas/<district>.json` |
 | `merge_keyword_runs.py` | merge per-query files for one area |
 | `merge_taluka_runs.py` | merge taluka workbooks → district file (`--dir`) |
