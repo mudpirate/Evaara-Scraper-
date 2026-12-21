@@ -8,15 +8,11 @@ venv/
 .env
 .env.*
 
-# Generated scrape outputs and checkpoints (large data, not source)
+# Generated run logs and checkpoint state (workbooks are tracked)
 google_scraper/_logs/
-google_scraper/*_mobile_all.xlsx
-google_scraper/*_mobile_clean.xlsx
-google_scraper/*.incomplete_*
-google_scraper/*_partial.xlsx
+google_scraper/*_strips_*/_logs/
+google_scraper/*_talukas_*/_logs/
 google_scraper/*.progress.jsonl
-google_scraper/*_strips_*/
-google_scraper/*_talukas_*/
 
 # Browser profile caches from phone-recovery runs (never commit)
 google_scraper/phone_recovery_20261217/profiles/
@@ -24,3 +20,8 @@ google_scraper/phone_recovery_20261217/profiles/
 google_scraper/maharashtra/polygons/gadm41_IND_3/
 # Duplicate zip of the committed Maharashtra_36_Districts folder
 google_scraper/Maharashtra_36_Districts_Excel.zip
+
+# Incomplete / discarded workbooks
+google_scraper/**/*_partial.xlsx
+google_scraper/**/*.incomplete_*.xlsx
+google_scraper/*discarded*/
