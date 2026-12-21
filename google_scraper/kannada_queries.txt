@@ -1,0 +1,41 @@
+Kannada queries used in the Karnataka runs
+==========================================
+Saved: 2026-12-15
+Encoding: UTF-8 with BOM (open with Notepad, VS Code, or Excel)
+
+The 2 Kannada queries
+---------------------
+ಮೊಬೈಲ್ ಅಂಗಡಿ
+ಮೊಬೈಲ್ ರಿಪೇರಿಂಗ್
+
+Meanings
+--------
+ಮೊಬೈಲ್ ಅಂಗಡಿ        mobile shop
+ಮೊಬೈಲ್ ರಿಪೇರಿಂಗ್    mobile repairing
+
+Full 5-query set for Karnataka (3 English + 2 Kannada)
+------------------------------------------------------
+cell phone store
+smartphone accessories
+mobile phone repair shop
+ಮೊಬೈಲ್ ಅಂಗಡಿ
+ಮೊಬೈಲ್ ರಿಪೇರಿಂಗ್
+
+Copy-paste block (one query per line)
+-------------------------------------
+cell phone store
+smartphone accessories
+mobile phone repair shop
+ಮೊಬೈಲ್ ಅಂಗಡಿ
+ಮೊಬೈಲ್ ರಿಪೇರಿಂಗ್
+
+Notes
+-----
+- These are the exact strings passed to Google Maps via
+  run_talukas_5q.py --query-set karnataka (see QUERY_SETS there).
+- They mirror the Maharashtra set (marathi_queries.txt), swapping the
+  2 Marathi queries for their Kannada equivalents.
+- The scraper's mobile category filter understands ಮೊಬೈಲ್ (added to
+  CATEGORY_TERMS in scrape.py, next to मोबाईल).
+- Do NOT paste Devanagari into inline PowerShell: the cp1252 console
+  mangles it to ??????. Keep query strings in the .py files (as here).
