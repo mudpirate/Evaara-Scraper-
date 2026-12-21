@@ -1,0 +1,19 @@
+# Python bytecode
+__pycache__/
+*.py[cod]
+
+# Local environments / secrets
+.venv/
+venv/
+.env
+.env.*
+
+# Generated scrape outputs and checkpoints (large data, not source)
+google_scraper/_logs/
+google_scraper/*_mobile_all.xlsx
+google_scraper/*_mobile_clean.xlsx
+google_scraper/*.incomplete_*
+google_scraper/*_partial.xlsx
+google_scraper/*.progress.jsonl
+google_scraper/*_strips_*/
+google_scraper/*_talukas_*/

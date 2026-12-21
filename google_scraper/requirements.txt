@@ -1,0 +1,9 @@
+# Google Maps scraper dependencies (Python 3.11+, verified on 3.13)
+# Core Karnataka/Maharashtra pipeline: scrape.py, run_talukas_5q.py,
+# run_karnataka_districts.ps1, merge/utility scripts.
+patchright==1.64.4
+rich==15.0.0
+openpyxl==3.1.5
+# Only used by a few underscore helper scripts (_clean_districts.py,
+# _check_dupes.py, _restore_chains.py, _merge_all_parts_final.py).
+pandas==3.1.2
