@@ -17,3 +17,10 @@ google_scraper/*_partial.xlsx
 google_scraper/*.progress.jsonl
 google_scraper/*_strips_*/
 google_scraper/*_talukas_*/
+
+# Browser profile caches from phone-recovery runs (never commit)
+google_scraper/phone_recovery_20261217/profiles/
+# Extracted GADM source (the .zip next to it is committed instead)
+google_scraper/maharashtra/polygons/gadm41_IND_3/
+# Duplicate zip of the committed Maharashtra_36_Districts folder
+google_scraper/Maharashtra_36_Districts_Excel.zip
